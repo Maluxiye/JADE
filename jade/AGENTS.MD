@@ -30,5 +30,5 @@
 
 ## 模块文档索引
 
-- 创建、重命名、移动或删除 GDScript 脚本时，先阅读 `Document/script-guidelines.md`，并按要求同步更新 `CODETREE.md`。
+- 创建、重命名、移动或删除 GDScript 脚本时，先阅读 `Document/script-guidelines.md`，并按要求同步更新 `Document/CODETREE.md`。
 - 修改脚本前，先在 `CODETREE.md` 中按功能关键词、中文名或类名定位脚本，再打开对应路径核对实现。若索引未命中或路径失效，先在相关模块内查找，定位后修正索引。新增、移动、重命名或删除脚本时，须在同一次修改中同步更新索引。
