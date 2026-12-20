@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cx5pt1tv8s4lx"]
+
+[ext_resource type="Script" uid="uid://d3nlgl53s5512" path="res://RoomSystem/Manager/B-room-manager.gd" id="1_qvb6s"]
+[ext_resource type="Resource" uid="uid://bqpcf0re6xrd1" path="res://RoomSystem/Room/combat_a.tres" id="2_nyvxo"]
+
+[node name="ExploreSystem" type="Node" unique_id=1410084013]
+
+[node name="RoomSystem" type="Node" parent="." unique_id=114410486]
+script = ExtResource("1_qvb6s")
+first_room = ExtResource("2_nyvxo")
