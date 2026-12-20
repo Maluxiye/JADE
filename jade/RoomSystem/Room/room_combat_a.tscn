@@ -3,8 +3,17 @@
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_0ecqh"]
 [ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="2_8lino"]
 
-[node name="RoomCombatA" type="Node3D" unique_id=73233551]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_key"]
+albedo_color = Color(1, 0.7, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.2, 0.43, 0.68, 1)
+
+[node name="RoomCombatA" type="Node3D" unique_id=73233551 node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
 script = ExtResource("1_0ecqh")
+player_spawn = NodePath("PlayerSpawn")
+key = NodePath("Key")
+exit_door = NodePath("ExitDoor")
 
 [node name="RoomCombatA" type="Node3D" parent="." unique_id=1160340293]
 
@@ -38,17 +47,18 @@ size = Vector3(0.5, 10, 20)
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.512206, 0.7554276, -0.6391196)
 size = Vector3(3.13, 1.275, 0.37)
 
-[node name="PlayerSpawn" type="Node3D" parent="." unique_id=2081926715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.7195015, 0.0049272776, 0)
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=2081926715]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.7195015, 0.3, 0)
 
-[node name="Key" type="Node3D" parent="." unique_id=1605936651]
+[node name="Key" type="Marker3D" parent="." unique_id=1605936651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6064577, 0.573514, 0)
 script = ExtResource("2_8lino")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Key" unique_id=1890921791]
 radius = 0.2
+material = SubResource("StandardMaterial3D_key")
 
-[node name="ExitDoor" type="Node3D" parent="." unique_id=1384889086]
+[node name="ExitDoor" type="Marker3D" parent="." unique_id=1384889086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.867028, 1.1426165, 0)
 script = ExtResource("2_8lino")
 action = 1
@@ -56,3 +66,4 @@ action = 1
 [node name="Door" type="CSGBox3D" parent="ExitDoor" unique_id=751061749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8858576, 0, 0)
 size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_door")

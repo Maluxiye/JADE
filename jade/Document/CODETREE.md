@@ -9,6 +9,7 @@
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
 | --- | --- | --- | --- |
 | 游戏管理器 | BGameManager | 协调全局游戏流程和跨场景生命周期。 | `res://Manager/B-game-manager.gd` |
+| 第一人称玩家 | BPlayer | 控制玩家的第一人称视角、步行和房间交互。 | `res://PlayerSystem/Logic/B-player.gd` |
 | 房间管理器 | BRoomManager | 协调单局房间的加载、交互、单向切换和撤离结算。 | `res://RoomSystem/Manager/B-room-manager.gd` |
 | 房间地形配置 | BRoomData | 保存单个房间地形的唯一标识、类型和场景引用。 | `res://RoomSystem/Data/B-room-data.gd` |
 | 房间类型配置 | BRoomTypeData | 保存一个房间类型的抽取权重和可用地形清单。 | `res://RoomSystem/Data/B-room-type-data.gd` |

@@ -16,6 +16,7 @@ enum RunState { IDLE, ACTIVE, SWITCHING, EXTRACTED }
 @export var player: CharacterBody3D
 @export var first_room: BRoomData
 @export var room_types: Array[BRoomTypeData] = []
+@export var auto_start: bool = false
 @export_flags_3d_physics var obstruction_mask: int = 1
 
 var _state: RunState = RunState.IDLE
@@ -24,10 +25,18 @@ var _room_number := 0
 var _rng := RandomNumberGenerator.new()
 
 
+## 启用自动开局时，节点就绪后延迟启动本局。
+func _ready() -> void:
+	if auto_start:
+		start_run.call_deferred()
+
+
+## 返回当前的单局流程状态。
 func get_run_state() -> RunState:
 	return _state
 
 
+## 在空闲或已撤离时校验场景依赖和首房配置，并加载首个战斗房。
 func start_run() -> bool:
 	if _state != RunState.IDLE and _state != RunState.EXTRACTED:
 		return false
@@ -47,6 +56,7 @@ func get_interaction_target(origin: Vector3) -> BRoomInteractable:
 	return _room.get_interaction_target(origin, player.get_rid(), obstruction_mask)
 
 
+## 返回当前交互目标的提示，没有目标时返回空字符串。
 func get_interaction_prompt(origin: Vector3) -> String:
 	var target := get_interaction_target(origin)
 	return _room.get_prompt(target) if target != null else ""
@@ -73,6 +83,7 @@ func interact(target: BRoomInteractable, origin: Vector3) -> bool:
 	return false
 
 
+## 校验随机房间目录，抽取并加载下一间房间。
 func _advance() -> bool:
 	var error := BRoomSelection.get_catalog_error(room_types, first_room)
 	if not error.is_empty():
@@ -83,6 +94,7 @@ func _advance() -> bool:
 	return _load_room(next_room, _room_number + 1)
 
 
+## 校验目标房间后切换场景并将玩家移至出生点，校验失败时恢复此前的流程状态。
 func _load_room(data: BRoomData, room_number: int) -> bool:
 	var previous_state := _state
 	_state = RunState.SWITCHING
@@ -116,6 +128,7 @@ func _load_room(data: BRoomData, room_number: int) -> bool:
 	return true
 
 
+## 记录警告并发出反馈信号，统一返回失败。
 func _report_failure(message: String) -> bool:
 	push_warning(message)
 	feedback_requested.emit(message)

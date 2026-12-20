@@ -14,6 +14,7 @@ extends Node3D
 var _has_key := false
 
 
+## 按房间类型检查出生点和交互组件，返回首个配置错误，校验通过时返回空字符串。
 func get_setup_error(room_type: BRoomData.RoomType) -> String:
 	if not is_instance_valid(player_spawn) or not is_ancestor_of(player_spawn):
 		return "缺少房间内的出生点。"
@@ -29,11 +30,13 @@ func get_setup_error(room_type: BRoomData.RoomType) -> String:
 	return ""
 
 
+## 开始一次新的房间访问，清除钥匙拾取状态并重新显示钥匙。
 func reset_visit() -> void:
 	_has_key = false
 	key.show()
 
 
+## 首次拾取本房钥匙时隐藏钥匙并解锁出口，重复拾取时返回失败。
 func pick_up_key() -> bool:
 	if _has_key:
 		return false
@@ -42,10 +45,12 @@ func pick_up_key() -> bool:
 	return true
 
 
+## 根据本次访问是否已拾取钥匙判断出口是否解锁。
 func is_exit_unlocked() -> bool:
 	return _has_key
 
 
+## 根据交互目标和钥匙状态返回提示，没有适用提示时返回空字符串。
 func get_prompt(target: BRoomInteractable) -> String:
 	if target == key and not _has_key:
 		return "拾取钥匙"
@@ -58,6 +63,7 @@ func get_prompt(target: BRoomInteractable) -> String:
 	return ""
 
 
+## 从可见、有提示且在交互距离内的目标中，返回距离视点最近且无遮挡的一个。
 func get_interaction_target(
 		origin: Vector3, player_rid: RID, collision_mask: int
 ) -> BRoomInteractable:
@@ -79,10 +85,12 @@ func get_interaction_target(
 	return closest
 
 
+## 检查交互组件是否有效、属于当前房间且交互类型正确。
 func _has_component(target: BRoomInteractable, action: BRoomInteractable.Action) -> bool:
 	return is_instance_valid(target) and is_ancestor_of(target) and target.action == action
 
 
+## 按指定碰撞层发射射线判断两点之间是否有障碍物，检测时排除玩家自身。
 func _is_obstructed(origin: Vector3, endpoint: Vector3, player_rid: RID, mask: int) -> bool:
 	if origin.is_equal_approx(endpoint):
 		return false

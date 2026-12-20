@@ -1,10 +1,29 @@
 [gd_scene format=3 uid="uid://cx5pt1tv8s4lx"]
 
-[ext_resource type="Script" uid="uid://d3nlgl53s5512" path="res://RoomSystem/Manager/B-room-manager.gd" id="1_qvb6s"]
-[ext_resource type="Resource" uid="uid://bqpcf0re6xrd1" path="res://RoomSystem/Room/combat_a.tres" id="2_nyvxo"]
+[ext_resource type="Script" uid="uid://d3nlgl53s5512" path="res://RoomSystem/Manager/B-room-manager.gd" id="1_bcbcq"]
+[ext_resource type="Resource" uid="uid://bqpcf0re6xrd1" path="res://RoomSystem/Room/combat_a.tres" id="2_js7pq"]
+[ext_resource type="PackedScene" path="res://PlayerSystem/player.tscn" id="3_eu7l1"]
+[ext_resource type="Script" path="res://RoomSystem/Data/B-room-type-data.gd" id="4_room_type"]
+[ext_resource type="Script" path="res://RoomSystem/Data/B-room-data.gd" id="5_room_data"]
+
+[sub_resource type="Resource" id="Resource_combat_pool"]
+script = ExtResource("4_room_type")
+rooms = Array[ExtResource("5_room_data")]([ExtResource("2_js7pq")])
 
 [node name="ExploreSystem" type="Node" unique_id=1410084013]
 
-[node name="RoomSystem" type="Node" parent="." unique_id=114410486]
-script = ExtResource("1_qvb6s")
-first_room = ExtResource("2_nyvxo")
+[node name="RoomSystem" type="Node" parent="." unique_id=114410486 node_paths=PackedStringArray("room_container", "player")]
+script = ExtResource("1_bcbcq")
+room_container = NodePath("../RoomContainer")
+player = NodePath("../Player")
+first_room = ExtResource("2_js7pq")
+room_types = Array[ExtResource("4_room_type")]([SubResource("Resource_combat_pool")])
+auto_start = true
+
+[node name="RoomContainer" type="Node3D" parent="." unique_id=591366876]
+
+[node name="Player" parent="." unique_id=976160072 node_paths=PackedStringArray("room_manager") instance=ExtResource("3_eu7l1")]
+room_manager = NodePath("../RoomSystem")
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)

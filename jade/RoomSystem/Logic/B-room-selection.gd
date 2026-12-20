@@ -7,6 +7,7 @@ class_name BRoomSelection
 extends RefCounted
 
 
+## 检查房间目录中的类型、权重和房间标识，返回首个配置错误，校验通过时返回空字符串。
 static func get_catalog_error(types: Array[BRoomTypeData], first_room: BRoomData) -> String:
 	var room_ids: Dictionary[StringName, BRoomData] = {first_room.room_id: first_room}
 	var configured_types: Dictionary[int, bool] = {}
@@ -33,6 +34,7 @@ static func get_catalog_error(types: Array[BRoomTypeData], first_room: BRoomData
 	return ""
 
 
+## 按权重抽取可用的房间类型，再等概率抽取该类型下的有效地形，无可用地形时返回空值。
 static func pick_next(types: Array[BRoomTypeData], rng: RandomNumberGenerator) -> BRoomData:
 	var eligible_weights: Array[float] = []
 	var room_pools: Array[Array] = []
