@@ -1,25 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7evb18gaxh2"]
 
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dck0nopkog0x4" path="res://PlayerSystem/Logic/B-player.gd" id="1_player"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
 height = 1.8
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=209544776]
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="Mesh" type="Node3D" parent="." unique_id=1208385756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1751475, 0.17176074)
+
+[node name="hand1" type="CSGBox3D" parent="Mesh" unique_id=907888186]
+transform = Transform3D(1, 0, 0, 0, 0.9678274, -0.25161514, 0, 0.25161514, 0.9678274, 0.29216957, 0, -0.40468735)
+size = Vector3(0.13, 0.165, 0.875)
+
+[node name="hand2" type="CSGBox3D" parent="Mesh" unique_id=1206147975]
+transform = Transform3D(1, 0, 0, 0, 0.9678274, -0.25161514, 0, 0.25161514, 0.9678274, -0.34932226, 0, -0.40468735)
+size = Vector3(0.13, 0.165, 0.875)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1536471213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 1.65, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1160514272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 current = true
 
-[node name="InteractionHUD" type="CanvasLayer" parent="."]
+[node name="InteractionHUD" type="CanvasLayer" parent="." unique_id=1049853901]
 
-[node name="Messages" type="VBoxContainer" parent="InteractionHUD"]
+[node name="Messages" type="VBoxContainer" parent="InteractionHUD" unique_id=424775671]
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -27,20 +39,20 @@ offset_top = -110.0
 offset_bottom = -30.0
 mouse_filter = 2
 
-[node name="Prompt" type="Label" parent="InteractionHUD/Messages"]
+[node name="Prompt" type="Label" parent="InteractionHUD/Messages" unique_id=622430990]
 visible = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
-[node name="Feedback" type="Label" parent="InteractionHUD/Messages"]
+[node name="Feedback" type="Label" parent="InteractionHUD/Messages" unique_id=1852577163]
 visible = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
-[node name="FeedbackTimer" type="Timer" parent="InteractionHUD"]
+[node name="FeedbackTimer" type="Timer" parent="InteractionHUD" unique_id=1881047334]
 wait_time = 2.5
 one_shot = true
