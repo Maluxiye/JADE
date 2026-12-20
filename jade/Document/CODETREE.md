@@ -8,6 +8,7 @@
 
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
 | --- | --- | --- | --- |
+| 游戏管理器 | BGameManager | 协调全局游戏流程和跨场景生命周期。 | `res://Manager/B-game-manager.gd` |
 
 ## 登记约定
 
