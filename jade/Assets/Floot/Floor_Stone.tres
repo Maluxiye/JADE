@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Floot/Dungeon_Floor_4m_atlas.png" id="1_atlas"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_atlas")
+roughness = 0.88

@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="BRoomData" format=3 uid="uid://dhn7p4ks2mgfj"]
+[gd_resource type="Resource" script_class="BRoomData" format=3 uid="uid://d1quyoa7j6108"]
 
-[ext_resource type="Script" uid="uid://c5k2txefy0n73" path="res://RoomSystem/Data/B-room-data.gd" id="1_data"]
-[ext_resource type="PackedScene" uid="uid://cas7m43fndk2r" path="res://RoomSystem/Room/room_combat_c.tscn" id="2_scene"]
+[ext_resource type="PackedScene" uid="uid://cas7m43fndk2r" path="res://RoomSystem/Room/room_combat_c.tscn" id="1_3680t"]
+[ext_resource type="Script" uid="uid://c5k2txefy0n73" path="res://RoomSystem/Data/B-room-data.gd" id="1_cfgae"]
 
 [resource]
-script = ExtResource("1_data")
+script = ExtResource("1_cfgae")
 room_id = &"combat_c"
-scene = ExtResource("2_scene")
+scene = ExtResource("1_3680t")
+metadata/_custom_type_script = "uid://c5k2txefy0n73"

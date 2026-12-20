@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7evb18gaxh2"]
 
 [ext_resource type="Script" uid="uid://dck0nopkog0x4" path="res://PlayerSystem/Logic/B-player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://Assets/CrystalLantern/Lantern.tscn" id="2_xppss"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -9,17 +10,6 @@ height = 1.8
 [node name="Player" type="CharacterBody3D" unique_id=209544776]
 script = ExtResource("1_player")
 
-[node name="Mesh" type="Node3D" parent="." unique_id=1208385756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1751475, 0.17176074)
-
-[node name="hand1" type="CSGBox3D" parent="Mesh" unique_id=907888186]
-transform = Transform3D(1, 0, 0, 0, 0.9678274, -0.25161514, 0, 0.25161514, 0.9678274, 0.29216957, 0, -0.40468735)
-size = Vector3(0.13, 0.165, 0.875)
-
-[node name="hand2" type="CSGBox3D" parent="Mesh" unique_id=1206147975]
-transform = Transform3D(1, 0, 0, 0, 0.9678274, -0.25161514, 0, 0.25161514, 0.9678274, -0.34932226, 0, -0.40468735)
-size = Vector3(0.13, 0.165, 0.875)
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1536471213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
@@ -27,6 +17,9 @@ shape = SubResource("CapsuleShape3D_player")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1160514272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 current = true
+
+[node name="CrystalLantern" parent="Camera3D" unique_id=842614818 instance=ExtResource("2_xppss")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38123953, -0.6947204, -0.55342245)
 
 [node name="InteractionHUD" type="CanvasLayer" parent="." unique_id=1049853901]
 
