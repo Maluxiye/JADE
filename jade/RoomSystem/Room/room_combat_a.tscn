@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://jd877aj0aqvq"]
+
+[ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_0ecqh"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="2_8lino"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_key"]
+albedo_color = Color(1, 0.7, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.2, 0.43, 0.68, 1)
+
+[node name="RoomCombatA" type="Node3D" unique_id=73233551 node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
+script = ExtResource("1_0ecqh")
+player_spawn = NodePath("PlayerSpawn")
+key = NodePath("Key")
+exit_door = NodePath("ExitDoor")
+
+[node name="RoomCombatA" type="Node3D" parent="." unique_id=1160340293]
+
+[node name="Floor" type="Node3D" parent="RoomCombatA" unique_id=1901735514]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RoomCombatA/Floor" unique_id=1107978293]
+use_collision = true
+size = Vector3(30, 0.5, 20)
+
+[node name="Walls" type="Node3D" parent="RoomCombatA" unique_id=778907475]
+
+[node name="wall1" type="CSGBox3D" parent="RoomCombatA/Walls" unique_id=373170025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9481688, 9.700501)
+size = Vector3(30, 10, 0.5)
+
+[node name="wall2" type="CSGBox3D" parent="RoomCombatA/Walls" unique_id=1456749456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.9481688, -9.902774)
+size = Vector3(30, 10, 0.5)
+
+[node name="wall3" type="CSGBox3D" parent="RoomCombatA/Walls" unique_id=1775624515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.833996, 4.9481688, -0.019530296)
+size = Vector3(0.5, 10, 20)
+
+[node name="wall4" type="CSGBox3D" parent="RoomCombatA/Walls" unique_id=72676614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.727411, 4.9481688, -0.019530296)
+size = Vector3(0.5, 10, 20)
+
+[node name="Cover" type="Node3D" parent="RoomCombatA" unique_id=1881354337]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="RoomCombatA/Cover" unique_id=1531331832]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.512206, 0.7554276, -0.6391196)
+size = Vector3(3.13, 1.275, 0.37)
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=2081926715]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10.7195015, 0.3, 0)
+
+[node name="Key" type="Marker3D" parent="." unique_id=1605936651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6064577, 0.573514, 0)
+script = ExtResource("2_8lino")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Key" unique_id=1890921791]
+radius = 0.2
+material = SubResource("StandardMaterial3D_key")
+
+[node name="ExitDoor" type="Marker3D" parent="." unique_id=1384889086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.867028, 1.1426165, 0)
+script = ExtResource("2_8lino")
+action = 1
+
+[node name="Door" type="CSGBox3D" parent="ExitDoor" unique_id=751061749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8858576, 0, 0)
+size = Vector3(1, 2, 1)
+material = SubResource("StandardMaterial3D_door")

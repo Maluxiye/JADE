@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://diojr813fj6cd"]
+
+[ext_resource type="PackedScene" uid="uid://dv6rre8ibm61y" path="res://Assets/Chest/DungeonChest.glb" id="1_k6gn5"]
+
+[node name="DungeonChest" unique_id=1176974334 instance=ExtResource("1_k6gn5")]

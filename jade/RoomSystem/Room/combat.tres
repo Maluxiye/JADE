@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BRoomTypeData" format=3 uid="uid://cxqo64e6usnqg"]
+
+[ext_resource type="Script" uid="uid://c5k2txefy0n73" path="res://RoomSystem/Data/B-room-data.gd" id="1_grhld"]
+[ext_resource type="Resource" uid="uid://bqpcf0re6xrd1" path="res://RoomSystem/Room/combat_a.tres" id="2_nuj17"]
+[ext_resource type="Script" uid="uid://dlk1own73shj2" path="res://RoomSystem/Data/B-room-type-data.gd" id="2_qjd4x"]
+[ext_resource type="Resource" uid="uid://cvp3rn0da1x81" path="res://RoomSystem/Room/combat_b.tres" id="3_axlg0"]
+
+[resource]
+script = ExtResource("2_qjd4x")
+rooms = Array[ExtResource("1_grhld")]([ExtResource("2_nuj17"), ExtResource("3_axlg0")])
+metadata/_custom_type_script = "uid://dlk1own73shj2"

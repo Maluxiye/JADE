@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="crystal_lantern.glb" id="1_lamp"]
+
+[node name="CrystalLantern" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_lamp")]
+
+[node name="JadeLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.177, 0)
+light_color = Color(0.22, 1, 0.79, 1)
+light_energy = 1.35
+omni_range = 3.2
+
+[node name="Grip" type="Marker3D" parent="."]
+position = Vector3(0, 0.4767, 0)

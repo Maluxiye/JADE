@@ -10,6 +10,8 @@
 
 项目中的所有代码按职责归入 Logic、Manager、Data 三类。每个脚本只声明一种类型，大小写须与下表一致。
 
+先按所属系统组织脚本，再在系统目录下按职责放入 `Data/`、`Logic/` 或 `Manager/`。例如，房间管理器位于 `res://RoomSystem/Manager/B-room-manager.gd`。统筹多个系统的全局管理脚本放在项目根目录的 `Manager/`，例如 `res://Manager/B-game-manager.gd`。
+
 | 脚本类型 | 职责 | 容器搜索功能示例 |
 | --- | --- | --- |
 | Logic | 实现具体行为、交互和玩法规则。 | 根据玩家距离和容器状态判断能否打开容器。 |

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Floot/Dungeon_Floor_4m.glb" id="1_model"]
+[ext_resource type="Material" path="res://Assets/Floot/Floor_Stone.tres" id="2_stone"]
+
+[node name="Floor4m" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+position = Vector3(0, -0.002, 0)
+
+[node name="Flagstone_01" parent="Model" index="0"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_02" parent="Model" index="1"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_03" parent="Model" index="2"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_04" parent="Model" index="3"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_05" parent="Model" index="4"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_06" parent="Model" index="5"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_07" parent="Model" index="6"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_08" parent="Model" index="7"]
+material_override = ExtResource("2_stone")
+
+[node name="Flagstone_09" parent="Model" index="8"]
+material_override = ExtResource("2_stone")
+
+[node name="Mortar" parent="Model" index="9"]
+material_override = ExtResource("2_stone")
+
+[node name="Moss" parent="Model" index="10"]
+material_override = ExtResource("2_stone")
+
+[editable path="Model"]

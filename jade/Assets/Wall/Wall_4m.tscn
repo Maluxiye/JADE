@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Wall/Dungeon_Wall_4m_Godot.glb" id="1_model"]
+[ext_resource type="Material" path="res://Assets/Wall/Wall_Stone.tres" id="2_stone"]
+
+[node name="Wall4m" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+position = Vector3(-2, -1.4, 0)
+
+[node name="Dungeon_Wall_4m" parent="Model" index="0"]
+material_override = ExtResource("2_stone")
+
+[editable path="Model"]
