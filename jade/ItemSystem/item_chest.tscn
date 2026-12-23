@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ItemSystem/Logic/B-item-chest.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Chest/dungeon_chest.tscn" id="2"]
+
+[node name="Chest" type="Marker3D"]
+script = ExtResource("1")
+interaction_distance = 2.6
+interaction_prompt = "宝箱 A"
+initial_items = Dictionary[StringName, int]({&"10001": 2})
+
+[node name="Model" parent="." instance=ExtResource("2")]
+position = Vector3(0,-0.33,0)
+rotation = Vector3(0,-1.570796,0)

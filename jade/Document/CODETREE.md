@@ -9,13 +9,22 @@
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
 | --- | --- | --- | --- |
 | 游戏管理器 | BGameManager | 协调全局游戏流程和跨场景生命周期。 | `res://Manager/B-game-manager.gd` |
-| 第一人称玩家 | BPlayer | 控制玩家的第一人称视角、步行和房间交互。 | `res://PlayerSystem/Logic/B-player.gd` |
+| 第一人称玩家 | BPlayer | 控制玩家的第一人称视角、步行和场景交互。 | `res://PlayerSystem/Logic/B-player.gd` |
 | 房间管理器 | BRoomManager | 协调单局房间的加载、交互、单向切换和撤离结算。 | `res://RoomSystem/Manager/B-room-manager.gd` |
 | 房间地形配置 | BRoomData | 保存单个房间地形的唯一标识、类型和场景引用。 | `res://RoomSystem/Data/B-room-data.gd` |
 | 房间类型配置 | BRoomTypeData | 保存一个房间类型的抽取权重和可用地形清单。 | `res://RoomSystem/Data/B-room-type-data.gd` |
 | 房间抽取 | BRoomSelection | 校验房间目录并先按权重抽取类型，再从该类型内等概率抽取地形。 | `res://RoomSystem/Logic/B-room-selection.gd` |
-| 房间交互点 | BRoomInteractable | 定义手动摆放的钥匙、出口门和撤离点的交互位置与距离。 | `res://RoomSystem/Logic/B-room-interactable.gd` |
+| 游戏交互点 | BGameInteractable | 定义交互提示、距离、优先级和可用条件，向所属对象发出交互请求。 | `res://InteractionSystem/Logic/B-game-interactable.gd` |
+| 交互管理器 | BInteractionManager | 从玩家视点筛选交互目标并提交交互请求。 | `res://InteractionSystem/Manager/B-interaction-manager.gd` |
 | 房间实例 | BRoom | 校验手动摆放的房间组件并管理本次访问中的钥匙、出口锁与交互提示。 | `res://RoomSystem/Logic/B-room.gd` |
+| 物品定义 | BItemData | 保存物品表中一行的共享属性。 | `res://ItemSystem/Data/B-item-data.gd` |
+| 物品数据库 | BItemDatabase | 校验并加载物品表，提供定义和图标查询。 | `res://ItemSystem/Data/B-item-database.gd` |
+| 通用库存 | BInventory | 校验并原子增减和转移物品数量。 | `res://ItemSystem/Data/B-inventory.gd` |
+| 物品列表行 | BItemRow | 显示图标、名称与数量并上报点击的物品 ID。 | `res://ItemSystem/Logic/B-item-row.gd` |
+| 纵向物品列表 | BItemList | 绑定库存并刷新物品行，转发点击事件。 | `res://ItemSystem/Logic/B-item-list.gd` |
+| 物品宝箱 | BItemChest | 在首次交互时初始化独立库存并打开玩家的物品面板。 | `res://ItemSystem/Logic/B-item-chest.gd` |
+| 物品面板 | BItemPanel | 管理双栏库存绑定、数量选择与双向存取。 | `res://ItemSystem/Manager/B-item-panel.gd` |
+| 物品系统验证 | BItemCheck | 提供双宝箱验证场景并检查配置和库存交互。 | `res://ItemSystem/Logic/B-item-check.gd` |
 
 ## 登记约定
 

@@ -10,18 +10,29 @@ signal room_changed(room: BRoomData, room_number: int)
 signal feedback_requested(message: String)
 signal run_extracted(room_count: int)
 
+## 标识本局处于空闲、进行中、切换房间或已撤离状态。
 enum RunState { IDLE, ACTIVE, SWITCHING, EXTRACTED }
 
+## 挂载当前房间实例的父节点。
 @export var room_container: Node3D
+## 进入房间时要移动到出生点的玩家角色。
 @export var player: CharacterBody3D
+## 每局开始时固定加载的战斗房间。
 @export var first_room: BRoomData
+## 随机选择后续房间时使用的类型、权重和地形配置。
 @export var room_types: Array[BRoomTypeData] = []
+## 是否在管理器就绪后自动开始一局。
 @export var auto_start: bool = false
-@export_flags_3d_physics var obstruction_mask: int = 1
+## 用于在撤离时关闭交互并在重新开局时恢复交互。
+@export var interaction_manager: BInteractionManager
 
+## 当前流程状态，用于判断能否开局、切换房间或响应交互。
 var _state: RunState = RunState.IDLE
+## 当前已加载并负责接收交互的房间实例。
 var _room: BRoom
+## 当前房间在本局中的序号。
 var _room_number := 0
+## 抽取下一间房间的类型和地形时使用的随机数生成器。
 var _rng := RandomNumberGenerator.new()
 
 
@@ -49,45 +60,41 @@ func start_run() -> bool:
 	return _load_room(first_room, 1)
 
 
-## 在玩家的物理帧内查询，以玩家视点作为距离和遮挡检测的起点。
-func get_interaction_target(origin: Vector3) -> BRoomInteractable:
-	if _state != RunState.ACTIVE or not is_instance_valid(_room):
-		return null
-	return _room.get_interaction_target(origin, player.get_rid(), obstruction_mask)
+## 只接受当前房间和本局玩家的请求。
+func _can_receive(actor: BPlayer, room: BRoom) -> bool:
+	return _state == RunState.ACTIVE and actor == player and room == _room
 
 
-## 返回当前交互目标的提示，没有目标时返回空字符串。
-func get_interaction_prompt(origin: Vector3) -> String:
-	var target := get_interaction_target(origin)
-	return _room.get_prompt(target) if target != null else ""
+func _on_key_interacted(actor: BPlayer, room: BRoom) -> void:
+	if _can_receive(actor, room) and room.pick_up_key():
+		feedback_requested.emit("出口已解锁")
 
 
-## 一次按键提交一次请求。重新检查当前目标，使旧房或已离开范围的请求失效。
-func interact(target: BRoomInteractable, origin: Vector3) -> bool:
-	if not is_instance_valid(target) or target != get_interaction_target(origin):
-		return false
-	match target.action:
-		BRoomInteractable.Action.PICKUP:
-			if _room.pick_up_key():
-				feedback_requested.emit("出口已解锁")
-				return true
-		BRoomInteractable.Action.OPEN_DOOR:
-			if not _room.is_exit_unlocked():
-				feedback_requested.emit("需要本房钥匙")
-				return false
-			return _advance()
-		BRoomInteractable.Action.EXTRACT:
-			_state = RunState.EXTRACTED
-			run_extracted.emit(_room_number)
-			return true
-	return false
+func _on_door_interacted(actor: BPlayer, room: BRoom) -> void:
+	if not _can_receive(actor, room):
+		return
+	if not room.is_exit_unlocked():
+		feedback_requested.emit("需要本房钥匙")
+		return
+	_advance()
+
+
+func _on_extraction_interacted(actor: BPlayer, room: BRoom) -> void:
+	if not _can_receive(actor, room):
+		return
+	_state = RunState.EXTRACTED
+	if is_instance_valid(interaction_manager):
+		interaction_manager.interaction_enabled = false
+	run_extracted.emit(_room_number)
 
 
 ## 校验随机房间目录，抽取并加载下一间房间。
 func _advance() -> bool:
+	# 房间目录的校验结果，非空时停止切换并反馈原因。
 	var error := BRoomSelection.get_catalog_error(room_types, first_room)
 	if not error.is_empty():
 		return _report_failure(error)
+	# 随机抽中的下一个房间配置，无可用房间时为空。
 	var next_room := BRoomSelection.pick_next(room_types, _rng)
 	if next_room == null:
 		return _report_failure("没有可抽取的房间地形。")
@@ -96,14 +103,18 @@ func _advance() -> bool:
 
 ## 校验目标房间后切换场景并将玩家移至出生点，校验失败时恢复此前的流程状态。
 func _load_room(data: BRoomData, room_number: int) -> bool:
+	# 切换前的流程状态，加载失败时用于恢复。
 	var previous_state := _state
 	_state = RunState.SWITCHING
 	if data.room_id.is_empty() or data.scene == null or not data.scene.can_instantiate():
 		_state = previous_state
 		return _report_failure("房间 [%s] 缺少有效的 ID 或场景。" % data.room_id)
 
+	# 新场景实例化得到的根节点，尚未检查脚本类型。
 	var instance := data.scene.instantiate()
+	# 尝试转换为房间脚本的根节点，用于检查房间配置。
 	var candidate := instance as BRoom
+	# 新房间加载失败的原因，默认提示根节点缺少房间脚本。
 	var error := "根节点缺少 BRoom 脚本。"
 	if candidate != null:
 		error = candidate.get_setup_error(data.room_type)
@@ -117,6 +128,10 @@ func _load_room(data: BRoomData, room_number: int) -> bool:
 		_room.get_parent().remove_child(_room)
 		_room.queue_free()
 	candidate.reset_visit()
+	candidate.key.interacted.connect(_on_key_interacted.bind(candidate))
+	candidate.exit_door.interacted.connect(_on_door_interacted.bind(candidate))
+	if candidate.extraction_point != null:
+		candidate.extraction_point.interacted.connect(_on_extraction_interacted.bind(candidate))
 	room_container.add_child(candidate)
 	player.global_transform = candidate.player_spawn.global_transform
 	player.velocity = Vector3.ZERO
@@ -124,6 +139,8 @@ func _load_room(data: BRoomData, room_number: int) -> bool:
 	_room = candidate
 	_room_number = room_number
 	_state = RunState.ACTIVE
+	if previous_state == RunState.EXTRACTED and is_instance_valid(interaction_manager):
+		interaction_manager.interaction_enabled = true
 	room_changed.emit(data, _room_number)
 	return true
 

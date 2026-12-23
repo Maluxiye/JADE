@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://World.tscn" id="1"]
+[ext_resource type="Script" path="res://ItemSystem/Logic/B-item-check.gd" id="2"]
+[ext_resource type="Resource" path="res://RoomSystem/Room/combat_a.tres" id="3"]
+
+[node name="ItemCheck" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="RoomSystem" parent="." index="1"]
+first_room = ExtResource("3")

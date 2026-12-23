@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://cas7m43fndk2r"]
 
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_room"]
-[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="2_eepdt"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_eepdt"]
 [ext_resource type="PackedScene" path="res://Assets/Wall/Wall_4m.tscn" id="3_wall"]
 [ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="4_floor"]
 [ext_resource type="PackedScene" path="res://Assets/Pillar/Pillar_2p8m.tscn" id="5_pillar"]
 [ext_resource type="PackedScene" uid="uid://b57gl1u4h8x5s" path="res://Assets/Door/DungeonGate.glb" id="6_gate"]
 [ext_resource type="PackedScene" uid="uid://diojr813fj6cd" path="res://Assets/Chest/dungeon_chest.tscn" id="7_bvcg1"]
+[ext_resource type="Script" uid="uid://yhhnjoabbe4y" path="res://ItemSystem/Logic/B-item-chest.gd" id="item_chest"]
 
 [sub_resource type="BoxShape3D" id="FloorBox"]
 size = Vector3(50, 0.5, 38)
@@ -24,7 +25,7 @@ size = Vector3(1, 4, 6)
 size = Vector3(3, 4, 1)
 
 [sub_resource type="BoxShape3D" id="Box_4_4_2"]
-size = Vector3(4, 4, 2)
+size = Vector3(4, 4, 0.9413452)
 
 [sub_resource type="BoxShape3D" id="Box_1_4_4"]
 size = Vector3(1, 4, 4)
@@ -63,13 +64,13 @@ size = Vector3(1, 4, 10)
 size = Vector3(8, 4, 1)
 
 [sub_resource type="BoxShape3D" id="Box_2_4_2"]
-size = Vector3(2, 4, 2)
+size = Vector3(0.6810913, 4, 2.845581)
 
 [sub_resource type="BoxShape3D" id="Box_6_4_1"]
 size = Vector3(6, 4, 1)
 
 [sub_resource type="BoxShape3D" id="Box_5_4_2"]
-size = Vector3(5, 4, 2)
+size = Vector3(5, 4, 0.87371826)
 
 [node name="RoomCombatC" type="Node3D" unique_id=1716838651 node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
 script = ExtResource("1_room")
@@ -594,13 +595,14 @@ shape = SubResource("Box_3_4_1")
 transform = Transform3D(0.7518797, 0, 0, 0, 1.4285715, 0, 0, 0, 1.4124293, 0, 0, 0)
 
 [node name="Wall3" type="StaticBody3D" parent="Terrain/Ossuary" unique_id=1069056184]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 5.51266)
 
 [node name="Collision" type="CollisionShape3D" parent="Terrain/Ossuary/Wall3" unique_id=992931123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007293701)
 shape = SubResource("Box_4_4_2")
 
 [node name="Segment1" parent="Terrain/Ossuary/Wall3" unique_id=1628541494 instance=ExtResource("3_wall")]
-transform = Transform3D(1.0025063, 0, 0, 0, 1.4285715, 0, 0, 0, 2.8248587, 0, 0, 0)
+transform = Transform3D(1.003, 0, 0, 0, 1.429, 0, 0, 0, 1.4, 0, 0, 0)
 
 [node name="Wall4" type="StaticBody3D" parent="Terrain/Ossuary" unique_id=878367761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 2, 2)
@@ -872,8 +874,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 2, 24.5)
 [node name="Collision" type="CollisionShape3D" parent="Terrain/OathSanctuary/Wall6" unique_id=1236495343]
 shape = SubResource("Box_1_4_1")
 
-[node name="Segment1" parent="Terrain/OathSanctuary/Wall6" unique_id=2112251309 instance=ExtResource("3_wall")]
-transform = Transform3D(0.25062656, 0, 0, 0, 1.4285715, 0, 0, 0, 1.4124293, 0, 0, 0)
+[node name="Visual" parent="Terrain/OathSanctuary/Wall6" unique_id=748762029 instance=ExtResource("5_pillar")]
+transform = Transform3D(1.0729614, 0, 0, 0, 1.4285715, 0, 0, 0, 1.0729614, 0, 0, 0)
 
 [node name="Wall7" type="StaticBody3D" parent="Terrain/OathSanctuary" unique_id=417020186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2, 13.5)
@@ -950,19 +952,21 @@ transform = Transform3D(0, 0, -1.4124293, 0, 1.4285715, 0, 0.877193, 0, 0, 0, 0,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 2, 14)
 
 [node name="Collision" type="CollisionShape3D" parent="Terrain/EastPrison/Wall6" unique_id=301331694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0059814453)
 shape = SubResource("Box_4_4_2")
 
 [node name="Segment1" parent="Terrain/EastPrison/Wall6" unique_id=1924155907 instance=ExtResource("3_wall")]
-transform = Transform3D(1.0025063, 0, 0, 0, 1.4285715, 0, 0, 0, 2.8248587, 0, 0, 0)
+transform = Transform3D(1.003, 0, 0, 0, 1.429, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Wall7" type="StaticBody3D" parent="Terrain/EastPrison" unique_id=2003152786]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 2, 16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.625854, 2, 15.897705)
 
 [node name="Collision" type="CollisionShape3D" parent="Terrain/EastPrison/Wall7" unique_id=1130944022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0030822754, 0, 0.12982178)
 shape = SubResource("Box_2_4_2")
 
 [node name="Segment1" parent="Terrain/EastPrison/Wall7" unique_id=156386386 instance=ExtResource("3_wall")]
-transform = Transform3D(0.5012531, 0, 0, 0, 1.4285715, 0, 0, 0, 2.8248587, 0, 0, 0)
+transform = Transform3D(-3.4969112e-08, 0, 1, 0, 1.429, 0, -0.8, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="Wall8" type="StaticBody3D" parent="Terrain/EastPrison" unique_id=1198247315]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2, 20.5)
@@ -1060,13 +1064,14 @@ shape = SubResource("Box_3_4_1")
 transform = Transform3D(0.7518797, 0, 0, 0, 1.4285715, 0, 0, 0, 1.4124293, 0, 0, 0)
 
 [node name="Wall6" type="StaticBody3D" parent="Terrain/WineCellar" unique_id=2111065627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 2, 31)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 2, 30.50207)
 
 [node name="Collision" type="CollisionShape3D" parent="Terrain/WineCellar/Wall6" unique_id=582537928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0046691895)
 shape = SubResource("Box_5_4_2")
 
 [node name="Segment1" parent="Terrain/WineCellar/Wall6" unique_id=1461725749 instance=ExtResource("3_wall")]
-transform = Transform3D(1.2531328, 0, 0, 0, 1.4285715, 0, 0, 0, 2.8248587, 0, 0, 0)
+transform = Transform3D(1.253, 0, 0, 0, 1.429, 0, 0, 0, 1.4, 0, 0, 0)
 
 [node name="Wall7" type="StaticBody3D" parent="Terrain/WineCellar" unique_id=2033276550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 2, 32.5)
@@ -1202,7 +1207,7 @@ shape = SubResource("Box_1_4_1")
 transform = Transform3D(1.0729614, 0, 0, 0, 1.4285715, 0, 0, 0, 1.0729614, 0, 0, 0)
 
 [node name="Pillar9" type="StaticBody3D" parent="Terrain/Pillars" unique_id=752932500]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.496758, 2, 26.676956)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.542576, 2, 26.531012)
 
 [node name="Collision" type="CollisionShape3D" parent="Terrain/Pillars/Pillar9" unique_id=1381716614]
 shape = SubResource("Box_1_4_1")
@@ -1219,12 +1224,11 @@ autosmooth = true
 radius = 0.2
 
 [node name="ExitDoor" type="Marker3D" parent="." unique_id=1093010062]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.71, 0, 17.246498)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.71, 1.15, 17.246)
 script = ExtResource("2_eepdt")
-action = 1
 
 [node name="Door" parent="ExitDoor" unique_id=284625377 instance=ExtResource("6_gate")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.7635956)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -1.2205482, 0.76399994)
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1920539528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0797367, 0, -14.998949)
@@ -1242,3 +1246,13 @@ omni_range = 3.6706247
 
 [node name="DungeonChest" parent="chests" unique_id=1176974334 instance=ExtResource("7_bvcg1")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.6444025, 0, -8.581667)
+
+[node name="Loot" type="Marker3D" parent="chests/DungeonChest" unique_id=1649471981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+script = ExtResource("item_chest")
+initial_items = Dictionary[StringName, int]({
+&"001": 4,
+&"10001": 2
+})
+interaction_prompt = "搜索宝箱"
+interaction_distance = 2.6

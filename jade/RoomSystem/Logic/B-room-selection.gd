@@ -9,7 +9,9 @@ extends RefCounted
 
 ## 检查房间目录中的类型、权重和房间标识，返回首个配置错误，校验通过时返回空字符串。
 static func get_catalog_error(types: Array[BRoomTypeData], first_room: BRoomData) -> String:
+	# 记录已登记的房间 ID，保留首房引用以允许它在随机池中登记一次。
 	var room_ids: Dictionary[StringName, BRoomData] = {first_room.room_id: first_room}
+	# 记录已检查的房间类型，用于发现重复配置。
 	var configured_types: Dictionary[int, bool] = {}
 	for type_data in types:
 		if type_data == null:
@@ -36,12 +38,16 @@ static func get_catalog_error(types: Array[BRoomTypeData], first_room: BRoomData
 
 ## 按权重抽取可用的房间类型，再等概率抽取该类型下的有效地形，无可用地形时返回空值。
 static func pick_next(types: Array[BRoomTypeData], rng: RandomNumberGenerator) -> BRoomData:
+	# 具有可用地形且权重大于零的类型权重。
 	var eligible_weights: Array[float] = []
+	# 各类型的可用地形池，索引与有效权重一一对应。
 	var room_pools: Array[Array] = []
+	# 有效类型中的最大权重，用作缩放权重的除数。
 	var largest_weight := 0.0
 	for type_data in types:
 		if type_data == null or type_data.weight <= 0.0:
 			continue
+		# 当前类型下可成功实例化的地形清单。
 		var rooms: Array[BRoomData] = []
 		for room in type_data.rooms:
 			if room != null and room.scene != null and room.scene.can_instantiate():
@@ -53,8 +59,10 @@ static func pick_next(types: Array[BRoomTypeData], rng: RandomNumberGenerator) -
 	if room_pools.is_empty():
 		return null
 
+	# 按最大权重等比例缩放后供随机抽取使用的权重。
 	var weights := PackedFloat32Array()
 	for weight in eligible_weights:
 		weights.append(weight / largest_weight)
+	# 按权重抽中的类型所对应的地形池。
 	var pool: Array = room_pools[rng.rand_weighted(weights)]
 	return pool[rng.randi_range(0, pool.size() - 1)]

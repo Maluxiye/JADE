@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://jd877aj0aqvq"]
 
+[ext_resource type="PackedScene" path="res://ItemSystem/item_chest.tscn" id="item_chest"]
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_0ecqh"]
-[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="2_8lino"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_8lino"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_key"]
 albedo_color = Color(1, 0.7, 0.12, 1)
@@ -61,9 +62,16 @@ material = SubResource("StandardMaterial3D_key")
 [node name="ExitDoor" type="Marker3D" parent="." unique_id=1384889086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.867028, 1.1426165, 0)
 script = ExtResource("2_8lino")
-action = 1
 
 [node name="Door" type="CSGBox3D" parent="ExitDoor" unique_id=751061749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8858576, 0, 0)
 size = Vector3(1, 2, 1)
 material = SubResource("StandardMaterial3D_door")
+
+[node name="ChestA" parent="." instance=ExtResource("item_chest")]
+position = Vector3(-9.4, 0.58, -1.2)
+
+[node name="ChestB" parent="." instance=ExtResource("item_chest")]
+position = Vector3(-9.4, 0.58, 1.2)
+interaction_prompt = "宝箱 B"
+initial_items = Dictionary[StringName, int]({&"10001": 7, &"001": 4})

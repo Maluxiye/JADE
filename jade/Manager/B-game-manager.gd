@@ -5,3 +5,12 @@
 
 class_name BGameManager
 extends Node
+
+## 供背包、宝箱和界面共用的全局物品数据库。
+var item_database := BItemDatabase.new()
+## 标记物品表是否已成功加载。
+var items_ready := false
+
+
+func _ready() -> void:
+	items_ready = item_database.load_csv()

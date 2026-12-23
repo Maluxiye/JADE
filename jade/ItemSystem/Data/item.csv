@@ -1,0 +1,3 @@
+item_id,item_name,category,rarity,base_value,icon_path,description
+10001,小型治疗药水,消耗品,普通,50,res://ItemSystem/Data/potion.svg,恢复少量生命值。
+001,铁矿石,材料,,12,res://ItemSystem/Data/ore.svg,"未经提炼的矿石, 可用于锻造。"

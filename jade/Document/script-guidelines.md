@@ -38,6 +38,28 @@ class_name BSearchManager
 extends Node
 ```
 
+### 3.1 变量注释
+
+每个成员变量（含 `@export`、`@onready`）、局部变量、常量和枚举都必须在声明的上一行用中文说明用途。新增或修改声明时，同步补充或更新注释，确保说明与实际行为一致。
+
+- 成员变量、常量和枚举使用 `##` 文档注释。局部变量使用 `#` 普通注释，与声明保持相同缩进。
+- 说明变量保存什么数据、用于什么操作或判断，避免只翻译变量名。
+- 数值有单位、取值限制或特殊值时，写清其含义。布尔值说明控制的行为或表示的状态。
+- 数组说明元素的含义和用途。字典说明键和值分别代表什么。
+
+```gdscript
+## 玩家水平步行速度，单位为米每秒。
+@export_range(0.1, 20.0, 0.1, "or_greater") var walk_speed := 4.0
+
+## 按物品 ID 记录当前库存数量。
+var _items: Dictionary[StringName, int] = {}
+
+func can_remove(id: StringName, count: int) -> bool:
+	# 预计扣除后的库存数量，用于判断库存是否充足。
+	var remaining: int = _items.get(id, 0) - count
+	return count > 0 and remaining >= 0
+```
+
 ## 4. 登记脚本
 
 每创建一个脚本，必须在同一次修改中将其登记到项目根目录的 `CODETREE.md`。首次登记时，若文件尚不存在，则创建该文件。每个脚本占一行，以实际的 `res://` 路径为准；移动或重命名时更新原记录，删除脚本时移除对应记录。

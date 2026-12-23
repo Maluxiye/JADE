@@ -6,6 +6,9 @@
 class_name BRoomTypeData
 extends Resource
 
+## 此清单对应的房间类型。
 @export var room_type: BRoomData.RoomType = BRoomData.RoomType.COMBAT
+## 抽取该类型的相对权重，设为零时不参与随机抽取。
 @export_range(0.0, 100.0, 0.1, "or_greater") var weight: float = 1.0
+## 抽中此类型后供等概率选择的地形清单。
 @export var rooms: Array[BRoomData] = []

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://j26rjatyf2g1"]
 
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_v6x21"]
-[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="2_n8ss3"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_n8ss3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_key"]
 albedo_color = Color(1, 0.7, 0.12, 1)
@@ -74,7 +74,6 @@ material = SubResource("StandardMaterial3D_key")
 [node name="ExitDoor" type="Marker3D" parent="." unique_id=1384889086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.867028, 1.1426165, 0)
 script = ExtResource("2_n8ss3")
-action = 1
 
 [node name="Door" type="CSGBox3D" parent="ExitDoor" unique_id=751061749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8858576, 0, 0)
