@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dnap3qlu2n6gr"]
+
+[ext_resource type="PackedScene" uid="uid://b57gl1u4h8x5s" path="res://Assets/Door/DungeonGate.glb" id="1_fjhvc"]
+
+[node name="DungeonGate" unique_id=1696681233 instance=ExtResource("1_fjhvc")]

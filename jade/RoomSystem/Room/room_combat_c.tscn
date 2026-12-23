@@ -661,8 +661,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 2, 5.5)
 [node name="Collision" type="CollisionShape3D" parent="Terrain/NorthPrayerRoom/Wall3" unique_id=869032060]
 shape = SubResource("Box_1_4_1")
 
-[node name="Segment1" parent="Terrain/NorthPrayerRoom/Wall3" unique_id=1850158311 instance=ExtResource("3_wall")]
-transform = Transform3D(0.25062656, 0, 0, 0, 1.4285715, 0, 0, 0, 1.4124293, 0, 0, 0)
+[node name="Visual3" parent="Terrain/NorthPrayerRoom/Wall3" unique_id=236893619 instance=ExtResource("5_pillar")]
+transform = Transform3D(1.0729614, 0, 0, 0, 1.4285715, 0, 0, 0, 1.0729614, 0, 0, 0)
 
 [node name="Wall4" type="StaticBody3D" parent="Terrain/NorthPrayerRoom" unique_id=1194307351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 2, 2.5)
@@ -833,8 +833,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 2, 11.5)
 [node name="Collision" type="CollisionShape3D" parent="Terrain/OathSanctuary/Wall3" unique_id=450366378]
 shape = SubResource("Box_1_4_1")
 
-[node name="Segment1" parent="Terrain/OathSanctuary/Wall3" unique_id=652831667 instance=ExtResource("3_wall")]
-transform = Transform3D(0.25062656, 0, 0, 0, 1.4285715, 0, 0, 0, 1.4124293, 0, 0, 0)
+[node name="Visual2" parent="Terrain/OathSanctuary/Wall3" unique_id=675183310 instance=ExtResource("5_pillar")]
+transform = Transform3D(1.0729614, 0, 0, 0, 1.4285715, 0, 0, 0, 1.0729614, 0, 0, 0)
 
 [node name="Wall4" type="StaticBody3D" parent="Terrain/OathSanctuary" unique_id=239706113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 2, 20)

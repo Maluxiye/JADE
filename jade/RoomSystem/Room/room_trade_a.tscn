@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://cwq1qe35s7etv"]
+
+[ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_ax766"]
+[ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="2_o5jcl"]
+[ext_resource type="PackedScene" path="res://Assets/Wall/Wall_4m.tscn" id="3_gvjmx"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://RoomSystem/Logic/B-room-interactable.gd" id="4_4844n"]
+[ext_resource type="PackedScene" uid="uid://dnap3qlu2n6gr" path="res://Assets/Door/dungeon_gate.tscn" id="5_53mb4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rb8fw"]
+size = Vector3(15.972961, 0.49780273, 19.967285)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rl64m"]
+size = Vector3(15.944611, 3.165741, 0.67541504)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ctnox"]
+size = Vector3(15.828247, 3.1800232, 0.64819336)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4dqxi"]
+size = Vector3(0.64990234, 3.17807, 19.978271)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jv33t"]
+size = Vector3(0.67333984, 3.1807556, 19.948242)
+
+[node name="RoomTradeA" type="Node3D" unique_id=741805879 node_paths=PackedStringArray("exit_door")]
+script = ExtResource("1_ax766")
+exit_door = NodePath("Door")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=501449142]
+
+[node name="Floors" type="Node3D" parent="Terrain" unique_id=882836129]
+
+[node name="Slab" type="StaticBody3D" parent="Terrain/Floors" unique_id=539099527]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Floors/Slab" unique_id=1961462994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012969971, -0.25109863, -0.010498047)
+shape = SubResource("BoxShape3D_rb8fw")
+
+[node name="Floor4m" parent="Terrain/Floors/Slab" unique_id=909106563 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Floor4m2" parent="Terrain/Floors/Slab" unique_id=195162149 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4.008826)
+
+[node name="Floor4m3" parent="Terrain/Floors/Slab" unique_id=1820158609 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Floor4m4" parent="Terrain/Floors/Slab" unique_id=297196000 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4.008826)
+
+[node name="Floor4m5" parent="Terrain/Floors/Slab" unique_id=2137898725 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 8.012336)
+
+[node name="Floor4m6" parent="Terrain/Floors/Slab" unique_id=1545264639 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4.00351)
+
+[node name="Floor4m17" parent="Terrain/Floors/Slab" unique_id=771341085 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Floor4m18" parent="Terrain/Floors/Slab" unique_id=1769919938 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4.008826)
+
+[node name="Floor4m19" parent="Terrain/Floors/Slab" unique_id=2130435833 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8.012336)
+
+[node name="Floor4m20" parent="Terrain/Floors/Slab" unique_id=1237968349 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4.00351)
+
+[node name="Floor4m7" parent="Terrain/Floors/Slab" unique_id=141236445 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 8.012336)
+
+[node name="Floor4m8" parent="Terrain/Floors/Slab" unique_id=653023200 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4.00351)
+
+[node name="Floor4m9" parent="Terrain/Floors/Slab" unique_id=1194577268 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Floor4m10" parent="Terrain/Floors/Slab" unique_id=614494301 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4.008826)
+
+[node name="Floor4m25" parent="Terrain/Floors/Slab" unique_id=1911404024 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+
+[node name="Floor4m26" parent="Terrain/Floors/Slab" unique_id=262007304 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="Floor4m27" parent="Terrain/Floors/Slab" unique_id=21471521 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -8)
+
+[node name="Floor4m29" parent="Terrain/Floors/Slab" unique_id=881084208 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+
+[node name="Floor4m13" parent="Terrain/Floors/Slab" unique_id=1294543556 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 8.012336)
+
+[node name="Floor4m14" parent="Terrain/Floors/Slab" unique_id=729337515 instance=ExtResource("2_o5jcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4.00351)
+
+[node name="Walls" type="Node3D" parent="Terrain" unique_id=973338312]
+
+[node name="Wall1" type="StaticBody3D" parent="Terrain/Walls" unique_id=415847524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39586687, 9.208591)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Walls/Wall1" unique_id=1955280171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007003784, 1.595993, 0.40655518)
+shape = SubResource("BoxShape3D_rl64m")
+
+[node name="Wall4m" parent="Terrain/Walls/Wall1" unique_id=1537850602 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 2, 1.389, 0.407)
+
+[node name="Wall4m2" parent="Terrain/Walls/Wall1" unique_id=813418772 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 6, 1.389, 0.407)
+
+[node name="Wall4m5" parent="Terrain/Walls/Wall1" unique_id=726780330 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -6, 1.389, 0.407)
+
+[node name="Wall4m6" parent="Terrain/Walls/Wall1" unique_id=1837871118 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -2, 1.389, 0.407)
+
+[node name="Wall2" type="StaticBody3D" parent="Terrain/Walls" unique_id=574627305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39586687, -10.007397)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Walls/Wall2" unique_id=1925775693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035095215, 1.588974, 0.33068848)
+shape = SubResource("BoxShape3D_ctnox")
+
+[node name="Wall4m" parent="Terrain/Walls/Wall2" unique_id=1725913779 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 2, 1.38, 0.34006977)
+
+[node name="Wall4m2" parent="Terrain/Walls/Wall2" unique_id=1907002691 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 6, 1.38, 0.34)
+
+[node name="Wall4m4" parent="Terrain/Walls/Wall2" unique_id=1345390499 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -2, 1.38, 0.34)
+
+[node name="Wall4m5" parent="Terrain/Walls/Wall2" unique_id=1643691147 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -6, 1.38, 0.34)
+
+[node name="Wall3" type="StaticBody3D" parent="Terrain/Walls" unique_id=423501485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6058807, 0.39586687, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Walls/Wall3" unique_id=1758670807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011474609, 1.5787201, -0.008422852)
+shape = SubResource("BoxShape3D_4dqxi")
+
+[node name="Wall4m" parent="Terrain/Walls/Wall3" unique_id=1146153020 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 0)
+
+[node name="Wall4m2" parent="Terrain/Walls/Wall3" unique_id=438409793 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 4)
+
+[node name="Wall4m3" parent="Terrain/Walls/Wall3" unique_id=604985986 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 8)
+
+[node name="Wall4m4" parent="Terrain/Walls/Wall3" unique_id=337979600 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, -4)
+
+[node name="Wall4m5" parent="Terrain/Walls/Wall3" unique_id=1385288392 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, -8)
+
+[node name="Wall4" type="StaticBody3D" parent="Terrain/Walls" unique_id=1592788415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5954676, 0.39586687, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Walls/Wall4" unique_id=1841111069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007324219, 1.5839691, -0.0063476563)
+shape = SubResource("BoxShape3D_jv33t")
+
+[node name="Wall4m" parent="Terrain/Walls/Wall4" unique_id=1983773576 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 0)
+
+[node name="Wall4m2" parent="Terrain/Walls/Wall4" unique_id=355987115 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 4)
+
+[node name="Wall4m3" parent="Terrain/Walls/Wall4" unique_id=882461947 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, 8)
+
+[node name="Wall4m4" parent="Terrain/Walls/Wall4" unique_id=1992552727 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, -4)
+
+[node name="Wall4m5" parent="Terrain/Walls/Wall4" unique_id=72892054 instance=ExtResource("3_gvjmx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3, 0, -1, 0, -4.371139e-08, 0, 1.38, -8)
+
+[node name="Door" type="Marker3D" parent="." unique_id=1756331893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.648668, 0, 0)
+script = ExtResource("4_4844n")
+action = 1
+
+[node name="DungeonGate" parent="Door" unique_id=1696681233 instance=ExtResource("5_53mb4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6782284, 0, 0)
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1395201741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5074873, 0, 0)
