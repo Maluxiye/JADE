@@ -1,6 +1,6 @@
 # 脚本中文名：物品宝箱
 # 脚本类型：Logic
-# 脚本作用：生成并保留独立物资、搜索耗时与完成状态，响应玩家交互。
+# 脚本作用：保存容器物资、搜索耗时和完成状态，提供交互提示。
 # 创建者：Maluxiye
 
 class_name BItemChest
@@ -56,14 +56,5 @@ func initialize(db: BItemDatabase, rng: RandomNumberGenerator, high: bool) -> bo
 	return true
 
 
-func _ready() -> void:
-	interacted.connect(_open)
-
-
 func get_prompt(_player: BPlayer) -> String:
 	return ("打开" if searched else "搜索") + interaction_prompt
-
-
-func _open(player: BPlayer) -> void:
-	if inventory != null and not player.item_panel.visible:
-		player.item_panel.open(self, player)

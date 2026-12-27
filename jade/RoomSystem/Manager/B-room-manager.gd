@@ -47,6 +47,11 @@ func get_run_state() -> RunState:
 	return _state
 
 
+## 供场景中的玩法管理器查询已加载的房间，开局前为空。
+func get_current_room() -> BRoom:
+	return _room
+
+
 ## 在空闲或已撤离时校验场景依赖和首房配置，并加载首个战斗房。
 func start_run() -> bool:
 	if _state != RunState.IDLE and _state != RunState.EXTRACTED:

@@ -12,7 +12,9 @@ extends Marker3D
 @export_range(0, 1, 0.01) var rare_chance := 0.25
 
 
-static func populate(room: Node, db: BItemDatabase, rng: RandomNumberGenerator) -> void:
+static func populate(room: Node, db: BItemDatabase, rng: RandomNumberGenerator) -> Array[BItemChest]:
+	# 本次成功投放的容器，供调用方连接交互信号。
+	var spawned: Array[BItemChest] = []
 	# 房间中可参与保底的点。
 	var enabled: Array[BSearchPoint] = []
 	# 常规判定成功或保底选中的点。
@@ -28,7 +30,7 @@ static func populate(room: Node, db: BItemDatabase, rng: RandomNumberGenerator) 
 	if enabled.is_empty():
 		if not points.is_empty():
 			push_warning("%s 的搜索刷新点全部禁用" % room.name)
-		return
+		return spawned
 	if selected.is_empty():
 		selected.append(enabled[rng.randi_range(0, enabled.size() - 1)])
 	for point in selected:
@@ -36,6 +38,8 @@ static func populate(room: Node, db: BItemDatabase, rng: RandomNumberGenerator) 
 		var chest: BItemChest = preload("res://SearchSystem/search_chest.tscn").instantiate()
 		if chest.initialize(db, rng, point.rare_chance >= 1 or rng.randf() < point.rare_chance):
 			point.add_child(chest)
+			spawned.append(chest)
 		else:
 			chest.free()
 			push_error("%s 无可生成的物品，请检查物品表与抽取权重" % point.name)
+	return spawned

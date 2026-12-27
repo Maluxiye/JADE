@@ -19,10 +19,6 @@ extends Node3D
 var _has_key := false
 
 
-func _ready() -> void:
-	BSearchPoint.populate(self, GameManager.item_database, RandomNumberGenerator.new())
-
-
 ## 按房间类型检查出生点和交互组件，返回首个配置错误，校验通过时返回空字符串。
 func get_setup_error(room_type: BRoomData.RoomType) -> String:
 	if not is_instance_valid(player_spawn) or not is_ancestor_of(player_spawn):

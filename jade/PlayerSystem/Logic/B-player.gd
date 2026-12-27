@@ -6,13 +6,8 @@
 class_name BPlayer
 extends CharacterBody3D
 
-## 当前背包负重上限，单位为千克，可随角色成长变化。
-@export_range(0, 1000, 1, "or_greater") var max_weight := 10
-
-## 玩家随身携带的物品库存。
-var backpack := BInventory.new(GameManager.item_database)
-## 玩家打开宝箱时使用的双栏存取面板。
-var item_panel: BItemPanel = preload("res://ItemSystem/item_panel.tscn").instantiate()
+## 操作被占用时暂停移动、转向和场景交互。
+var controls_locked := false
 
 ## 相机向上或向下转动的最大角度，以弧度表示。
 const MAX_LOOK_PITCH := deg_to_rad(89.0)
@@ -26,6 +21,8 @@ const MAX_LOOK_PITCH := deg_to_rad(89.0)
 ## 提供房间切换通知和操作反馈的房间管理器。
 @export var room_manager: BRoomManager
 
+## 跨房间保留的玩家背包组件。
+@onready var backpack: BPlayerBackpack = $Backpack
 ## 控制第一人称俯仰角并提供交互视点的相机。
 @onready var _camera: Camera3D = $Camera3D
 ## 显示当前目标可执行操作的提示标签。
@@ -38,7 +35,6 @@ const MAX_LOOK_PITCH := deg_to_rad(89.0)
 
 ## 玩家节点就绪时捕获鼠标，启用第一人称视角控制。
 func _ready() -> void:
-	add_child(item_panel)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if is_instance_valid(room_manager):
 		room_manager.feedback_requested.connect(_show_feedback)
@@ -46,9 +42,16 @@ func _ready() -> void:
 	_feedback_timer.timeout.connect(_feedback.hide)
 
 
+func set_controls_locked(locked: bool) -> void:
+	controls_locked = locked
+	if locked:
+		velocity = Vector3.ZERO
+		_prompt.hide()
+
+
 ## 处理未被界面消费的输入，切换鼠标捕获状态并更新朝向和俯仰角。
 func _unhandled_input(event: InputEvent) -> void:
-	if item_panel.visible:
+	if controls_locked:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -66,7 +69,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 每个物理帧施加重力，并在鼠标被捕获时按玩家朝向处理步行输入。
 func _physics_process(delta: float) -> void:
-	if item_panel.visible:
+	if controls_locked:
 		velocity = Vector3.ZERO
 		_prompt.hide()
 		return
@@ -96,7 +99,7 @@ func _update_interaction() -> void:
 
 	if Input.is_action_just_pressed("interact"):
 		interaction_manager.try_interact(self, _camera)
-		if item_panel.visible:
+		if controls_locked:
 			_prompt.hide()
 			return
 

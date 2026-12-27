@@ -8,14 +8,16 @@ extends Node
 
 ## 库存和面板测试使用的药水 ID。
 const POTION := &"10001"
-## 验证场景中持有背包和物品面板的玩家。
+## 验证场景中持有背包的玩家。
 @onready var player: BPlayer = $Player
+## 独立于玩家的场景级搜索管理器。
+@onready var search: BSearchManager = $SearchSystem
 ## 分别统计两个测试库存发出的内容变更信号次数。
 var changes := [0, 0]
 
 
 func _ready() -> void:
-	player.backpack.add_item(POTION, 3)
+	player.backpack.try_receive(POTION, 3)
 	if "--check-items" in OS.get_cmdline_user_args():
 		await $RoomSystem.room_changed
 		await get_tree().physics_frame
@@ -86,8 +88,8 @@ func _check_panel() -> bool:
 	var a: BItemChest = $RoomContainer.get_child(0).get_node("ChestA/Chest")
 	# 高价值容器用于检查切换目标。
 	var b: BItemChest = $RoomContainer.get_child(0).get_node("ChestB/Chest")
-	# 使用玩家持有的真实面板。
-	var panel := player.item_panel
+	# 使用探索场景提供的真实面板。
+	var panel := search.panel
 	assert(not a.rare and b.rare and a.inventory != b.inventory)
 	# 中断前的初始库存。
 	var original := a.inventory.get_items()
@@ -97,56 +99,111 @@ func _check_panel() -> bool:
 	player.global_position.z = a.global_position.z
 	$InteractionSystem.try_interact(player, player.get_node("Camera3D"))
 	assert(panel.visible and not a.searched and panel.left.get_child_count() == 0)
-	panel._process(duration * 0.6)
-	panel.close()
-	assert(not panel.visible and not a.searched)
+	search._process(duration * 0.6)
+	assert(player.controls_locked and player.velocity == Vector3.ZERO)
+	panel.get_node("%Cancel").pressed.emit()
+	assert(not panel.visible and not a.searched and not player.controls_locked)
 	a.interact(player)
-	panel._process(duration * 0.6)
+	search._process(duration * 0.6)
 	assert(not a.searched and a.duration == duration and a.inventory.get_items() == original)
 	player.set_monster_locked(true)
 	await get_tree().create_timer(duration * 0.4 + 0.1).timeout
-	assert(a.searched and panel.left.get_child_count() == original.size())
+	assert(player.controls_locked and a.searched and panel.left.get_child_count() == original.size())
 	assert(player.get_node("DangerHUD/Warning").is_visible_in_tree())
 	player.set_monster_locked(false)
-	panel.close()
+	panel.get_node("%Close").pressed.emit()
 	a.interact(player)
 	assert(panel.left.get_child_count() == original.size())
-	player.max_weight = 0
+	# 剩余两千克时各项单独可放入，但整批应原子拒绝。
+	player.backpack.max_weight = 5
+	assert(player.backpack.can_receive(POTION, 1) and player.backpack.can_receive(&"001", 1))
+	assert(not player.backpack.inventory.add_batch({POTION: 1, &"001": 1}))
+	assert(player.backpack.get_current_weight() == 3)
+	player.backpack.max_weight = 0
+	assert(player.backpack.inventory.add_item(POTION, 1) == 0)
+	assert(a.inventory.transfer_to(player.backpack.inventory, original.keys()[0], 1) == 0)
+	assert(player.backpack.is_overweight() and player.backpack.get_remaining_weight() == 0)
+	assert(player.backpack.try_receive(POTION, 1) == 0)
+	assert(panel.get_node("%Backpack").text == "背包  3 / 0 kg")
 	panel.left.get_child(0).pressed.emit()
-	assert(a.inventory.get_items() == original and player.backpack.total_weight() == 3)
+	assert(a.inventory.get_items() == original and player.backpack.get_current_weight() == 3)
 	assert(panel.status.text.contains("负重不足"))
-	player.max_weight = 100
+	player.backpack.max_weight = 100
 	# 操作前双方总重量，单位为千克。
-	var total := a.inventory.total_weight() + player.backpack.total_weight()
+	var total := a.inventory.total_weight() + player.backpack.get_current_weight()
 	_set_ctrl(true)
 	for i in original.size():
 		panel.left.get_child(0).pressed.emit()
 	_set_ctrl(false)
-	assert(a.inventory.get_items().is_empty() and player.backpack.total_weight() == total)
-	panel.close()
+	assert(a.inventory.get_items().is_empty() and player.backpack.get_current_weight() == total)
+	panel.get_node("%Close").pressed.emit()
 	a.interact(player)
 	assert(panel.left.get_child_count() == 0 and panel.right.get_child_count() > 0)
 	# 背包首行为初始药水，验证单件和整组存入。
-	var potions: int = player.backpack.get_items()[POTION]
+	var potions: int = player.backpack.inventory.get_items()[POTION]
 	panel.right.get_child(0).pressed.emit()
-	assert(a.inventory.get_items()[POTION] == 1 and player.backpack.get_items()[POTION] == potions - 1)
+	assert(a.inventory.get_items()[POTION] == 1 and player.backpack.inventory.get_items()[POTION] == potions - 1)
 	_set_ctrl(true)
 	panel.right.get_child(0).pressed.emit()
-	assert(a.inventory.get_items()[POTION] == potions and not player.backpack.get_items().has(POTION))
-	player.max_weight = player.backpack.total_weight() + 1
+	assert(a.inventory.get_items()[POTION] == potions and not player.backpack.inventory.get_items().has(POTION))
+	player.backpack.max_weight = player.backpack.get_current_weight() + 1
 	panel.left.get_child(0).pressed.emit()
 	assert(panel.status.text.contains("负重不足") and a.inventory.get_items()[POTION] == potions)
 	_set_ctrl(false)
 	panel.left.get_child(0).pressed.emit()
-	assert(a.inventory.get_items()[POTION] == potions - 1 and player.backpack.get_items()[POTION] == 1)
-	assert(a.inventory.total_weight() + player.backpack.total_weight() == total)
-	panel.close()
+	assert(a.inventory.get_items()[POTION] == potions - 1 and player.backpack.inventory.get_items()[POTION] == 1)
+	assert(a.inventory.total_weight() + player.backpack.get_current_weight() == total)
+	panel.get_node("%Close").pressed.emit()
 	b.interact(player)
 	assert(not b.searched and not a.inventory.contents_changed.is_connected(panel.left.refresh))
-	panel.close()
+	panel.get_node("%Close").pressed.emit()
 	a.interact(player)
 	assert(panel.left.get_child_count() == 1 and a.duration == duration)
-	panel.close()
+	panel.get_node("%Close").pressed.emit()
+	# 等待时移除目标，验证场景卸载不会残留操作锁。
+	b.interact(player)
+	b.get_parent().remove_child(b)
+	b.free()
+	assert(not player.controls_locked and not panel.visible)
+	# 仅在自动测试中固定为战斗房 A，确保连续两次换房都有刷新点。
+	var rooms: BRoomManager = $RoomSystem
+	rooms.room_types[0].rooms = [rooms.first_room]
+	# 切换前的背包数量快照。
+	var before := player.backpack.inventory.get_items()
+	# 从真实钥匙和出口进入新房，确认搜索管理器绑定新容器。
+	var room := rooms.get_current_room()
+	room.key.interact(player)
+	room.exit_door.interact(player)
+	assert(rooms.get_current_room() != room and player.backpack.inventory.get_items() == before)
+	room = rooms.get_current_room()
+	# 新房同名容器必须重新搜索。
+	var next_chest: BItemChest = room.get_node("ChestA/Chest")
+	next_chest.interact(player)
+	assert(player.controls_locked and panel.visible and not next_chest.searched)
+	# 搜索途中卸载玩法管理器，玩家和背包仍可独立工作。
+	search.free()
+	assert(not player.controls_locked and not next_chest.can_interact(player))
+	assert(player.backpack.try_receive(POTION, 1) == 0)
+	player.backpack.max_weight = 100
+	assert(player.backpack.try_receive(POTION, 1) == 1)
+	before = player.backpack.inventory.get_items()
+	room.key.interact(player)
+	room.exit_door.interact(player)
+	assert(rooms.get_current_room() != room)
+	assert(rooms.get_current_room().find_children("*", "BItemChest", true, false).is_empty())
+	assert(player.backpack.inventory.get_items() == before)
+	# 支持鼠标捕获的窗口环境中，检查卸载系统后可实际步行。
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		# 仅比较水平位移，排除重力影响。
+		var origin := player.global_position
+		Input.action_press("move_forward")
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		Input.action_release("move_forward")
+		assert(Vector2(player.position.x - origin.x, player.position.z - origin.z).length() > 0.001)
+		print("WALK PASS")
+	else:
+		print("WALK SKIPPED: mouse capture unavailable")
 	return true
 
 

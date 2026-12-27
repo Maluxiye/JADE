@@ -12,10 +12,13 @@ signal contents_changed
 var _database: BItemDatabase
 ## 按物品 ID 记录当前库存数量。
 var _items: Dictionary[StringName, int] = {}
+## 可选的整批接收条件，参数为物品编号到新增数量的映射。
+var _accept_batch: Callable
 
 
-func _init(database: BItemDatabase) -> void:
+func _init(database: BItemDatabase, accept_batch: Callable = Callable()) -> void:
 	_database = database
+	_accept_batch = accept_batch
 
 
 func get_items() -> Dictionary[StringName, int]:
@@ -27,10 +30,16 @@ func _can_add(id: StringName, count: int) -> bool:
 		and _items.get(id, 0) <= 9223372036854775807 - count
 
 
-func add_batch(items: Dictionary[StringName, int]) -> bool:
+func can_add_batch(items: Dictionary[StringName, int]) -> bool:
 	for id in items:
 		if not _can_add(id, items[id]):
 			return false
+	return items.is_empty() or _accept_batch.is_null() or (_accept_batch.is_valid() and _accept_batch.call(items))
+
+
+func add_batch(items: Dictionary[StringName, int]) -> bool:
+	if not can_add_batch(items):
+		return false
 	for id in items:
 		_items[id] = _items.get(id, 0) + items[id]
 	if not items.is_empty():
@@ -47,7 +56,7 @@ func remove_item(id: StringName, count: int) -> int:
 
 
 func transfer_to(target: BInventory, id: StringName, count: int) -> int:
-	if target == null or target == self or not target._can_add(id, count):
+	if target == null or target == self or not target.can_add_batch({id: count}):
 		return 0
 	return _withdraw(target, id, count)
 
