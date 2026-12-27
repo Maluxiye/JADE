@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jd877aj0aqvq"]
 
-[ext_resource type="PackedScene" path="res://ItemSystem/item_chest.tscn" id="item_chest"]
+[ext_resource type="PackedScene" path="res://SearchSystem/search_point.tscn" id="item_chest"]
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_0ecqh"]
 [ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_8lino"]
 
@@ -70,8 +70,10 @@ material = SubResource("StandardMaterial3D_door")
 
 [node name="ChestA" parent="." instance=ExtResource("item_chest")]
 position = Vector3(-9.4, 0.58, -1.2)
+spawn_chance = 1.0
+rare_chance = 0.0
 
 [node name="ChestB" parent="." instance=ExtResource("item_chest")]
 position = Vector3(-9.4, 0.58, 1.2)
-interaction_prompt = "宝箱 B"
-initial_items = Dictionary[StringName, int]({&"10001": 7, &"001": 4})
+spawn_chance = 1.0
+rare_chance = 1.0

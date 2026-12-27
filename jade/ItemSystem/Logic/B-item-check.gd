@@ -19,7 +19,7 @@ func _ready() -> void:
 	if "--check-items" in OS.get_cmdline_user_args():
 		await $RoomSystem.room_changed
 		await get_tree().physics_frame
-		if not OS.is_debug_build() or not _check_database() or not _check_inventory() or not _check_panel():
+		if not OS.is_debug_build() or not _check_database() or not _check_inventory() or not _check_generation() or not await _check_panel():
 			push_error("ITEM SYSTEM FAILED")
 			get_tree().quit(1)
 			return
@@ -82,37 +82,101 @@ func _check_inventory() -> bool:
 
 
 func _check_panel() -> bool:
-	# 验证场景中放置两个宝箱的房间。
-	var room := $RoomContainer.get_child(0)
-	# 第一个测试宝箱，用于验证物品存取。
-	var a: BItemChest = room.get_node("ChestA")
-	# 第二个测试宝箱，用于检查两个宝箱的库存是否独立。
-	var b: BItemChest = room.get_node("ChestB")
-	# 用于检查双栏列表和存取操作的玩家面板。
+	# 战斗房 A 的普通容器。
+	var a: BItemChest = $RoomContainer.get_child(0).get_node("ChestA/Chest")
+	# 高价值容器用于检查切换目标。
+	var b: BItemChest = $RoomContainer.get_child(0).get_node("ChestB/Chest")
+	# 使用玩家持有的真实面板。
 	var panel := player.item_panel
+	assert(not a.rare and b.rare and a.inventory != b.inventory)
+	# 中断前的初始库存。
+	var original := a.inventory.get_items()
+	# 中断前的总耗时，单位为秒。
+	var duration := a.duration
+	assert(not original.is_empty() and not b.inventory.get_items().is_empty())
 	player.global_position.z = a.global_position.z
 	$InteractionSystem.try_interact(player, player.get_node("Camera3D"))
-	assert(panel.visible and panel.amount.value == 1 and a.inventory != null)
-	panel.amount.value = 2
-	panel.left.get_child(0).pressed.emit()
-	assert(panel.left.get_child_count() == 0 and player.backpack.get_items()[POTION] == 5)
-	for i in 2:
-		panel.close()
-		a.interact(player)
-		assert(a.inventory.get_items().is_empty())
-	panel.right.get_child(0).pressed.emit()
-	panel.amount.value = 2
-	panel.left.get_child(0).pressed.emit()
-	assert(a.inventory.get_items()[POTION] == 1 and player.backpack.get_items()[POTION] == 4)
-	for i in 3:
-		b.interact(player)
-	assert(not a.inventory.contents_changed.is_connected(panel.left.refresh))
-	a.inventory.add_item(POTION, 1)
-	assert(b.inventory.get_items()[POTION] == 7)
-	for row in panel.left.get_children():
-		if row.text.contains("小型治疗药水"):
-			row.pressed.emit()
-			break
-	assert(b.inventory.get_items()[POTION] == 6 and player.backpack.get_items()[POTION] == 5)
+	assert(panel.visible and not a.searched and panel.left.get_child_count() == 0)
+	panel._process(duration * 0.6)
 	panel.close()
+	assert(not panel.visible and not a.searched)
+	a.interact(player)
+	panel._process(duration * 0.6)
+	assert(not a.searched and a.duration == duration and a.inventory.get_items() == original)
+	player.set_monster_locked(true)
+	await get_tree().create_timer(duration * 0.4 + 0.1).timeout
+	assert(a.searched and panel.left.get_child_count() == original.size())
+	assert(player.get_node("DangerHUD/Warning").is_visible_in_tree())
+	player.set_monster_locked(false)
+	panel.close()
+	a.interact(player)
+	assert(panel.left.get_child_count() == original.size())
+	player.max_weight = 0
+	panel.left.get_child(0).pressed.emit()
+	assert(a.inventory.get_items() == original and player.backpack.total_weight() == 3)
+	assert(panel.status.text.contains("负重不足"))
+	player.max_weight = 100
+	# 操作前双方总重量，单位为千克。
+	var total := a.inventory.total_weight() + player.backpack.total_weight()
+	for i in original.size():
+		panel.left.get_child(0).pressed.emit()
+	assert(a.inventory.get_items().is_empty() and player.backpack.total_weight() == total)
+	panel.close()
+	a.interact(player)
+	assert(panel.left.get_child_count() == 0 and panel.right.get_child_count() > 0)
+	panel.right.get_child(0).pressed.emit()
+	assert(a.inventory.total_weight() + player.backpack.total_weight() == total)
+	panel.close()
+	b.interact(player)
+	assert(not b.searched and not a.inventory.contents_changed.is_connected(panel.left.refresh))
+	panel.close()
+	a.interact(player)
+	assert(panel.left.get_child_count() == 1 and a.duration == duration)
+	panel.close()
+	return true
+
+
+func _check_generation() -> bool:
+	# 固定种子使保底和耗时分组可复现。
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026
+	# 模拟只有一个有效点且常规判定失败的房间。
+	var room := Node3D.new()
+	# 概率为零的禁用点不能参与保底。
+	var disabled := BSearchPoint.new()
+	disabled.spawn_chance = 0
+	room.add_child(disabled)
+	# 使用极低概率触发保底，并验证保底仍使用本点类型概率。
+	var point := BSearchPoint.new()
+	point.spawn_chance = 0.00001
+	point.rare_chance = 1.0
+	room.add_child(point)
+	assert(rng.randf() > point.spawn_chance)
+	rng.seed = 2026
+	BSearchPoint.populate(room, GameManager.item_database, rng)
+	assert(disabled.get_child_count() == 0 and point.get_child_count() == 1)
+	assert(point.get_child(0).rare and not point.get_child(0).inventory.get_items().is_empty())
+	room.free()
+
+	# 按首房刷新点的高价值概率采样，索引零为短时组，一为长时组。
+	var samples := [0, 0]
+	# 每组中出现高单价物品的次数。
+	var hits := [0, 0]
+	for i in 1000:
+		# 每次生成全新的容器。
+		var chest: BItemChest = preload("res://SearchSystem/search_chest.tscn").instantiate()
+		assert(chest.initialize(GameManager.item_database, rng, rng.randf() < 0.25))
+		# 重新按单价核对最高价值，忽略堆叠数。
+		var value := 0
+		for id in chest.inventory.get_items():
+			value = maxi(value, GameManager.item_database.get_item(id).base_value)
+		assert(chest.search_value == value)
+		# 以重叠区间中点划分长短耗时。
+		var group := int(chest.duration >= 3.25)
+		samples[group] += 1
+		if value >= BItemChest.HIGH_PRICE:
+			hits[group] += 1
+		chest.free()
+	print("SEARCH short %d/%d long %d/%d" % [hits[0], samples[0], hits[1], samples[1]])
+	assert(hits[1] * samples[0] > hits[0] * samples[1])
 	return true

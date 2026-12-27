@@ -11,7 +11,7 @@ script = ExtResource("1")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02,0.045,0.06,0.88)
+color = Color(0.02,0.045,0.06,1)
 
 [node name="Content" type="VBoxContainer" parent="Shade"]
 anchor_left = 0.14
@@ -65,15 +65,6 @@ script = ExtResource("2")
 [node name="Tools" type="HBoxContainer" parent="Shade/Content"]
 theme_override_constants/separation = 14
 
-[node name="Caption" type="Label" parent="Shade/Content/Tools"]
-text = "每次转移"
-
-[node name="Amount" type="SpinBox" parent="Shade/Content/Tools"]
-unique_name_in_owner = true
-min_value = 1.0
-value = 1.0
-allow_greater = true
-
 [node name="Status" type="Label" parent="Shade/Content/Tools"]
 unique_name_in_owner = true
 size_flags_horizontal = 3
@@ -82,3 +73,20 @@ autowrap_mode = 3
 [node name="Close" type="Button" parent="Shade/Content/Tools"]
 unique_name_in_owner = true
 text = "  关闭   Esc  "
+
+[node name="Waiting" type="VBoxContainer" parent="Shade"]
+unique_name_in_owner = true
+anchor_left = 0.35
+anchor_right = 0.65
+anchor_top = 0.42
+theme_override_constants/separation = 24
+
+[node name="Animation" type="Label" parent="Shade/Waiting"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "搜索中"
+
+[node name="Cancel" type="Button" parent="Shade/Waiting"]
+unique_name_in_owner = true
+text = "取消搜索   Esc"

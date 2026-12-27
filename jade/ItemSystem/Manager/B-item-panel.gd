@@ -1,6 +1,6 @@
 # 脚本中文名：物品面板
 # 脚本类型：Manager
-# 脚本作用：管理双栏库存绑定、数量选择与双向存取。
+# 脚本作用：管理双栏库存绑定、搜索等待与双向存取。
 # 创建者：Maluxiye
 
 class_name BItemPanel
@@ -16,8 +16,10 @@ var _mouse_mode: Input.MouseMode
 @onready var left: BItemList = %Stock
 ## 右栏列表，显示玩家背包中的物品。
 @onready var right: BItemList = %Bag
-## 玩家选择的单次存取数量。
-@onready var amount: SpinBox = %Amount
+## 当前搜索的角色，用于实时读取负重上限。
+var _player: BPlayer
+## 本次等待已经过去的秒数。
+var _elapsed := 0.0
 ## 显示本次存取结果的文本控件。
 @onready var status: Label = %Status
 
@@ -27,21 +29,51 @@ func _ready() -> void:
 	left.item_clicked.connect(_transfer.bind(true))
 	right.item_clicked.connect(_transfer.bind(false))
 	%Close.pressed.connect(close)
+	%Cancel.pressed.connect(close)
 
 
-func open(chest: BItemChest, bag: BInventory) -> void:
+func open(chest: BItemChest, player: BPlayer) -> void:
 	close()
 	_chest = chest
-	_bag = bag
+	_player = player
+	_bag = player.backpack
 	chest.tree_exiting.connect(close)
-	%Title.text = chest.interaction_prompt
-	left.bind(chest.inventory, GameManager.item_database)
-	right.bind(bag, GameManager.item_database)
-	amount.value = 1
-	status.text = "点击左侧取出，点击右侧存入"
 	_mouse_mode = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_elapsed = 0.0
+	$Shade/Content.hide()
+	%Animation.text = "搜索中"
+	%Waiting.show()
 	show()
+	if chest.searched:
+		_reveal()
+
+
+func _process(delta: float) -> void:
+	if _chest == null:
+		return
+	if not _chest.searched:
+		_elapsed += delta
+		%Animation.text = "搜索中" + "·".repeat(int(_elapsed * 4) % 4)
+		if _elapsed >= _chest.duration:
+			_reveal()
+	else:
+		_update_weight()
+
+
+func _reveal() -> void:
+	_chest.searched = true
+	%Waiting.hide()
+	%Title.text = _chest.interaction_prompt
+	left.bind(_chest.inventory, GameManager.item_database)
+	right.bind(_bag, GameManager.item_database)
+	status.text = "单击整组转移，左侧取出，右侧存入"
+	_update_weight()
+	$Shade/Content.show()
+
+
+func _update_weight() -> void:
+	%Backpack.text = "背包  %d / %d kg" % [_bag.total_weight(), _player.max_weight]
 
 
 func close() -> void:
@@ -50,6 +82,8 @@ func close() -> void:
 	_chest.tree_exiting.disconnect(close)
 	_chest = null
 	_bag = null
+	_player = null
+	_elapsed = 0.0
 	left.unbind()
 	right.unbind()
 	hide()
@@ -67,14 +101,20 @@ func _input(event: InputEvent) -> void:
 
 
 func _transfer(id: StringName, taking: bool) -> void:
-	if not is_instance_valid(_chest) or _chest.is_queued_for_deletion():
+	if not is_instance_valid(_chest) or not _chest.searched or _chest.is_queued_for_deletion():
 		return
 	# 扣除物品的库存，取出时为宝箱，存入时为背包。
 	var source := _chest.inventory if taking else _bag
 	# 接收物品的库存，取出时为背包，存入时为宝箱。
 	var target := _bag if taking else _chest.inventory
+	# 只允许整组转移，超重时不修改任一库存。
+	var count: int = source.get_items().get(id, 0)
+	if taking and _bag.total_weight() + count * GameManager.item_database.get_item(id).weight > _player.max_weight:
+		status.text = "负重不足，无法取出整组物品"
+		return
 	# 本次实际转移的物品数量。
-	var moved := source.transfer_to(target, id, int(amount.value))
+	var moved := source.transfer_to(target, id, count)
+	_update_weight()
 	if moved == 0:
 		status.text = "数量不足或物品无效，未转移"
 	else:

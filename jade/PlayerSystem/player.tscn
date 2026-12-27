@@ -49,3 +49,16 @@ horizontal_alignment = 1
 [node name="FeedbackTimer" type="Timer" parent="InteractionHUD" unique_id=1881047334]
 wait_time = 2.5
 one_shot = true
+
+[node name="DangerHUD" type="CanvasLayer" parent="." unique_id=1074553241]
+layer = 30
+
+[node name="Warning" type="Label" parent="DangerHUD" unique_id=1346027183]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+theme_override_colors/font_color = Color(1, 0.35, 0.22, 1)
+theme_override_font_sizes/font_size = 24
+text = "已被怪物锁定"
+horizontal_alignment = 1

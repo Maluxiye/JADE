@@ -67,3 +67,11 @@ func _withdraw(target: BInventory, id: StringName, count: int) -> int:
 	if target:
 		target.contents_changed.emit()
 	return count
+
+
+func total_weight() -> int:
+	# 按当前各组数量累计的负重，单位为千克。
+	var total := 0
+	for id in _items:
+		total += _database.get_item(id).weight * _items[id]
+	return total

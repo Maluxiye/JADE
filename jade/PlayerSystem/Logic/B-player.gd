@@ -6,6 +6,9 @@
 class_name BPlayer
 extends CharacterBody3D
 
+## 当前背包负重上限，单位为千克，可随角色成长变化。
+@export_range(0, 1000, 1, "or_greater") var max_weight := 10
+
 ## 玩家随身携带的物品库存。
 var backpack := BInventory.new(GameManager.item_database)
 ## 玩家打开宝箱时使用的双栏存取面板。
@@ -45,6 +48,8 @@ func _ready() -> void:
 
 ## 处理未被界面消费的输入，切换鼠标捕获状态并更新朝向和俯仰角。
 func _unhandled_input(event: InputEvent) -> void:
+	if item_panel.visible:
+		return
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -61,6 +66,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 每个物理帧施加重力，并在鼠标被捕获时按玩家朝向处理步行输入。
 func _physics_process(delta: float) -> void:
+	if item_panel.visible:
+		velocity = Vector3.ZERO
+		_prompt.hide()
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -87,6 +96,9 @@ func _update_interaction() -> void:
 
 	if Input.is_action_just_pressed("interact"):
 		interaction_manager.try_interact(self, _camera)
+		if item_panel.visible:
+			_prompt.hide()
+			return
 
 	# 当前交互目标的提示文字，无可用目标时为空。
 	var prompt := interaction_manager.get_interaction_prompt(self, _camera)
@@ -103,3 +115,7 @@ func _show_feedback(message: String) -> void:
 	_feedback.text = message
 	_feedback.show()
 	_feedback_timer.start()
+
+
+func set_monster_locked(locked: bool) -> void:
+	$DangerHUD/Warning.visible = locked

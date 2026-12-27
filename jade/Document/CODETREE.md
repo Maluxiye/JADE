@@ -22,9 +22,10 @@
 | 通用库存 | BInventory | 校验并原子增减和转移物品数量。 | `res://ItemSystem/Data/B-inventory.gd` |
 | 物品列表行 | BItemRow | 显示图标、名称与数量并上报点击的物品 ID。 | `res://ItemSystem/Logic/B-item-row.gd` |
 | 纵向物品列表 | BItemList | 绑定库存并刷新物品行，转发点击事件。 | `res://ItemSystem/Logic/B-item-list.gd` |
-| 物品宝箱 | BItemChest | 在首次交互时初始化独立库存并打开玩家的物品面板。 | `res://ItemSystem/Logic/B-item-chest.gd` |
-| 物品面板 | BItemPanel | 管理双栏库存绑定、数量选择与双向存取。 | `res://ItemSystem/Manager/B-item-panel.gd` |
+| 物品宝箱 | BItemChest | 生成并保留独立物资、搜索耗时与完成状态，响应玩家交互。 | `res://SearchSystem/Logic/B-item-chest.gd` |
+| 物品面板 | BItemPanel | 管理双栏库存绑定、搜索等待与双向存取。 | `res://ItemSystem/Manager/B-item-panel.gd` |
 | 物品系统验证 | BItemCheck | 提供双宝箱验证场景并检查配置和库存交互。 | `res://ItemSystem/Logic/B-item-check.gd` |
+| 搜索刷新点 | BSearchPoint | 按房间筛选刷新点、执行保底并创建独立容器。 | `res://SearchSystem/Logic/B-search-point.gd` |
 
 ## 登记约定
 

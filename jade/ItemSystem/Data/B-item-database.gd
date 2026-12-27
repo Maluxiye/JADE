@@ -54,7 +54,7 @@ func load_csv(path: String = "res://ItemSystem/Data/item.csv") -> bool:
 		# 当前记录解析出的物品定义，基础价值无效时为空。
 		var data := _parse_row(fields)
 		if data == null:
-			return _fail(path, line, id, "base_value 必须为非负整数")
+			return _fail(path, line, id, "价格、重量和抽取权重须为非负整数")
 		# 当前物品的校验错误信息，空字符串表示通过。
 		var error := _validate_item(data, pending)
 		if error != "":
@@ -90,6 +90,12 @@ func _parse_row(fields: Dictionary) -> BItemData:
 	data.base_value = price.to_int()
 	data.icon_path = fields.icon_path
 	data.description = fields.description
+	for field in ["weight", "normal_weight", "rare_weight"]:
+		# 兼容缺少新列的旧物品表，默认值为一。
+		var value: String = fields.get(field, "1")
+		if not value.is_valid_int() or value.begins_with("-") or value.length() > 9:
+			return null
+		data.set(field, value.to_int())
 	return data
 
 

@@ -6,8 +6,7 @@
 [ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="4_floor"]
 [ext_resource type="PackedScene" path="res://Assets/Pillar/Pillar_2p8m.tscn" id="5_pillar"]
 [ext_resource type="PackedScene" uid="uid://b57gl1u4h8x5s" path="res://Assets/Door/DungeonGate.glb" id="6_gate"]
-[ext_resource type="PackedScene" uid="uid://diojr813fj6cd" path="res://Assets/Chest/dungeon_chest.tscn" id="7_bvcg1"]
-[ext_resource type="Script" uid="uid://yhhnjoabbe4y" path="res://ItemSystem/Logic/B-item-chest.gd" id="item_chest"]
+[ext_resource type="PackedScene" path="res://SearchSystem/search_point.tscn" id="item_chest"]
 
 [sub_resource type="BoxShape3D" id="FloorBox"]
 size = Vector3(50, 0.5, 38)
@@ -1244,15 +1243,6 @@ omni_range = 3.6706247
 
 [node name="chests" type="Node3D" parent="." unique_id=708530428]
 
-[node name="DungeonChest" parent="chests" unique_id=1176974334 instance=ExtResource("7_bvcg1")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.6444025, 0, -8.581667)
-
-[node name="Loot" type="Marker3D" parent="chests/DungeonChest" unique_id=1649471981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-script = ExtResource("item_chest")
-initial_items = Dictionary[StringName, int]({
-&"001": 4,
-&"10001": 2
-})
-interaction_prompt = "搜索宝箱"
-interaction_distance = 2.6
+[node name="DungeonChest" parent="chests" instance=ExtResource("item_chest")]
+position = Vector3(-9.6444025, 0.33, -8.581667)
+rotation = Vector3(0, -1.570796, 0)

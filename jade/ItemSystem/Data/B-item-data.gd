@@ -20,3 +20,9 @@ var base_value: int
 var icon_path: String
 ## 物品的详细说明文本。
 var description: String
+## 单件负重，单位为千克。
+var weight := 1
+## 普通容器抽取权重，零表示不掉落。
+var normal_weight := 1
+## 高价值容器抽取权重，零表示不掉落。
+var rare_weight := 1
