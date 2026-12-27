@@ -1,6 +1,6 @@
 # 脚本中文名：物品面板
 # 脚本类型：Manager
-# 脚本作用：管理双栏库存绑定、搜索等待与双向存取。
+# 脚本作用：管理双栏库存绑定、搜索等待与单件或整组双向存取。
 # 创建者：Maluxiye
 
 class_name BItemPanel
@@ -67,7 +67,7 @@ func _reveal() -> void:
 	%Title.text = _chest.interaction_prompt
 	left.bind(_chest.inventory, GameManager.item_database)
 	right.bind(_bag, GameManager.item_database)
-	status.text = "单击整组转移，左侧取出，右侧存入"
+	status.text = "左侧取出，右侧存入　·　单击 1 件，Ctrl + 单击整组"
 	_update_weight()
 	$Shade/Content.show()
 
@@ -107,10 +107,10 @@ func _transfer(id: StringName, taking: bool) -> void:
 	var source := _chest.inventory if taking else _bag
 	# 接收物品的库存，取出时为背包，存入时为宝箱。
 	var target := _bag if taking else _chest.inventory
-	# 只允许整组转移，超重时不修改任一库存。
-	var count: int = source.get_items().get(id, 0)
+	# 单击转移一件，按住 Ctrl 时转移来源库存中该物品的全部数量。
+	var count: int = source.get_items().get(id, 0) if Input.is_key_pressed(KEY_CTRL) else 1
 	if taking and _bag.total_weight() + count * GameManager.item_database.get_item(id).weight > _player.max_weight:
-		status.text = "负重不足，无法取出整组物品"
+		status.text = "负重不足，未取出"
 		return
 	# 本次实际转移的物品数量。
 	var moved := source.transfer_to(target, id, count)

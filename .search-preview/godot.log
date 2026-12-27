@@ -1,27 +1,27 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-ERROR: user://item-test-279560.csv:3 [item_id=1] item_id 为空或重复
+ERROR: user://item-test-274544.csv:3 [item_id=1] item_id 为空或重复
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
        [0] _fail (res://ItemSystem/Data/B-item-database.gd:70)
        [1] load_csv (res://ItemSystem/Data/B-item-database.gd:61)
        [2] _check_database (res://ItemSystem/Logic/B-item-check.gd:49)
        [3] _ready (res://ItemSystem/Logic/B-item-check.gd:22)
-ERROR: user://item-test-279560.csv:1 [item_id=] 缺少或重复列 item_name
+ERROR: user://item-test-274544.csv:1 [item_id=] 缺少或重复列 item_name
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
        [0] _fail (res://ItemSystem/Data/B-item-database.gd:70)
        [1] load_csv (res://ItemSystem/Data/B-item-database.gd:34)
        [2] _check_database (res://ItemSystem/Logic/B-item-check.gd:49)
        [3] _ready (res://ItemSystem/Logic/B-item-check.gd:22)
-ERROR: user://item-test-279560.csv:2 [item_id=1] 价格、重量和抽取权重须为非负整数
+ERROR: user://item-test-274544.csv:2 [item_id=1] 价格、重量和抽取权重须为非负整数
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
        [0] _fail (res://ItemSystem/Data/B-item-database.gd:70)
        [1] load_csv (res://ItemSystem/Data/B-item-database.gd:57)
        [2] _check_database (res://ItemSystem/Logic/B-item-check.gd:49)
        [3] _ready (res://ItemSystem/Logic/B-item-check.gd:22)
-ERROR: user://item-test-279560.csv:2 [item_id=1] 价格、重量和抽取权重须为非负整数
+ERROR: user://item-test-274544.csv:2 [item_id=1] 价格、重量和抽取权重须为非负整数
    at: push_error (core/variant/variant_utility.cpp:1023)
    GDScript backtrace (most recent call first):
        [0] _fail (res://ItemSystem/Data/B-item-database.gd:70)

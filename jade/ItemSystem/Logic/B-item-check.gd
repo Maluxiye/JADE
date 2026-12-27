@@ -118,13 +118,27 @@ func _check_panel() -> bool:
 	player.max_weight = 100
 	# 操作前双方总重量，单位为千克。
 	var total := a.inventory.total_weight() + player.backpack.total_weight()
+	_set_ctrl(true)
 	for i in original.size():
 		panel.left.get_child(0).pressed.emit()
+	_set_ctrl(false)
 	assert(a.inventory.get_items().is_empty() and player.backpack.total_weight() == total)
 	panel.close()
 	a.interact(player)
 	assert(panel.left.get_child_count() == 0 and panel.right.get_child_count() > 0)
+	# 背包首行为初始药水，验证单件和整组存入。
+	var potions: int = player.backpack.get_items()[POTION]
 	panel.right.get_child(0).pressed.emit()
+	assert(a.inventory.get_items()[POTION] == 1 and player.backpack.get_items()[POTION] == potions - 1)
+	_set_ctrl(true)
+	panel.right.get_child(0).pressed.emit()
+	assert(a.inventory.get_items()[POTION] == potions and not player.backpack.get_items().has(POTION))
+	player.max_weight = player.backpack.total_weight() + 1
+	panel.left.get_child(0).pressed.emit()
+	assert(panel.status.text.contains("负重不足") and a.inventory.get_items()[POTION] == potions)
+	_set_ctrl(false)
+	panel.left.get_child(0).pressed.emit()
+	assert(a.inventory.get_items()[POTION] == potions - 1 and player.backpack.get_items()[POTION] == 1)
 	assert(a.inventory.total_weight() + player.backpack.total_weight() == total)
 	panel.close()
 	b.interact(player)
@@ -180,3 +194,12 @@ func _check_generation() -> bool:
 	print("SEARCH short %d/%d long %d/%d" % [hits[0], samples[0], hits[1], samples[1]])
 	assert(hits[1] * samples[0] > hits[0] * samples[1])
 	return true
+
+
+func _set_ctrl(pressed: bool) -> void:
+	# 模拟按下和松开 Ctrl，确保列表点击读取实际输入状态。
+	var event := InputEventKey.new()
+	event.keycode = KEY_CTRL
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
