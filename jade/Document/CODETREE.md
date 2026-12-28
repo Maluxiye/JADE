@@ -42,6 +42,17 @@
 | 物品系统验证 | BItemCheck | 提供双宝箱验证场景并检查配置和库存交互。 | `res://ItemSystem/Logic/B-item-check.gd` |
 | 搜索刷新点 | BSearchPoint | 按房间筛选刷新点、执行保底并创建独立容器。 | `res://SearchSystem/Logic/B-search-point.gd` |
 | 玩家系统验证 | BPlayerCheck | 验证独立玩家的移动、镜头、躲藏、权限和来源清理。 | `res://PlayerSystem/Logic/B-player-check.gd` |
+| 感知抑制凭证 | BSuppressionToken | 记录单次申请的来源、通道及强度倍率。 | `res://DetectionSystem/Data/B-suppression-token.gd` |
+| 感知线索记录 | BClueRecord | 保存感知时的目标标识、位置、时刻和强度。 | `res://DetectionSystem/Data/B-clue-record.gd` |
+| 声音事件 | BSoundEvent | 在发声瞬间固定声源线索供听者共享。 | `res://DetectionSystem/Data/B-sound-event.gd` |
+| 判定盒基类 | BDetectionChannel | 保留空间候选并按当前基础条件和各凭证计算有效强度。 | `res://DetectionSystem/Logic/B-detection-channel.gd` |
+| 视觉判定盒 | BVisualArea | 按角色姿态提供当前可见的身体采样点。 | `res://DetectionSystem/Logic/B-visual-area.gd` |
+| 光源判定盒 | BLightArea | 按绑定灯笼的实时可见性、位置和亮度提供线索。 | `res://DetectionSystem/Logic/B-light-area.gd` |
+| 声音判定盒 | BSoundArea | 逐次检查发声请求并立即发布有效事件。 | `res://DetectionSystem/Logic/B-sound-area.gd` |
+| 判定盒组件 | BDetectionComponent | 校验多通道抑制申请并在解除或来源退出时回收凭证。 | `res://DetectionSystem/Logic/B-detection-component.gd` |
+| 怪物感知组件 | BMonsterPerception | 复查重叠目标、筛选视觉及听觉并分别保留实时与历史线索。 | `res://DetectionSystem/Logic/B-monster-perception.gd` |
+| 房间声音分发器 | BRoomSoundDispatcher | 在发声时筛选当前房间的听者并固定各自的位置。 | `res://DetectionSystem/Manager/B-room-sound-dispatcher.gd` |
+| 判定盒验证 | BDetectionCheck | 通过实际玩家和房间自动验证通道、事件快照、来源清理和换房。 | `res://DetectionSystem/Logic/B-detection-check.gd` |
 
 ## 登记约定
 

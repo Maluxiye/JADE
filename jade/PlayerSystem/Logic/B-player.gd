@@ -11,6 +11,9 @@ signal prompt_changed(message: String)
 ## 收到房间消息时通知可选界面。
 signal feedback_requested(message: String)
 
+## 按移动状态枚举顺序映射视觉姿态。
+const POSTURES := [&"idle", &"walk", &"run"]
+
 ## 可选的场景交互服务。
 @export var interaction_manager: BInteractionManager
 ## 可选的房间通知来源。
@@ -29,6 +32,10 @@ var hiding_spot: BHidingSpot
 var _prompt := ""
 ## 兼容旧版总锁调用的独立凭证。
 var _legacy: BControlToken
+## 屏息只持有本次气息抑制，不影响隐藏点或其他来源。
+var _breath_token: BSuppressionToken
+## 可选的感知判定组件。
+@onready var detection: BDetectionComponent = get_node_or_null("DetectionComponent")
 ## 换房保留的玩家背包。
 @onready var backpack: BPlayerBackpack = $Backpack
 ## 采集持续按键并缓存未消费的单次操作。
@@ -52,6 +59,13 @@ var _legacy: BControlToken
 
 
 func _ready() -> void:
+	if is_instance_valid(detection):
+		footsteps.stepped.connect(detection.sound.try_emit)
+		footsteps.landed.connect(detection.sound.try_emit)
+		breath.holding_changed.connect(_on_holding_changed)
+		if is_instance_valid(detection.light):
+			detection.light.lantern = get_view_camera().get_node_or_null("CrystalLantern/JadeLight")
+		_on_holding_changed(breath.holding)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if is_instance_valid(hud):
 		prompt_changed.connect(hud.show_prompt)
@@ -61,6 +75,16 @@ func _ready() -> void:
 	if is_instance_valid(room_manager):
 		room_manager.feedback_requested.connect(feedback_requested.emit)
 		room_manager.room_changed.connect(_on_room_changed)
+
+
+func _on_holding_changed(holding: bool) -> void:
+	if not is_instance_valid(detection):
+		return
+	if holding and _breath_token == null:
+		_breath_token = detection.suppress_channels(breath, [&"breath"])
+	elif not holding:
+		detection.release(_breath_token)
+		_breath_token = null
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -88,6 +112,8 @@ func _physics_process(delta: float) -> void:
 	var mode := state_machine.decide(intent, can_perform(&"run"))
 	# 即使禁止主动移动，仍处理重力和外力。
 	var result := movement.step(delta, intent, mode)
+	if is_instance_valid(detection):
+		detection.visual.posture = &"hiding" if hiding_spot != null else POSTURES[mode]
 	footsteps.update(result)
 	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
 	_update_interaction(intent.interact_pressed)
@@ -125,6 +151,8 @@ func teleport_to(destination: Transform3D) -> void:
 	input_source.clear_transient()
 	movement.reset_motion()
 	state_machine.mode = BMovementStateMachine.Mode.IDLE
+	if is_instance_valid(detection):
+		detection.visual.posture = &"idle"
 	footsteps.reset()
 	camera_rig.reset_view()
 	reset_physics_interpolation()

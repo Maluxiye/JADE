@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-component.gd" id="component"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-area.gd" id="visual"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-channel.gd" id="breath"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-area.gd" id="sound"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-area.gd" id="light"]
+
+[sub_resource type="SphereShape3D" id="small"]
+radius = 0.2
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.8
+
+[node name="DetectionComponent" type="Node3D"]
+script = ExtResource("component")
+
+[node name="VisualArea" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("visual")
+channel = "visual"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualArea"]
+shape = SubResource("body")
+
+[node name="BreathArea" type="Area3D" parent="."]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("breath")
+channel = "breath"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BreathArea"]
+shape = SubResource("small")
+
+[node name="SoundArea" type="Area3D" parent="."]
+position = Vector3(0, 0, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("sound")
+channel = "sound"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundArea"]
+shape = SubResource("small")
+
+[node name="LightArea" type="Area3D" parent="."]
+position = Vector3(0, 1, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("light")
+channel = "light"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightArea"]
+shape = SubResource("small")
+
+[node name="Head" type="Marker3D" parent="VisualArea"]
+position = Vector3(0, 0.7, 0)
+
+[node name="Torso" type="Marker3D" parent="VisualArea"]

@@ -56,3 +56,13 @@ mesh = SubResource("marker")
 
 [node name="Player" parent="." node_paths=PackedStringArray("interaction_manager") instance=ExtResource("player")]
 interaction_manager = NodePath("../InteractionSystem")
+
+[node name="CheckHUD" type="CanvasLayer" parent="."]
+layer = 31
+
+[node name="Channels" type="Label" parent="CheckHUD"]
+offset_left = 16.0
+offset_top = 16.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

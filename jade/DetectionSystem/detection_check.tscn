@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-check.gd" id="check"]
+[ext_resource type="PackedScene" path="res://World.tscn" id="world"]
+
+[node name="DetectionCheck" type="Node"]
+script = ExtResource("check")
+
+[node name="World" parent="." instance=ExtResource("world")]
+
+[node name="A" type="Node" parent="."]
+
+[node name="B" type="Node" parent="."]
