@@ -9,7 +9,20 @@
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
 | --- | --- | --- | --- |
 | 游戏管理器 | BGameManager | 协调全局游戏流程和跨场景生命周期。 | `res://Manager/B-game-manager.gd` |
-| 第一人称玩家 | BPlayer | 控制玩家的第一人称视角、步行和场景交互。 | `res://PlayerSystem/Logic/B-player.gd` |
+| 第一人称玩家 | BPlayer | 协调玩家输入、权限、移动、视角、场景交互和换房重置。 | `res://PlayerSystem/Logic/B-player.gd` |
+| 单帧操作意图 | BPlayerIntent | 记录一次物理帧的持续按键和未被界面消费的操作。 | `res://PlayerSystem/Data/B-player-intent.gd` |
+| 操作限制凭证 | BControlToken | 记录一次操作限制的来源、禁用项和鼠标请求。 | `res://PlayerSystem/Data/B-control-token.gd` |
+| 移动结果 | BMotionResult | 保存物理移动后的位移、有效步距和着地状态。 | `res://PlayerSystem/Data/B-motion-result.gd` |
+| 隐藏点 | BHidingSpot | 处理玩家进入与离开隐藏点并管理本点的操作限制。 | `res://PlayerSystem/Logic/B-hiding-spot.gd` |
+| 玩家输入 | BPlayerInput | 采集持续按键并缓存未消费的单次操作。 | `res://PlayerSystem/Logic/B-player-input.gd` |
+| 玩家操作控制 | BPlayerControl | 合并各来源的操作限制并管理鼠标模式。 | `res://PlayerSystem/Logic/B-player-control.gd` |
+| 移动状态机 | BMovementStateMachine | 按方向和奔跑资格决定待机、行走或奔跑。 | `res://PlayerSystem/Logic/B-movement-state-machine.gd` |
+| 玩家移动 | BMovement | 统一执行主动移动、推力和重力并测量有效步距。 | `res://PlayerSystem/Logic/B-movement.gd` |
+| 玩家脚步 | BFootsteps | 根据有效步距和着地变化报告脚步与落地。 | `res://PlayerSystem/Logic/B-footsteps.gd` |
+| 第一人称镜头 | BCameraRig | 控制俯仰和镜头起伏，提供独立的稳定交互视点。 | `res://PlayerSystem/Logic/B-camera-rig.gd` |
+| 玩家屏息 | BBreathHold | 独立记录屏息状态并通知监听者。 | `res://PlayerSystem/Logic/B-breath-hold.gd` |
+| 威胁追踪 | BThreatTracker | 按怪物实例追踪锁定并在来源离场时自动清理。 | `res://PlayerSystem/Logic/B-threat-tracker.gd` |
+| 玩家提示界面 | BPlayerHud | 显示交互提示、房间反馈与危险警告。 | `res://PlayerSystem/Logic/B-player-hud.gd` |
 | 房间管理器 | BRoomManager | 协调单局房间的加载、交互、单向切换和撤离结算。 | `res://RoomSystem/Manager/B-room-manager.gd` |
 | 房间地形配置 | BRoomData | 保存单个房间地形的唯一标识、类型和场景引用。 | `res://RoomSystem/Data/B-room-data.gd` |
 | 房间类型配置 | BRoomTypeData | 保存一个房间类型的抽取权重和可用地形清单。 | `res://RoomSystem/Data/B-room-type-data.gd` |
@@ -28,6 +41,7 @@
 | 物品面板 | BItemPanel | 显示等待动画和双栏库存，转发关闭与物品转移请求。 | `res://ItemSystem/Manager/B-item-panel.gd` |
 | 物品系统验证 | BItemCheck | 提供双宝箱验证场景并检查配置和库存交互。 | `res://ItemSystem/Logic/B-item-check.gd` |
 | 搜索刷新点 | BSearchPoint | 按房间筛选刷新点、执行保底并创建独立容器。 | `res://SearchSystem/Logic/B-search-point.gd` |
+| 玩家系统验证 | BPlayerCheck | 验证独立玩家的移动、镜头、躲藏、权限和来源清理。 | `res://PlayerSystem/Logic/B-player-check.gd` |
 
 ## 登记约定
 

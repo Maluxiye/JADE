@@ -1,0 +1,97 @@
+# 脚本中文名：玩家系统验证
+# 脚本类型：Logic
+# 脚本作用：验证独立玩家的移动、镜头、躲藏、权限和来源清理。
+# 创建者：Maluxiye
+
+class_name BPlayerCheck
+extends Node3D
+
+## 测试场景中的玩家，不依赖搜索和房间管理器。
+@onready var player: BPlayer = $Player
+## 统计实际产生的脚步次数。
+var _steps := 0
+
+
+func _ready() -> void:
+	if not "--check-player" in OS.get_cmdline_user_args():
+		return
+	player.footsteps.stepped.connect(func(_at: Vector3): _steps += 1)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert(InputMap.action_get_events("run")[0].physical_keycode == KEY_SHIFT)
+	assert(player.get_node("DetectionComponent").get_child_count() == 0)
+	# 两个来源共享警告，离场还应释放同一来源的所有操作申请。
+	var source := Node.new()
+	add_child(source)
+	player.set_monster_locked(source, true)
+	player.set_monster_locked(self, true)
+	player.set_monster_locked(self, false)
+	assert(player.threats.is_threatened())
+	player.request_control(source, [&"look"], true)
+	player.request_control(source, [&"move"])
+	source.free()
+	assert(not player.threats.is_threatened() and not player.controls_locked)
+	assert(not player.control.cursor_requested)
+	# 使用现有交互管理器选中出生点前方的隐藏点。
+	var spot: BHidingSpot = $HidingSpot
+	player.interaction_manager.try_interact(player, player.get_interaction_origin())
+	assert(is_equal_approx(player.get_interaction_origin().global_position.y - player.global_position.y, 1.65))
+	assert(player.hiding_spot == spot and not player.can_perform(&"move"))
+	assert(player.can_perform(&"look") and not player.can_perform(&"interact"))
+	Input.action_press("hold_breath")
+	await get_tree().physics_frame
+	assert(player.breath.holding)
+	# 用独立退出动作离开，屏息仍保留。
+	var event := InputEventAction.new()
+	event.action = &"exit_hiding"
+	event.pressed = true
+	player.input_source.collect(event)
+	await get_tree().physics_frame
+	assert(player.hiding_spot == null and player.breath.holding)
+	Input.action_release("hold_breath")
+	assert(spot.try_enter(player))
+	spot.free()
+	assert(player.hiding_spot == null and not player.controls_locked)
+	player.hud.free()
+	player.interaction_manager.free()
+	# 无界面与管理器时仍能转向和行走。
+	var motion := InputEventMouseMotion.new()
+	motion.screen_relative = Vector2(0, 40)
+	player.input_source.collect(motion)
+	await get_tree().physics_frame
+	assert(not player.breath.holding and player.camera_rig.pivot.rotation.x < 0.0)
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		Input.action_press("move_forward")
+		Input.action_press("run")
+		await get_tree().physics_frame
+		assert(player.state_machine.mode == BMovementStateMachine.Mode.RUN)
+		Input.action_release("run")
+		await get_tree().physics_frame
+		assert(player.state_machine.mode == BMovementStateMachine.Mode.WALK)
+		Input.action_release("move_forward")
+		assert(player.position.z < -0.05)
+		player.teleport_to(Transform3D.IDENTITY)
+		await get_tree().physics_frame
+		print("RUN INPUT PASS")
+	# 在有无窗口两种环境下均验证奔跑资格与实际碰撞。
+	var intent := BPlayerIntent.new()
+	intent.direction = Vector2.UP
+	intent.run_held = true
+	assert(player.state_machine.decide(intent, false) == BMovementStateMachine.Mode.WALK)
+	assert(player.state_machine.decide(intent, true) == BMovementStateMachine.Mode.RUN)
+	player.set_physics_process(false)
+	for i in 90:
+		# 连续向墙奔跑，抵墙后实际步距应归零。
+		var result := player.movement.step(1.0 / 60.0, intent, BMovementStateMachine.Mode.RUN)
+		player.footsteps.update(result)
+		player.camera_rig.update_effects(result, true, 1.0 / 60.0)
+		if i > 70:
+			assert(result.ground_distance < 0.0001)
+		await get_tree().physics_frame
+	assert(_steps == 2 and is_zero_approx(player.camera_rig.effects.position.y))
+	player.movement.external_velocity = Vector3.RIGHT
+	player.teleport_to(Transform3D.IDENTITY)
+	assert(player.velocity == Vector3.ZERO and player.movement.external_velocity == Vector3.ZERO)
+	assert(player.camera_rig.pivot.rotation.x == 0.0 and _steps == 2)
+	print("PLAYER SYSTEM PASS")
+	get_tree().quit()

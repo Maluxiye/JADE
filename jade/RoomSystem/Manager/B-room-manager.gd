@@ -16,7 +16,7 @@ enum RunState { IDLE, ACTIVE, SWITCHING, EXTRACTED }
 ## 挂载当前房间实例的父节点。
 @export var room_container: Node3D
 ## 进入房间时要移动到出生点的玩家角色。
-@export var player: CharacterBody3D
+@export var player: BPlayer
 ## 每局开始时固定加载的战斗房间。
 @export var first_room: BRoomData
 ## 随机选择后续房间时使用的类型、权重和地形配置。
@@ -138,9 +138,7 @@ func _load_room(data: BRoomData, room_number: int) -> bool:
 	if candidate.extraction_point != null:
 		candidate.extraction_point.interacted.connect(_on_extraction_interacted.bind(candidate))
 	room_container.add_child(candidate)
-	player.global_transform = candidate.player_spawn.global_transform
-	player.velocity = Vector3.ZERO
-	player.reset_physics_interpolation()
+	player.teleport_to(candidate.player_spawn.global_transform)
 	_room = candidate
 	_room_number = room_number
 	_state = RunState.ACTIVE

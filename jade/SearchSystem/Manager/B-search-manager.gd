@@ -18,8 +18,8 @@ var _bag: BPlayerBackpack
 var _target: BItemChest
 ## 本次尝试累计的等待秒数，取消时清零。
 var _elapsed := 0.0
-## 退出搜索时恢复的鼠标模式。
-var _mouse_mode: Input.MouseMode
+## 本次搜索独立持有的操作限制和鼠标申请。
+var _token: BControlToken
 ## 本系统管理的搜索与双栏物品界面。
 @onready var panel: BItemPanel = $ItemPanel
 
@@ -44,6 +44,7 @@ func _ready() -> void:
 
 
 func _on_room_changed(_data: BRoomData, _number: int) -> void:
+	close()
 	_bind_room(room_manager.get_current_room())
 
 
@@ -61,24 +62,35 @@ func _on_interacted(actor: BPlayer, chest: BItemChest) -> void:
 
 
 func start(chest: BItemChest) -> void:
-	if not is_instance_valid(player) or not is_instance_valid(_bag) or player.controls_locked:
+	if not is_instance_valid(player) or not is_instance_valid(_bag) or not player.can_perform(&"interact"):
 		return
 	if _target != null or not is_instance_valid(chest) or chest.inventory == null or not chest.can_interact(player):
 		return
+	if not chest.is_in_range(player.get_interaction_origin().global_position):
+		return
+	_token = player.request_control(self, [&"move", &"look", &"interact"], true)
+	if _token == null:
+		return
 	_target = chest
 	_target.tree_exiting.connect(close)
-	player.set_controls_locked(true)
-	_mouse_mode = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	set_process(true)
 	if chest.searched:
 		_reveal()
 	else:
 		panel.show_waiting()
-		set_process(true)
+
+
+func _target_in_range() -> bool:
+	return is_instance_valid(player) and is_instance_valid(_target) \
+		and _target.can_interact(player) \
+		and _target.is_in_range(player.get_interaction_origin().global_position)
 
 
 func _process(delta: float) -> void:
-	if _target == null or _target.searched:
+	if not _target_in_range():
+		close()
+		return
+	if _target.searched:
 		return
 	_elapsed += delta
 	if _elapsed >= _target.duration:
@@ -89,13 +101,15 @@ func _process(delta: float) -> void:
 
 
 func _reveal() -> void:
-	set_process(false)
 	panel.update_weight(_bag.get_current_weight(), _bag.max_weight)
 	panel.show_items(_target.interaction_prompt, _target.inventory, _bag.inventory)
 
 
 func _transfer(id: StringName, taking: bool, whole: bool) -> void:
-	if not is_instance_valid(_target) or not _target.searched or _target.is_queued_for_deletion():
+	if not _target_in_range():
+		close()
+		return
+	if not _target.searched:
 		return
 	# 按请求方向查询来源库存中该物品的可用数量。
 	var source := _target.inventory if taking else _bag.inventory
@@ -115,15 +129,17 @@ func _transfer(id: StringName, taking: bool, whole: bool) -> void:
 
 
 func close() -> void:
-	if _target == null:
+	if _token == null:
 		return
 	set_process(false)
-	_target.tree_exiting.disconnect(close)
+	if is_instance_valid(_target):
+		_target.tree_exiting.disconnect(close)
 	_target = null
 	_elapsed = 0.0
 	panel.dismiss()
-	player.set_controls_locked(false)
-	Input.mouse_mode = _mouse_mode
+	if is_instance_valid(player):
+		player.release_control(_token)
+	_token = null
 
 
 func _exit_tree() -> void:

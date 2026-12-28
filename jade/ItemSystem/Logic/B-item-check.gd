@@ -97,21 +97,34 @@ func _check_panel() -> bool:
 	var duration := a.duration
 	assert(not original.is_empty() and not b.inventory.get_items().is_empty())
 	player.global_position.z = a.global_position.z
-	$InteractionSystem.try_interact(player, player.get_node("Camera3D"))
+	# 仅禁止移动时仍可搜索，离开范围后原限制应继续有效。
+	var freeze := player.request_control(self, [&"move"])
+	a.interact(player)
+	assert(panel.visible)
+	search._process(duration * 0.6)
+	player.global_position.z += 5.0
+	search._process(duration)
+	assert(not panel.visible and not a.searched and not player.can_perform(&"move"))
+	assert(player.can_perform(&"look") and player.can_perform(&"interact"))
+	player.release_control(freeze)
+	player.global_position.z = a.global_position.z
+	$InteractionSystem.try_interact(player, player.get_interaction_origin())
 	assert(panel.visible and not a.searched and panel.left.get_child_count() == 0)
 	search._process(duration * 0.6)
-	assert(player.controls_locked and player.velocity == Vector3.ZERO)
+	assert(player.controls_locked and not player.can_perform(&"move"))
 	panel.get_node("%Cancel").pressed.emit()
 	assert(not panel.visible and not a.searched and not player.controls_locked)
+	player.global_position.z = a.global_position.z
 	a.interact(player)
 	search._process(duration * 0.6)
 	assert(not a.searched and a.duration == duration and a.inventory.get_items() == original)
-	player.set_monster_locked(true)
+	player.set_monster_locked(self, true)
 	await get_tree().create_timer(duration * 0.4 + 0.1).timeout
 	assert(player.controls_locked and a.searched and panel.left.get_child_count() == original.size())
-	assert(player.get_node("DangerHUD/Warning").is_visible_in_tree())
-	player.set_monster_locked(false)
+	assert(player.get_node("PlayerHUD/Warning").is_visible_in_tree())
+	player.set_monster_locked(self, false)
 	panel.get_node("%Close").pressed.emit()
+	player.global_position.z = a.global_position.z
 	a.interact(player)
 	assert(panel.left.get_child_count() == original.size())
 	# 剩余两千克时各项单独可放入，但整批应原子拒绝。
@@ -137,6 +150,7 @@ func _check_panel() -> bool:
 	_set_ctrl(false)
 	assert(a.inventory.get_items().is_empty() and player.backpack.get_current_weight() == total)
 	panel.get_node("%Close").pressed.emit()
+	player.global_position.z = a.global_position.z
 	a.interact(player)
 	assert(panel.left.get_child_count() == 0 and panel.right.get_child_count() > 0)
 	# 背包首行为初始药水，验证单件和整组存入。
@@ -153,17 +167,33 @@ func _check_panel() -> bool:
 	panel.left.get_child(0).pressed.emit()
 	assert(a.inventory.get_items()[POTION] == potions - 1 and player.backpack.inventory.get_items()[POTION] == 1)
 	assert(a.inventory.total_weight() + player.backpack.get_current_weight() == total)
-	panel.get_node("%Close").pressed.emit()
+	# 点击前已经超距时立即拒绝，重新进入仍显示剩余物资。
+	player.global_position.z += 5.0
+	panel.left.get_child(0).pressed.emit()
+	assert(not panel.visible and a.inventory.get_items()[POTION] == potions - 1)
+	player.global_position.z = a.global_position.z
+	a.interact(player)
+	assert(panel.visible and a.searched and panel.left.get_child_count() == 1)
+	player.global_position.z += 5.0
+	search._process(0.01)
+	assert(not panel.visible and not player.controls_locked)
+	player.global_position.z = b.global_position.z
 	b.interact(player)
 	assert(not b.searched and not a.inventory.contents_changed.is_connected(panel.left.refresh))
 	panel.get_node("%Close").pressed.emit()
+	player.global_position.z = a.global_position.z
 	a.interact(player)
 	assert(panel.left.get_child_count() == 1 and a.duration == duration)
 	panel.get_node("%Close").pressed.emit()
 	# 等待时移除目标，验证场景卸载不会残留操作锁。
+	player.global_position.z = b.global_position.z
 	b.interact(player)
+	# 目标离场只应解除搜索持有的凭证。
+	var stun := player.request_control(self, [&"move", &"look"])
 	b.get_parent().remove_child(b)
 	b.free()
+	assert(not panel.visible and not player.can_perform(&"look"))
+	player.release_control(stun)
 	assert(not player.controls_locked and not panel.visible)
 	# 仅在自动测试中固定为战斗房 A，确保连续两次换房都有刷新点。
 	var rooms: BRoomManager = $RoomSystem
@@ -178,6 +208,7 @@ func _check_panel() -> bool:
 	room = rooms.get_current_room()
 	# 新房同名容器必须重新搜索。
 	var next_chest: BItemChest = room.get_node("ChestA/Chest")
+	player.global_position.z = next_chest.global_position.z
 	next_chest.interact(player)
 	assert(player.controls_locked and panel.visible and not next_chest.searched)
 	# 搜索途中卸载玩法管理器，玩家和背包仍可独立工作。

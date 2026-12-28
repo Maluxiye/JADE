@@ -5,6 +5,16 @@
 
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-backpack.gd" id="bag"]
 
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-control.gd" id="Control"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-movement-state-machine.gd" id="MovementStateMachine"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-movement.gd" id="Movement"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-threat-tracker.gd" id="ThreatTracker"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
 height = 1.8
@@ -16,16 +26,48 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1160514272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+[node name="Input" type="Node" parent="."]
+script = ExtResource("Input")
+
+[node name="Control" type="Node" parent="."]
+script = ExtResource("Control")
+
+[node name="MovementStateMachine" type="Node" parent="."]
+script = ExtResource("MovementStateMachine")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("Movement")
+
+[node name="Footsteps" type="Node" parent="."]
+script = ExtResource("Footsteps")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("CameraRig")
+position = Vector3(0, 1.65, 0)
+
+[node name="BreathHold" type="Node" parent="."]
+script = ExtResource("BreathHold")
+
+[node name="ThreatTracker" type="Node" parent="."]
+script = ExtResource("ThreatTracker")
+
+[node name="PitchPivot" type="Node3D" parent="CameraRig"]
+
+[node name="InteractionOrigin" type="Marker3D" parent="CameraRig/PitchPivot"]
+
+[node name="CameraEffects" type="Node3D" parent="CameraRig/PitchPivot"]
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/PitchPivot/CameraEffects" unique_id=1160514272]
 current = true
 
-[node name="CrystalLantern" parent="Camera3D" unique_id=842614818 instance=ExtResource("2_xppss")]
+[node name="CrystalLantern" parent="CameraRig/PitchPivot/CameraEffects/Camera3D" unique_id=842614818 instance=ExtResource("2_xppss")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38123953, -0.6947204, -0.55342245)
 
-[node name="InteractionHUD" type="CanvasLayer" parent="." unique_id=1049853901]
+[node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1049853901]
+layer = 30
+script = ExtResource("PlayerHUD")
 
-[node name="Messages" type="VBoxContainer" parent="InteractionHUD" unique_id=424775671]
+[node name="Messages" type="VBoxContainer" parent="PlayerHUD" unique_id=424775671]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -34,28 +76,25 @@ offset_top = -110.0
 offset_bottom = -30.0
 mouse_filter = 2
 
-[node name="Prompt" type="Label" parent="InteractionHUD/Messages" unique_id=622430990]
+[node name="Prompt" type="Label" parent="PlayerHUD/Messages" unique_id=622430990]
 visible = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
-[node name="Feedback" type="Label" parent="InteractionHUD/Messages" unique_id=1852577163]
+[node name="Feedback" type="Label" parent="PlayerHUD/Messages" unique_id=1852577163]
 visible = false
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 1
 
-[node name="FeedbackTimer" type="Timer" parent="InteractionHUD" unique_id=1881047334]
+[node name="FeedbackTimer" type="Timer" parent="PlayerHUD" unique_id=1881047334]
 wait_time = 2.5
 one_shot = true
 
-[node name="DangerHUD" type="CanvasLayer" parent="." unique_id=1074553241]
-layer = 30
-
-[node name="Warning" type="Label" parent="DangerHUD" unique_id=1346027183]
+[node name="Warning" type="Label" parent="PlayerHUD" unique_id=1346027183]
 visible = false
 anchors_preset = 10
 anchor_right = 1.0
@@ -67,3 +106,5 @@ horizontal_alignment = 1
 
 [node name="Backpack" type="Node" parent="."]
 script = ExtResource("bag")
+
+[node name="DetectionComponent" type="Node3D" parent="."]

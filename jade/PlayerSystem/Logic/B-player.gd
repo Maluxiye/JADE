@@ -1,124 +1,174 @@
 # 脚本中文名：第一人称玩家
 # 脚本类型：Logic
-# 脚本作用：控制玩家的第一人称视角、步行和场景交互。
+# 脚本作用：协调玩家输入、权限、移动、视角、场景交互和换房重置。
 # 创建者：Maluxiye
 
 class_name BPlayer
 extends CharacterBody3D
 
-## 操作被占用时暂停移动、转向和场景交互。
-var controls_locked := false
+## 目标变化时报告提示文字，空串表示隐藏。
+signal prompt_changed(message: String)
+## 收到房间消息时通知可选界面。
+signal feedback_requested(message: String)
 
-## 相机向上或向下转动的最大角度，以弧度表示。
-const MAX_LOOK_PITCH := deg_to_rad(89.0)
-
-## 玩家水平步行速度，单位为米每秒。
-@export_range(0.1, 20.0, 0.1, "or_greater") var walk_speed := 4.0
-## 鼠标每移动一个像素对应的视角旋转弧度。
-@export_range(0.0001, 0.01, 0.0001) var mouse_sensitivity := 0.002
-## 负责查找交互目标并处理玩家的交互请求。
+## 可选的场景交互服务。
 @export var interaction_manager: BInteractionManager
-## 提供房间切换通知和操作反馈的房间管理器。
+## 可选的房间通知来源。
 @export var room_manager: BRoomManager
-
-## 跨房间保留的玩家背包组件。
+## 是否允许按住奔跑键进入奔跑模式。
+@export var run_enabled := true
+## 开启后超过负重上限时只能步行。
+@export var overweight_blocks_run := false
+## 兼容旧接口的操作限制汇总，业务判断使用 can_perform。
+var controls_locked: bool:
+	get:
+		return is_instance_valid(control) and control.has_restrictions()
+## 当前占用的隐藏点，未躲藏时为空。
+var hiding_spot: BHidingSpot
+## 上次发给界面的提示，用于避免重复通知。
+var _prompt := ""
+## 兼容旧版总锁调用的独立凭证。
+var _legacy: BControlToken
+## 换房保留的玩家背包。
 @onready var backpack: BPlayerBackpack = $Backpack
-## 控制第一人称俯仰角并提供交互视点的相机。
-@onready var _camera: Camera3D = $Camera3D
-## 显示当前目标可执行操作的提示标签。
-@onready var _prompt: Label = $InteractionHUD/Messages/Prompt
-## 显示房间切换和交互结果的消息标签。
-@onready var _feedback: Label = $InteractionHUD/Messages/Feedback
-## 控制反馈消息在屏幕上的停留时间。
-@onready var _feedback_timer: Timer = $InteractionHUD/FeedbackTimer
+## 采集持续按键并缓存未消费的单次操作。
+@onready var input_source: BPlayerInput = $Input
+## 合并各来源的操作限制并管理鼠标模式。
+@onready var control: BPlayerControl = $Control
+## 按方向和奔跑资格决定待机、行走或奔跑。
+@onready var state_machine: BMovementStateMachine = $MovementStateMachine
+## 统一执行主动移动、推力和重力并测量有效步距。
+@onready var movement: BMovement = $Movement
+## 根据有效步距和着地变化报告脚步与落地。
+@onready var footsteps: BFootsteps = $Footsteps
+## 控制俯仰和镜头起伏，提供独立的稳定交互视点。
+@onready var camera_rig: BCameraRig = $CameraRig
+## 独立记录屏息状态并通知监听者。
+@onready var breath: BBreathHold = $BreathHold
+## 按怪物实例追踪锁定并在来源离场时自动清理。
+@onready var threats: BThreatTracker = $ThreatTracker
+## 显示交互提示、房间反馈与危险警告。
+@onready var hud: BPlayerHud = get_node_or_null("PlayerHUD")
 
 
-## 玩家节点就绪时捕获鼠标，启用第一人称视角控制。
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if is_instance_valid(hud):
+		prompt_changed.connect(hud.show_prompt)
+		feedback_requested.connect(hud.show_feedback)
+		threats.danger_changed.connect(hud.show_danger)
+		hud.show_danger(threats.is_threatened())
 	if is_instance_valid(room_manager):
-		room_manager.feedback_requested.connect(_show_feedback)
+		room_manager.feedback_requested.connect(feedback_requested.emit)
 		room_manager.room_changed.connect(_on_room_changed)
-	_feedback_timer.timeout.connect(_feedback.hide)
 
 
-func set_controls_locked(locked: bool) -> void:
-	controls_locked = locked
-	if locked:
-		velocity = Vector3.ZERO
-		_prompt.hide()
-
-
-## 处理未被界面消费的输入，切换鼠标捕获状态并更新朝向和俯仰角。
 func _unhandled_input(event: InputEvent) -> void:
-	if controls_locked:
+	if control.cursor_requested:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif event is InputEventMouseMotion:
-		rotate_y(-event.screen_relative.x * mouse_sensitivity)
-		_camera.rotation.x = clampf(
-			_camera.rotation.x - event.screen_relative.y * mouse_sensitivity,
-			-MAX_LOOK_PITCH,
-			MAX_LOOK_PITCH
-		)
+		input_source.clear_transient()
+	elif Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		input_source.collect(event)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-## 每个物理帧施加重力，并在鼠标被捕获时按玩家朝向处理步行输入。
 func _physics_process(delta: float) -> void:
-	if controls_locked:
-		velocity = Vector3.ZERO
-		_prompt.hide()
+	# 只处理本帧允许的主动操作，退出隐藏点独立于普通交互。
+	var intent := control.filter_intent(input_source.sample())
+	if hiding_spot != null and intent.exit_hiding:
+		exit_hiding()
+		intent.interact_pressed = false
+	breath.update(intent.breath_held)
+	rotate_y(intent.look_delta.x)
+	camera_rig.apply_pitch(intent.look_delta.y)
+	# 屏息、负重和威胁状态不占用移动模式。
+	var mode := state_machine.decide(intent, can_perform(&"run"))
+	# 即使禁止主动移动，仍处理重力和外力。
+	var result := movement.step(delta, intent, mode)
+	footsteps.update(result)
+	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
+	_update_interaction(intent.interact_pressed)
+
+
+func _update_interaction(pressed: bool) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		_set_prompt("")
 		return
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# 玩家输入的左右和前后移动分量。
-	var movement := Vector2.ZERO
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		movement = Input.get_vector(
-			"move_left", "move_right", "move_forward", "move_backward"
-		)
-
-	# 按玩家朝向转换到世界坐标系的水平移动方向。
-	var direction := global_transform.basis * Vector3(movement.x, 0.0, movement.y)
-	velocity.x = direction.x * walk_speed
-	velocity.z = direction.z * walk_speed
-	move_and_slide()
-	_update_interaction()
+	if pressed and can_perform(&"interact") and is_instance_valid(interaction_manager):
+		interaction_manager.try_interact(self, get_interaction_origin())
+	if hiding_spot != null:
+		_set_prompt("[E] 离开隐藏点")
+	elif can_perform(&"interact") and is_instance_valid(interaction_manager):
+		# 请求可能触发换房或打开面板，重新读取当前目标。
+		var message := interaction_manager.get_interaction_prompt(self, get_interaction_origin())
+		_set_prompt("" if message.is_empty() else "[E] " + message)
+	else:
+		_set_prompt("")
 
 
-## 从相机位置查询交互提示，并在按下交互键时向交互管理器提交请求。
-func _update_interaction() -> void:
-	if not is_instance_valid(interaction_manager) or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		_prompt.hide()
-		return
-
-	if Input.is_action_just_pressed("interact"):
-		interaction_manager.try_interact(self, _camera)
-		if controls_locked:
-			_prompt.hide()
-			return
-
-	# 当前交互目标的提示文字，无可用目标时为空。
-	var prompt := interaction_manager.get_interaction_prompt(self, _camera)
-	_prompt.visible = not prompt.is_empty()
-	_prompt.text = "[E] " + prompt
+func _set_prompt(message: String) -> void:
+	if message != _prompt:
+		_prompt = message
+		prompt_changed.emit(message)
 
 
-func _on_room_changed(_room: BRoomData, room_number: int) -> void:
-	_camera.rotation.x = 0.0
-	_show_feedback("已进入第 %d 间房" % room_number)
+func _on_room_changed(_room: BRoomData, number: int) -> void:
+	feedback_requested.emit("已进入第 %d 间房" % number)
 
 
-func _show_feedback(message: String) -> void:
-	_feedback.text = message
-	_feedback.show()
-	_feedback_timer.start()
+func teleport_to(destination: Transform3D) -> void:
+	exit_hiding()
+	global_transform = destination
+	input_source.clear_transient()
+	movement.reset_motion()
+	state_machine.mode = BMovementStateMachine.Mode.IDLE
+	footsteps.reset()
+	camera_rig.reset_view()
+	reset_physics_interpolation()
+	_set_prompt("")
+	if is_instance_valid(hud):
+		hud.clear_room()
 
 
-func set_monster_locked(locked: bool) -> void:
-	$DangerHUD/Warning.visible = locked
+func get_view_camera() -> Camera3D:
+	return camera_rig.camera
+
+
+func get_interaction_origin() -> Node3D:
+	return camera_rig.origin
+
+
+func can_perform(action: StringName) -> bool:
+	if not control.allows(action):
+		return false
+	if action == &"run":
+		return run_enabled and (not overweight_blocks_run or not backpack.is_overweight())
+	return true
+
+
+func request_control(source: Node, actions: Array[StringName], show_cursor := false) -> BControlToken:
+	return control.request(source, actions, show_cursor)
+
+
+func release_control(token: BControlToken) -> void:
+	control.release(token)
+
+
+func set_controls_locked(locked: bool) -> void:
+	if locked and _legacy == null:
+		_legacy = request_control(self, [&"move", &"look", &"interact"])
+	elif not locked:
+		release_control(_legacy)
+		_legacy = null
+
+
+func exit_hiding() -> void:
+	if is_instance_valid(hiding_spot):
+		hiding_spot.leave()
+
+
+func set_monster_locked(source: Node, locked: bool) -> void:
+	threats.set_locked(source, locked)

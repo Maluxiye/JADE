@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-hiding-spot.gd" id="spot"]
+
+[node name="HidingSpot" type="Marker3D"]
+script = ExtResource("spot")
+interaction_prompt = "躲藏"
