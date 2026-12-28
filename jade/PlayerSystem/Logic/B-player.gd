@@ -50,11 +50,15 @@ var _breath_token: BSuppressionToken
 @onready var footsteps: BFootsteps = $Footsteps
 ## 控制俯仰和镜头起伏，提供独立的稳定交互视点。
 @onready var camera_rig: BCameraRig = $CameraRig
+## 冲刺消耗的体力，换房时保留。
+@onready var stamina: BPlayerReserve = $Stamina
+## 屏息消耗的肺活量，换房时保留。
+@onready var lung_capacity: BPlayerReserve = $LungCapacity
 ## 独立记录屏息状态并通知监听者。
 @onready var breath: BBreathHold = $BreathHold
 ## 按怪物实例追踪锁定并在来源离场时自动清理。
 @onready var threats: BThreatTracker = $ThreatTracker
-## 显示交互提示、房间反馈与危险警告。
+## 显示体力、肺活量、交互提示、房间反馈与危险警告。
 @onready var hud: BPlayerHud = get_node_or_null("PlayerHUD")
 
 
@@ -105,11 +109,10 @@ func _physics_process(delta: float) -> void:
 	if hiding_spot != null and intent.exit_hiding:
 		exit_hiding()
 		intent.interact_pressed = false
-	breath.update(intent.breath_held)
+	# 本帧的移动模式同时决定速度、视觉姿态与镜头表现。
+	var mode := update_abilities(intent, delta)
 	rotate_y(intent.look_delta.x)
 	camera_rig.apply_pitch(intent.look_delta.y)
-	# 屏息、负重和威胁状态不占用移动模式。
-	var mode := state_machine.decide(intent, can_perform(&"run"))
 	# 即使禁止主动移动，仍处理重力和外力。
 	var result := movement.step(delta, intent, mode)
 	if is_instance_valid(detection):
@@ -117,6 +120,21 @@ func _physics_process(delta: float) -> void:
 	footsteps.update(result)
 	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
 	_update_interaction(intent.interact_pressed)
+
+
+func update_abilities(intent: BPlayerIntent, delta: float) -> BMovementStateMachine.Mode:
+	# 仅有方向且允许奔跑时消耗体力。按键是否松开独立于操作权限。
+	var mode := state_machine.decide(intent, can_perform(&"run"))
+	stamina.update(delta, mode == BMovementStateMachine.Mode.RUN, Input.is_action_pressed("run"))
+	if stamina.exhausted and mode == BMovementStateMachine.Mode.RUN:
+		mode = state_machine.decide(intent, false)
+	# 屏息耗尽时通过原有信号立即解除气息抑制。
+	var holding := intent.breath_held and can_perform(&"hold_breath")
+	lung_capacity.update(delta, holding, Input.is_action_pressed("hold_breath"))
+	breath.update(holding and not lung_capacity.exhausted)
+	if is_instance_valid(hud):
+		hud.show_reserves(stamina.ratio, lung_capacity.ratio)
+	return mode
 
 
 func _update_interaction(pressed: bool) -> void:
@@ -173,7 +191,9 @@ func can_perform(action: StringName) -> bool:
 	if not control.allows(action):
 		return false
 	if action == &"run":
-		return run_enabled and (not overweight_blocks_run or not backpack.is_overweight())
+		return run_enabled and not stamina.exhausted and (not overweight_blocks_run or not backpack.is_overweight())
+	if action == &"hold_breath":
+		return not lung_capacity.exhausted
 	return true
 
 

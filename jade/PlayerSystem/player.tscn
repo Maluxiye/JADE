@@ -12,10 +12,17 @@
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-reserve.gd" id="Reserve"]
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-threat-tracker.gd" id="ThreatTracker"]
 [ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
 
 [ext_resource type="PackedScene" path="res://DetectionSystem/detection_component.tscn" id="detection"]
+
+[sub_resource type="StyleBoxFlat" id="Stamina"]
+bg_color = Color(0.47, 0.87, 0.63, 1)
+
+[sub_resource type="StyleBoxFlat" id="LungCapacity"]
+bg_color = Color(0.46, 0.78, 1, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
@@ -47,6 +54,13 @@ script = ExtResource("Footsteps")
 script = ExtResource("CameraRig")
 position = Vector3(0, 1.65, 0)
 
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("Reserve")
+
+[node name="LungCapacity" type="Node" parent="."]
+script = ExtResource("Reserve")
+duration = 10.0
+
 [node name="BreathHold" type="Node" parent="."]
 script = ExtResource("BreathHold")
 
@@ -68,6 +82,59 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38123953, -0.6947204, -0.5
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1049853901]
 layer = 30
 script = ExtResource("PlayerHUD")
+
+[node name="Reserves" type="VBoxContainer" parent="PlayerHUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -90.0
+offset_right = 250.0
+offset_bottom = -24.0
+mouse_filter = 2
+
+[node name="Stamina" type="HBoxContainer" parent="PlayerHUD/Reserves"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="PlayerHUD/Reserves/Stamina"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 5
+text = "体力"
+
+[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/Stamina"]
+custom_minimum_size = Vector2(160, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/fill = SubResource("Stamina")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="LungCapacity" type="HBoxContainer" parent="PlayerHUD/Reserves"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="PlayerHUD/Reserves/LungCapacity"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+theme_override_constants/outline_size = 5
+text = "肺活量"
+
+[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/LungCapacity"]
+custom_minimum_size = Vector2(160, 9)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/fill = SubResource("LungCapacity")
+max_value = 1.0
+step = 0.0
+show_percentage = false
 
 [node name="Messages" type="VBoxContainer" parent="PlayerHUD" unique_id=424775671]
 anchors_preset = 12

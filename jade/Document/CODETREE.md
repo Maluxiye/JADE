@@ -21,8 +21,9 @@
 | 玩家脚步 | BFootsteps | 根据有效步距和着地变化报告脚步与落地。 | `res://PlayerSystem/Logic/B-footsteps.gd` |
 | 第一人称镜头 | BCameraRig | 控制俯仰和镜头起伏，提供独立的稳定交互视点。 | `res://PlayerSystem/Logic/B-camera-rig.gd` |
 | 玩家屏息 | BBreathHold | 独立记录屏息状态并通知监听者。 | `res://PlayerSystem/Logic/B-breath-hold.gd` |
+| 玩家体力与肺活量 | BPlayerReserve | 分别管理体力或肺活量的消耗、恢复和耗尽限制。 | `res://PlayerSystem/Logic/B-player-reserve.gd` |
 | 威胁追踪 | BThreatTracker | 按怪物实例追踪锁定并在来源离场时自动清理。 | `res://PlayerSystem/Logic/B-threat-tracker.gd` |
-| 玩家提示界面 | BPlayerHud | 显示交互提示、房间反馈与危险警告。 | `res://PlayerSystem/Logic/B-player-hud.gd` |
+| 玩家提示界面 | BPlayerHud | 显示体力、肺活量、交互提示、房间反馈与危险警告。 | `res://PlayerSystem/Logic/B-player-hud.gd` |
 | 房间管理器 | BRoomManager | 协调单局房间的加载、交互、单向切换和撤离结算。 | `res://RoomSystem/Manager/B-room-manager.gd` |
 | 房间地形配置 | BRoomData | 保存单个房间地形的唯一标识、类型和场景引用。 | `res://RoomSystem/Data/B-room-data.gd` |
 | 房间类型配置 | BRoomTypeData | 保存一个房间类型的抽取权重和可用地形清单。 | `res://RoomSystem/Data/B-room-type-data.gd` |
@@ -41,7 +42,7 @@
 | 物品面板 | BItemPanel | 显示等待动画和双栏库存，转发关闭与物品转移请求。 | `res://ItemSystem/Manager/B-item-panel.gd` |
 | 物品系统验证 | BItemCheck | 提供双宝箱验证场景并检查配置和库存交互。 | `res://ItemSystem/Logic/B-item-check.gd` |
 | 搜索刷新点 | BSearchPoint | 按房间筛选刷新点、执行保底并创建独立容器。 | `res://SearchSystem/Logic/B-search-point.gd` |
-| 玩家系统验证 | BPlayerCheck | 验证独立玩家的移动、镜头、躲藏、权限和来源清理。 | `res://PlayerSystem/Logic/B-player-check.gd` |
+| 玩家系统验证 | BPlayerCheck | 验证独立玩家的体力、肺活量、移动、镜头、躲藏、权限和来源清理。 | `res://PlayerSystem/Logic/B-player-check.gd` |
 | 感知抑制凭证 | BSuppressionToken | 记录单次申请的来源、通道及强度倍率。 | `res://DetectionSystem/Data/B-suppression-token.gd` |
 | 感知线索记录 | BClueRecord | 保存感知时的目标标识、位置、时刻和强度。 | `res://DetectionSystem/Data/B-clue-record.gd` |
 | 声音事件 | BSoundEvent | 在发声瞬间固定声源线索供听者共享。 | `res://DetectionSystem/Data/B-sound-event.gd` |

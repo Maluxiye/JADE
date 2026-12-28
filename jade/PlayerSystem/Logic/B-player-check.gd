@@ -1,6 +1,6 @@
 # 脚本中文名：玩家系统验证
 # 脚本类型：Logic
-# 脚本作用：验证独立玩家的移动、镜头、躲藏、权限和来源清理。
+# 脚本作用：验证独立玩家的体力、肺活量、移动、镜头、躲藏、权限和来源清理。
 # 创建者：Maluxiye
 
 class_name BPlayerCheck
@@ -34,6 +34,7 @@ func _ready() -> void:
 	assert(InputMap.action_get_events("run")[0].physical_keycode == KEY_SHIFT)
 	assert(player.detection.is_detection_enabled(&"visual"))
 	assert(player.detection.is_detection_enabled(&"light"))
+	_check_reserves()
 	# 两个来源共享警告，离场还应释放同一来源的所有操作申请。
 	var source := Node.new()
 	add_child(source)
@@ -117,3 +118,37 @@ func _ready() -> void:
 	assert(player.camera_rig.pivot.rotation.x == 0.0 and _steps == 2)
 	print("PLAYER SYSTEM PASS")
 	get_tree().quit()
+
+
+func _check_reserves() -> void:
+	# 无窗口时直接提供方向，按键仍经过输入映射。
+	var intent := BPlayerIntent.new()
+	Input.action_press("run")
+	Input.action_press("hold_breath")
+	intent.run_held = true
+	player.update_abilities(intent, 1.0)
+	assert(player.stamina.ratio == 1.0)
+	intent.direction = Vector2.UP
+	intent.breath_held = true
+	assert(player.update_abilities(intent, 3.0) == BMovementStateMachine.Mode.RUN)
+	assert(is_equal_approx(player.stamina.ratio, 0.5))
+	assert(player.hud.get_node("Reserves/Stamina").visible)
+	player.teleport_to(player.global_transform)
+	assert(is_equal_approx(player.lung_capacity.ratio, 0.7))
+	assert(player.update_abilities(intent, 3.0) == BMovementStateMachine.Mode.WALK)
+	assert(not player.can_perform(&"run") and player.breath.holding)
+	player.update_abilities(intent, 4.0)
+	assert(not player.breath.holding and player.detection.is_detection_enabled(&"breath"))
+	assert(not player.can_perform(&"run") and not player.can_perform(&"hold_breath"))
+	Input.action_release("run")
+	Input.action_release("hold_breath")
+	intent.run_held = false
+	intent.breath_held = false
+	player.update_abilities(intent, 1.0)
+	assert(player.can_perform(&"run") and not player.can_perform(&"hold_breath"))
+	player.update_abilities(intent, 1.0)
+	assert(player.can_perform(&"hold_breath"))
+	player.update_abilities(intent, 6.0)
+	assert(not player.hud.get_node("Reserves/Stamina").visible)
+	assert(not player.hud.get_node("Reserves/LungCapacity").visible)
+	print("PLAYER RESERVES PASS")
