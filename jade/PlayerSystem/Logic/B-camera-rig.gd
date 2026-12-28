@@ -8,8 +8,10 @@ extends Node3D
 
 ## 最大俯仰角，单位为弧度。
 const MAX_LOOK_PITCH := deg_to_rad(89.0)
-## 奔跑时上下起伏的最大米数，零关闭起伏。
-@export_range(0.0, 0.1, 0.001) var bob_height := 0.025
+## 走动时镜头上下起伏的最大幅度，单位为米，设为零关闭走动起伏。
+@export_range(0.0, 0.1, 0.001) var walk_bob_height := 0.02
+## 冲刺时镜头上下起伏的最大幅度，单位为米，设为零关闭冲刺起伏。
+@export_range(0.0, 0.1, 0.001) var run_bob_height := 0.035
 ## 按实际行进距离推进的起伏相位，单位为弧度。
 var _phase := 0.0
 ## 落地时的镜头下沉量，单位为米。
@@ -33,7 +35,7 @@ func update_effects(result: BMotionResult, running: bool, delta: float) -> void:
 	var bob := 0.0
 	if result.ground_distance > 0.0001:
 		_phase = fmod(_phase + result.ground_distance * TAU / 1.6, TAU)
-		bob = sin(_phase) * bob_height * (1.0 if running else 0.45)
+		bob = sin(_phase) * (run_bob_height if running else walk_bob_height)
 	else:
 		_phase = 0.0
 	_dip = 0.035 if result.landed else move_toward(_dip, 0.0, delta * 0.25)

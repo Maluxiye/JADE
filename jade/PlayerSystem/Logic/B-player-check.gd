@@ -103,6 +103,16 @@ func _ready() -> void:
 	assert(player.state_machine.decide(intent, false) == BMovementStateMachine.Mode.WALK)
 	assert(player.state_machine.decide(intent, true) == BMovementStateMachine.Mode.RUN)
 	player.set_physics_process(false)
+	# 从静止走过四分之一周期，分别验证走动和冲刺的最大偏移。
+	var stride_result := BMotionResult.new()
+	for running in [false, true]:
+		stride_result.ground_distance = 0.0
+		player.camera_rig.update_effects(stride_result, running, 1.0 / 60.0)
+		assert(is_zero_approx(player.camera_rig.effects.position.y))
+		stride_result.ground_distance = 0.4
+		player.camera_rig.update_effects(stride_result, running, 1.0 / 60.0)
+		var height := player.camera_rig.run_bob_height if running else player.camera_rig.walk_bob_height
+		assert(is_equal_approx(player.camera_rig.effects.position.y, height))
 	for i in 90:
 		# 连续向墙奔跑，抵墙后实际步距应归零。
 		var result := player.movement.step(1.0 / 60.0, intent, BMovementStateMachine.Mode.RUN)

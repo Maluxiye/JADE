@@ -2,31 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dck0nopkog0x4" path="res://PlayerSystem/Logic/B-player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://Assets/CrystalLantern/Lantern.tscn" id="2_xppss"]
-
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-backpack.gd" id="bag"]
-
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-control.gd" id="Control"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-movement-state-machine.gd" id="MovementStateMachine"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-movement.gd" id="Movement"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-reserve.gd" id="Reserve"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-threat-tracker.gd" id="ThreatTracker"]
-[ext_resource type="Script" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
-
+[ext_resource type="Script" uid="uid://uy0cypl8f1uk" path="res://PlayerSystem/Logic/B-player-backpack.gd" id="bag"]
+[ext_resource type="Script" uid="uid://dxait1rtit8ah" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
+[ext_resource type="Script" uid="uid://d30sfyaky8s4y" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
+[ext_resource type="Script" uid="uid://dkb0eef0vidty" path="res://PlayerSystem/Logic/B-player-control.gd" id="Control"]
 [ext_resource type="PackedScene" path="res://DetectionSystem/detection_component.tscn" id="detection"]
+[ext_resource type="Script" uid="uid://bfkk3mgywtp4o" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
+[ext_resource type="Script" uid="uid://bxjruun6nqbfg" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
+[ext_resource type="Script" uid="uid://brs2whh4h23pl" path="res://PlayerSystem/Logic/B-movement.gd" id="Movement"]
+[ext_resource type="Script" uid="uid://cvrop5ff8etgd" path="res://PlayerSystem/Logic/B-movement-state-machine.gd" id="MovementStateMachine"]
+[ext_resource type="Script" uid="uid://li7uxanwh0c3" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
+[ext_resource type="Script" uid="uid://x8pcmrua6ms3" path="res://PlayerSystem/Logic/B-player-reserve.gd" id="Reserve"]
+[ext_resource type="Script" uid="uid://bwcj1f6v5kofn" path="res://PlayerSystem/Logic/B-threat-tracker.gd" id="ThreatTracker"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
 
 [sub_resource type="StyleBoxFlat" id="Stamina"]
 bg_color = Color(0.47, 0.87, 0.63, 1)
 
 [sub_resource type="StyleBoxFlat" id="LungCapacity"]
 bg_color = Color(0.46, 0.78, 1, 1)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
-radius = 0.35
-height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=209544776]
 script = ExtResource("1_player")
@@ -35,43 +32,31 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="Input" type="Node" parent="."]
+[node name="Input" type="Node" parent="." unique_id=1788381326]
 script = ExtResource("Input")
 
-[node name="Control" type="Node" parent="."]
+[node name="Control" type="Node" parent="." unique_id=407757557]
 script = ExtResource("Control")
 
-[node name="MovementStateMachine" type="Node" parent="."]
+[node name="MovementStateMachine" type="Node" parent="." unique_id=1793533079]
 script = ExtResource("MovementStateMachine")
 
-[node name="Movement" type="Node" parent="."]
+[node name="Movement" type="Node" parent="." unique_id=1589634471]
 script = ExtResource("Movement")
 
-[node name="Footsteps" type="Node" parent="."]
+[node name="Footsteps" type="Node" parent="." unique_id=1105733295]
 script = ExtResource("Footsteps")
 
-[node name="CameraRig" type="Node3D" parent="."]
+[node name="CameraRig" type="Node3D" parent="." unique_id=750006540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 script = ExtResource("CameraRig")
-position = Vector3(0, 1.65, 0)
+walk_bob_height = 0.03
 
-[node name="Stamina" type="Node" parent="."]
-script = ExtResource("Reserve")
+[node name="PitchPivot" type="Node3D" parent="CameraRig" unique_id=2145587673]
 
-[node name="LungCapacity" type="Node" parent="."]
-script = ExtResource("Reserve")
-duration = 10.0
+[node name="InteractionOrigin" type="Marker3D" parent="CameraRig/PitchPivot" unique_id=1296590149]
 
-[node name="BreathHold" type="Node" parent="."]
-script = ExtResource("BreathHold")
-
-[node name="ThreatTracker" type="Node" parent="."]
-script = ExtResource("ThreatTracker")
-
-[node name="PitchPivot" type="Node3D" parent="CameraRig"]
-
-[node name="InteractionOrigin" type="Marker3D" parent="CameraRig/PitchPivot"]
-
-[node name="CameraEffects" type="Node3D" parent="CameraRig/PitchPivot"]
+[node name="CameraEffects" type="Node3D" parent="CameraRig/PitchPivot" unique_id=948660243]
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig/PitchPivot/CameraEffects" unique_id=1160514272]
 current = true
@@ -79,11 +64,25 @@ current = true
 [node name="CrystalLantern" parent="CameraRig/PitchPivot/CameraEffects/Camera3D" unique_id=842614818 instance=ExtResource("2_xppss")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38123953, -0.6947204, -0.55342245)
 
+[node name="Stamina" type="Node" parent="." unique_id=1347152876]
+script = ExtResource("Reserve")
+
+[node name="LungCapacity" type="Node" parent="." unique_id=1008018709]
+script = ExtResource("Reserve")
+duration = 10.0
+
+[node name="BreathHold" type="Node" parent="." unique_id=737304557]
+script = ExtResource("BreathHold")
+
+[node name="ThreatTracker" type="Node" parent="." unique_id=2032531844]
+script = ExtResource("ThreatTracker")
+
 [node name="PlayerHUD" type="CanvasLayer" parent="." unique_id=1049853901]
 layer = 30
 script = ExtResource("PlayerHUD")
 
-[node name="Reserves" type="VBoxContainer" parent="PlayerHUD"]
+[node name="Reserves" type="VBoxContainer" parent="PlayerHUD" unique_id=1700911747]
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
@@ -92,19 +91,19 @@ offset_right = 250.0
 offset_bottom = -24.0
 mouse_filter = 2
 
-[node name="Stamina" type="HBoxContainer" parent="PlayerHUD/Reserves"]
+[node name="Stamina" type="HBoxContainer" parent="PlayerHUD/Reserves" unique_id=1973681623]
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="PlayerHUD/Reserves/Stamina"]
+[node name="Title" type="Label" parent="PlayerHUD/Reserves/Stamina" unique_id=439672231]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 theme_override_constants/outline_size = 5
 text = "体力"
 
-[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/Stamina"]
+[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/Stamina" unique_id=1501882965]
 custom_minimum_size = Vector2(160, 9)
 layout_mode = 2
 size_flags_vertical = 4
@@ -114,19 +113,19 @@ max_value = 1.0
 step = 0.0
 show_percentage = false
 
-[node name="LungCapacity" type="HBoxContainer" parent="PlayerHUD/Reserves"]
+[node name="LungCapacity" type="HBoxContainer" parent="PlayerHUD/Reserves" unique_id=1303310165]
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="PlayerHUD/Reserves/LungCapacity"]
+[node name="Title" type="Label" parent="PlayerHUD/Reserves/LungCapacity" unique_id=1049842006]
 custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 theme_override_constants/outline_size = 5
 text = "肺活量"
 
-[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/LungCapacity"]
+[node name="Bar" type="ProgressBar" parent="PlayerHUD/Reserves/LungCapacity" unique_id=394166724]
 custom_minimum_size = Vector2(160, 9)
 layout_mode = 2
 size_flags_vertical = 4
@@ -173,7 +172,7 @@ theme_override_font_sizes/font_size = 24
 text = "已被怪物锁定"
 horizontal_alignment = 1
 
-[node name="Backpack" type="Node" parent="."]
+[node name="Backpack" type="Node" parent="." unique_id=1640740721]
 script = ExtResource("bag")
 
-[node name="DetectionComponent" parent="." instance=ExtResource("detection")]
+[node name="DetectionComponent" parent="." unique_id=374723402 instance=ExtResource("detection")]
