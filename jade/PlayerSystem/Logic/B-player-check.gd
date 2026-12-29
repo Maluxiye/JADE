@@ -28,6 +28,8 @@ func _ready() -> void:
 	player.detection.sound.sound_emitted.connect(func(_event: BSoundEvent): _sounds += 1)
 	if not "--check-player" in OS.get_cmdline_user_args():
 		return
+	# 仅在测试中开启灯笼，验证隐藏点对可用光源的抑制。
+	player.get_view_camera().get_node("CrystalLantern").show()
 	player.footsteps.stepped.connect(func(_at: Vector3): _steps += 1)
 	await get_tree().physics_frame
 	await get_tree().physics_frame

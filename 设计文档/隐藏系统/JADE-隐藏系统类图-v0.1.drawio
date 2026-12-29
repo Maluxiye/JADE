@@ -1,0 +1,377 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="隐藏系统类图" id="jade-hide">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="3080" pageHeight="2120" background="#ffffff" connect="1" fold="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="JADE   /   隐藏系统类图    v0.1" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=30;fontStyle=1;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="20" width="850" height="48" />
+        </mxCell>
+        <mxCell id="key" value="＋ 公开    − 私有    ◆ 组合    ◇ 聚合    △ 继承    → 关联    虚线箭头表示依赖或通知" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=17;fontStyle=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="72" width="1560" height="32" />
+        </mxCell>
+        <mxCell id="scope" value="仅列躲藏相关成员，省略部分可选参数。〔新增〕为建议类，* 标记已有类中建议新增的成员。" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="26" width="1390" height="36" />
+        </mxCell>
+        <mxCell id="scope2" value="视角范围、可用物品清单和各类型抑制通道由试玩确定。房间通行规则归探索系统。" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="66" width="1390" height="36" />
+        </mxCell>
+        <mxCell id="room" value="BHidingRoomConfig〔新增〕&#10;房间配置，限定本房间的生成数量和候选范围" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="162" width="600" height="256">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="60" y="162" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="roomf" value="+ room_id: StringName  // 定位配置有误的房间&#10;+ min_count: int  // 生成下限，至少为 1&#10;+ max_count: int  // 生成上限，抽取时受有效点数限制&#10;+ candidates: Array[BHidingCandidate]  // 手工布置的候选点" parent="room" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="120" />
+        </mxCell>
+        <mxCell id="roomm" value="+ valid_points(): Array[BHidingCandidate]  // 筛出可生成的点位&#10;+ validate(): String  // 检查数量范围和有效点数，报错带房间名" parent="room" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="184" width="600" height="72" />
+        </mxCell>
+        <mxCell id="roomline" value="" parent="room" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="183" width="600" height="2" />
+        </mxCell>
+        <mxCell id="point" value="BHidingCandidate〔新增〕&#10;候选刷新点，定义一个可供抽取的位置" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="840" y="174" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="840" y="174" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pointf" value="+ point_id: StringName  // 区分房间内的点位，防止重复抽取&#10;+ transform: Transform3D  // 记录点位在房间内的位置与朝向&#10;+ types: Array[BHidingType]  // 本点允许生成的类型" parent="point" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="96" />
+        </mxCell>
+        <mxCell id="pointm" value="+ is_valid(): bool  // 确认位置有效且至少有一种可用类型&#10;+ pick_type(): BHidingType  // 从可用类型中随机选一种" parent="point" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="160" width="600" height="72" />
+        </mxCell>
+        <mxCell id="pointline" value="" parent="point" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="159" width="600" height="2" />
+        </mxCell>
+        <mxCell id="type" value="BHidingType〔新增〕&#10;隐藏点类型，定义木酒桶、稻草堆等各自的效果" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="174" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="1620" y="174" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="typef" value="+ type_id: StringName  // 标识本次选中的类型&#10;+ scene: PackedScene  // 用于实例化对应的隐藏点&#10;+ channels: Array[StringName]  // 本类型抑制的通道列表" parent="type" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="96" />
+        </mxCell>
+        <mxCell id="typem" value="+ is_valid(): bool  // 检查场景和通道名是否有效&#10;+ create_spot(): BHidingSpot  // 创建实例并写入抑制通道" parent="type" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="160" width="600" height="72" />
+        </mxCell>
+        <mxCell id="typeline" value="" parent="type" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="159" width="600" height="2" />
+        </mxCell>
+        <mxCell id="base" value="BGameInteractable&#10;交互基类，提供通用的交互条件与触发入口" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="2400" y="174" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="2400" y="174" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="basef" value="+ interaction_enabled: bool  // 控制交互是否启用&#10;+ interaction_body: CollisionObject3D  // 交互范围的判定对象" parent="base" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="basem" value="+ can_interact(player: BPlayer): bool  // 检查基础交互条件&#10;+ is_in_range(origin: Vector3): bool  // 检查玩家是否在范围内&#10;+ interact(player: BPlayer): void  // 通知场景对象处理交互" parent="base" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="96" />
+        </mxCell>
+        <mxCell id="baseline" value="" parent="base" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="gen" value="BHidingGenerator〔新增〕&#10;关卡生成器，仅在新关卡开始时逐房间抽取布局" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="580" width="600" height="280">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="60" y="580" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="genf" value="− _rooms: Array[BHidingRoomConfig]  // 本关全部房间配置&#10;− _layouts: Dictionary  // 按房间保存本关抽取结果" parent="gen" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="genm" value="+ start_level(): void  // 检查所有房间并为新关卡重新抽取&#10;− _draw(room: BHidingRoomConfig): BHidingLayout  // 生成一间房的布局&#10;− _pick_count(room: BHidingRoomConfig): int  // 在有效范围内随机取数&#10;+ load_room(id: StringName): void  // 按已保存的布局生成实例&#10;+ unload_room(id: StringName): void  // 移除实例并保留布局" parent="gen" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="144" />
+        </mxCell>
+        <mxCell id="genline" value="" parent="gen" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="layout" value="BHidingLayout〔新增〕&#10;单房间布局，保存本关固定的点位与类型配对" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="840" y="604" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="840" y="604" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="layoutf" value="− _choices: Dictionary  // 记录每个入选点位及其类型&#10;− _spots: Array[BHidingSpot]  // 当前已加载的隐藏点实例" parent="layout" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="layoutm" value="+ add(point: BHidingCandidate, kind: BHidingType): void  // 去重后保存&#10;+ spawn(): void  // 按原位置和类型生成至少一个可用实例&#10;+ clear_instances(): void  // 逐个清理并移除实例，保留抽取结果" parent="layout" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="96" />
+        </mxCell>
+        <mxCell id="layoutline" value="" parent="layout" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="spot" value="BHidingSpot&#10;隐藏点，负责进入、停留关联与退出清理" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="544" width="600" height="352">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="1620" y="544" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spotf" value="+ blocked_actions: Array[StringName]  // 统一禁止移动、奔跑及外部交互&#10;+ suppressed_channels: Array[StringName]  // 由类型指定的通道&#10;− _player: BPlayer  // 成功进入后关联的玩家&#10;− _restriction: BControlToken  // 本次躲藏的操作限制凭证&#10;− _suppression: BSuppressionToken  // 本次躲藏的感知抑制凭证" parent="spot" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="144" />
+        </mxCell>
+        <mxCell id="spotm" value="+ can_interact(player: BPlayer): bool  // 检查可用性，不因追击或注视拒绝&#10;+ try_enter(player: BPlayer): bool  // 成功才生效，失败回滚本次申请&#10;+ leave(): void  // 释放本次两类凭证并解除双方关联，可立即再用&#10;+ force_exit() *: void  // 外部干预成功并要求退出时调用 leave&#10;− _exit_tree(): void  // 点位移除或房间卸载时执行退出清理" parent="spot" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="208" width="600" height="144" />
+        </mxCell>
+        <mxCell id="spotline" value="" parent="spot" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="207" width="600" height="2" />
+        </mxCell>
+        <mxCell id="sup" value="BSuppressionToken&#10;感知抑制凭证，区分隐藏点、屏息和其他来源" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="2400" y="616" width="600" height="208">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="2400" y="616" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="supf" value="+ source: Node  // 发起本次抑制的节点&#10;+ channels: Array[StringName]  // 仅影响所列通道&#10;+ multiplier: float  // 剩余强度倍率，零表示完全抑制" parent="sup" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="96" />
+        </mxCell>
+        <mxCell id="supm" value="+ _init(origin: Node, names: Array, factor: float): void  // 初始化凭证" parent="sup" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="160" width="600" height="48" />
+        </mxCell>
+        <mxCell id="supline" value="" parent="sup" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="159" width="600" height="2" />
+        </mxCell>
+        <mxCell id="token" value="BControlToken&#10;操作限制凭证，标识一次独立的权限申请" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="1044" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="60" y="1044" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tokenf" value="+ id: int  // 唯一标识本次限制&#10;+ source: Node  // 提出限制的节点&#10;+ actions: Array[StringName]  // 本次禁止的操作&#10;+ show_cursor: bool  // 是否请求显示鼠标指针" parent="token" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="120" />
+        </mxCell>
+        <mxCell id="tokenm" value="—  // 纯数据对象，由操作控制器创建和释放" parent="token" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="184" width="600" height="48" />
+        </mxCell>
+        <mxCell id="tokenline" value="" parent="token" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="183" width="600" height="2" />
+        </mxCell>
+        <mxCell id="ctrl" value="BPlayerControl&#10;操作控制器，合并所有来源的限制并过滤玩家输入" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="840" y="1020" width="600" height="280">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="840" y="1020" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctrlf" value="− _tokens: Dictionary  // 按编号保存仍有效的操作凭证&#10;− _blocked: Array[StringName]  // 所有有效凭证共同禁止的动作&#10;− _hiding_rules *: BHidingRules  // 所有隐藏点共用的规则" parent="ctrl" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="96" />
+        </mxCell>
+        <mxCell id="ctrlm" value="+ request(source: Node, actions: Array): BControlToken  // 登记并返回限制凭证&#10;+ release(token: BControlToken): void  // 仅撤销指定限制并重算权限&#10;+ allows(action: StringName): bool  // 判断当前是否允许该操作&#10;+ filter_intent(intent: BPlayerIntent): BPlayerIntent  // 过滤受限输入" parent="ctrl" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="160" width="600" height="120" />
+        </mxCell>
+        <mxCell id="ctrlline" value="" parent="ctrl" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="159" width="600" height="2" />
+        </mxCell>
+        <mxCell id="player" value="BPlayer&#10;玩家，协调操作权限、独立退出与屏息效果" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="984" width="600" height="352">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="1620" y="984" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="playerf" value="+ hiding_spot: BHidingSpot  // 当前所在的隐藏点，离开后清空&#10;+ control: BPlayerControl  // 统一管理可用操作&#10;+ detection: BDetectionComponent  // 处理玩家的感知通道&#10;+ breath: BBreathHold  // 记录独立屏息状态&#10;− _breath_token: BSuppressionToken  // 屏息专用的气息抑制凭证" parent="player" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="144" />
+        </mxCell>
+        <mxCell id="playerm" value="+ can_perform(action: StringName): bool  // 查询当前操作权限&#10;+ request_control(source: Node, actions: Array): BControlToken  // 申请限制&#10;+ release_control(token: BControlToken): void  // 归还指定操作凭证&#10;+ exit_hiding(): void  // 独立退出，不依赖外部交互权限&#10;− _on_holding_changed(holding: bool): void  // 仅申请或释放屏息凭证" parent="player" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="208" width="600" height="144" />
+        </mxCell>
+        <mxCell id="playerline" value="" parent="player" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="207" width="600" height="2" />
+        </mxCell>
+        <mxCell id="det" value="BDetectionComponent&#10;判定组件，按来源管理凭证并分别更新各通道" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="2400" y="1044" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="2400" y="1044" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="detf" value="− _channels: Dictionary  // 按名称索引身体视觉、气息、声音和光源&#10;− _active: Dictionary  // 关联每张有效凭证与申请来源" parent="det" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="detm" value="+ suppress_channels(source: Node, channels: Array): BSuppressionToken  // 签发&#10;+ release(token: BSuppressionToken): void  // 移除指定凭证，保留其他来源&#10;+ is_detection_enabled(channel: StringName): bool  // 查询通道是否生效" parent="det" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="96" />
+        </mxCell>
+        <mxCell id="detline" value="" parent="det" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="rules" value="BHidingRules〔新增〕&#10;玩家系统的统一躲藏规则，允许整理背包、屏息和退出" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="840" y="1422" width="600" height="256">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="840" y="1422" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rulesf" value="+ yaw_range: Vector2  // 水平观察角度的上下限&#10;+ pitch_range: Vector2  // 垂直观察角度的上下限&#10;+ allowed_items: Array[StringName]  // 躲藏中可使用的物品标识" parent="rules" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="96" />
+        </mxCell>
+        <mxCell id="rulesm" value="+ blocked_actions(): Array[StringName]  // 列出移动、奔跑和外部交互&#10;+ clamp_view(angles: Vector2): Vector2  // 将视角限制在允许范围&#10;+ can_use(item_id: StringName): bool  // 检查物品是否在允许清单中" parent="rules" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="160" width="600" height="96" />
+        </mxCell>
+        <mxCell id="rulesline" value="" parent="rules" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="159" width="600" height="2" />
+        </mxCell>
+        <mxCell id="breath" value="BBreathHold&#10;屏息组件，独立于进入和离开隐藏点的操作" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="1458" width="600" height="184">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="1620" y="1458" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="breathf" value="+ holding: bool  // 玩家当前是否仍在屏息" parent="breath" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="48" />
+        </mxCell>
+        <mxCell id="breathm" value="+ update(held: bool): void  // 依据输入和肺活量判定结果更新状态&#10;«信号» holding_changed(holding: bool)  // 通知玩家屏息开始或结束" parent="breath" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="112" width="600" height="72" />
+        </mxCell>
+        <mxCell id="breathline" value="" parent="breath" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="111" width="600" height="2" />
+        </mxCell>
+        <mxCell id="channel" value="BDetectionChannel&#10;单个感知通道，独立计算当前可提供的线索强度" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="2400" y="1410" width="600" height="280">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="2400" y="1410" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="channelf" value="+ channel: StringName  // 对应 visual、breath、sound 或 light&#10;+ base_enabled: bool  // 当前基础条件是否允许提供线索&#10;+ base_strength: float  // 未施加抑制时的强度&#10;− _factors: Dictionary  // 按凭证保存剩余强度倍率" parent="channel" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="120" />
+        </mxCell>
+        <mxCell id="channelm" value="+ attach(token: BSuppressionToken): void  // 加入本通道的抑制&#10;+ detach(token: BSuppressionToken): void  // 只移除指定凭证&#10;+ effective_strength(): float  // 根据基础条件和剩余倍率重算强度" parent="channel" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="184" width="600" height="96" />
+        </mxCell>
+        <mxCell id="channelline" value="" parent="channel" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="183" width="600" height="2" />
+        </mxCell>
+        <mxCell id="ai" value="BMonsterAI〔新增〕&#10;怪物决策接口，根据可获得的信息决定后续行动" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="840" y="1816" width="600" height="208">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="840" y="1816" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aif" value="− _last_position: Vector3  // 最后发现玩家的位置&#10;− _perception: BMonsterPerception  // 本怪物的感知组件" parent="ai" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="aim" value="+ decide(): void  // 综合实时和历史线索，选择调查、追击或放弃&#10;+ intervene(spot: BHidingSpot): void  // 仅干预成功且要求退出时通知隐藏点" parent="ai" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="72" />
+        </mxCell>
+        <mxCell id="ailine" value="" parent="ai" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="record" value="BClueRecord&#10;线索快照，保留当时感知到的信息" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="1620" y="1792" width="600" height="256">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="1620" y="1792" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="recordf" value="+ target_id: int  // 线索对应的目标编号&#10;+ channel: StringName  // 线索来源通道&#10;+ position: Vector3  // 当时发现目标的位置&#10;+ time_ms: int  // 获取线索的时间，单位为毫秒&#10;+ strength: float  // 感知时经过抑制的有效强度" parent="record" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="144" />
+        </mxCell>
+        <mxCell id="recordm" value="+ expired(now_ms: int, lifetime_ms: int): bool  // 判断记录是否过期" parent="record" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="208" width="600" height="48" />
+        </mxCell>
+        <mxCell id="recordline" value="" parent="record" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="207" width="600" height="2" />
+        </mxCell>
+        <mxCell id="sense" value="BMonsterPerception&#10;怪物感知组件，按自身能力、距离和遮挡筛选线索" parent="1" vertex="1" style="swimlane;horizontal=1;startSize=64;collapsible=1;rounded=0;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=17;align=center;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="2400" y="1804" width="600" height="232">
+            <mxRectangle as="alternateBounds" width="600" height="64" x="2400" y="1804" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sensef" value="− _live: Dictionary  // 当前仍然可用的实时线索&#10;− _history: Array[BClueRecord]  // 尚未过期的历史记录" parent="sense" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="64" width="600" height="72" />
+        </mxCell>
+        <mxCell id="sensem" value="+ current(target: Node3D, channel: StringName): Variant  // 查询实时线索&#10;+ receive(event: BSoundEvent, listener_position: Vector3): void  // 筛选声音&#10;+ recent(): Array[BClueRecord]  // 返回仍有效的历史线索" parent="sense" vertex="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=12;fontSize=15;movable=0;resizable=0;rotatable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="136" width="600" height="96" />
+        </mxCell>
+        <mxCell id="senseline" value="" parent="sense" vertex="1" style="line;strokeColor=#000000;strokeWidth=1.2;movable=0;resizable=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="0" y="135" width="600" height="2" />
+        </mxCell>
+        <mxCell id="ex" value="木酒桶示例   /   仅抑制身体视觉" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="1440" width="600" height="52" />
+        </mxCell>
+        <mxCell id="ex1" value="假设正常呼吸可产生气息线索，且没有其他抑制来源。&#10;&#10;进入酒桶后，身体视觉受抑制，气息仍可被感知。&#10;桶内屏息时，屏息凭证另外抑制气息。&#10;松开屏息后，气息恢复，身体视觉仍受抑制。&#10;再次屏息并离开酒桶，只恢复身体视觉。" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="1500" width="610" height="180" />
+        </mxCell>
+        <mxCell id="ex2" value="停留与线索" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="1780" width="600" height="48" />
+        </mxCell>
+        <mxCell id="ex3" value="停留无时限，不额外消耗资源，也不会随时间削弱抑制。&#10;退出后可立即再用，无次数限制或冷却。&#10;&#10;躲藏不提供无敌效果。灯光仍可能暴露位置。&#10;物品发出的声音按发声时的通道状态判定。&#10;已听到的声音和最后发现的位置不会因躲藏而清空。&#10;怪物获得线索本身不会触发强制退出。" parent="1" vertex="1" style="text;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=0;html=0;fontColor=#000000;fontFamily=Arial;whiteSpace=wrap;">
+          <mxGeometry as="geometry" x="60" y="1830" width="610" height="210" />
+        </mxCell>
+        <mxCell id="room_point" value="包含候选点&#10;1 至多个" edge="1" source="room" target="point" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="point_type" value="允许选择&#10;1 至多种类型" edge="1" source="point" target="type" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=0;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="gen_room" value="逐房间校验配置，定位无效房间" edge="1" source="gen" target="room" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="gen_layout" value="每间保存一份布局" edge="1" source="gen" target="layout" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="layout_point" value="记录不重复的入选位置" edge="1" source="layout" target="point" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="layout_spot" value="加载时创建实例&#10;卸载时清理" edge="1" source="layout" target="spot" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="type_spot" value="实例化并指定抑制通道" edge="1" source="type" target="spot" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="spot_base" value="继承基础交互能力" edge="1" source="spot" target="base" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.85;exitY=0;entryX=0.5;entryY=1;startSize=10;endSize=10;endArrow=block;endFill=0;endSize=14;">
+          <mxGeometry as="geometry" relative="1" x="0">
+            <Array as="points">
+              <mxPoint x="2130" y="468" />
+              <mxPoint x="2700" y="468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spot_sup" value="持有本次抑制凭证" edge="1" source="spot" target="sup" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="spot_player" value="成功后互相关联，退出时解除" edge="1" source="spot" target="player" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;startArrow=open;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="spot_det" value="申请或释放躲藏抑制" edge="1" source="spot" target="det" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.875;entryX=0.2;entryY=0;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0.18">
+            <Array as="points">
+              <mxPoint x="2310" y="852" />
+              <mxPoint x="2310" y="940" />
+              <mxPoint x="2520" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="player_ctrl" value="申请和归还限制&#10;查询操作权限" edge="1" source="player" target="ctrl" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="ctrl_token" value="管理各来源的凭证" edge="1" source="ctrl" target="token" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="ctrl_rules" value="按统一规则限制视角和物品使用" edge="1" source="ctrl" target="rules" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="player_breath" value="更新屏息并接收状态变化" edge="1" source="player" target="breath" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;startArrow=open;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="player_det" value="独立管理屏息凭证" edge="1" source="player" target="det" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="det_sup" value="签发并按凭证回收" edge="1" source="det" target="sup" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.7;exitY=0;entryX=0.7;entryY=1;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="det_channel" value="按通道挂接或移除凭证" edge="1" source="det" target="channel" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="sense_channel" value="采样有效强度和位置" edge="1" source="sense" target="channel" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="sense_record" value="保存历史线索" edge="1" source="sense" target="record" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=1;entryY=0.5;startSize=10;endSize=10;startArrow=diamond;startFill=1;endArrow=none;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="ai_record" value="读取上次发现位置" edge="1" source="ai" target="record" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0" />
+        </mxCell>
+        <mxCell id="ai_sense" value="查询当前和近期线索，决定行动" edge="1" source="ai" target="sense" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=1;startSize=10;endSize=10;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0">
+            <Array as="points">
+              <mxPoint x="1140" y="2090" />
+              <mxPoint x="2700" y="2090" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ai_spot" value="成功干预后&#10;请求强制退出" edge="1" source="ai" target="spot" parent="1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;exitX=1;exitY=0.25;entryX=0;entryY=0.875;startSize=10;endSize=10;dashed=1;endArrow=open;">
+          <mxGeometry as="geometry" relative="1" x="0">
+            <Array as="points">
+              <mxPoint x="1530" y="1868" />
+              <mxPoint x="1530" y="852" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

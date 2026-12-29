@@ -23,6 +23,8 @@ var origin: Vector3
 
 
 func _ready() -> void:
+	# 验证需要点亮的灯笼，独立于主场景的默认装备显示设置。
+	player.get_view_camera().get_node("CrystalLantern").show()
 	player.set_physics_process(false)
 	await rooms.room_changed
 	origin = player.global_position + Vector3.UP * 100.0

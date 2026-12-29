@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://PlayerSystem/Manager/B-backpack-panel.gd" id="bag"]
+
+[sub_resource type="StyleBoxFlat" id="frame"]
+bg_color = Color(0.025, 0.06, 0.075, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.55, 0.54, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 24.0
+content_margin_right = 24.0
+content_margin_top = 22.0
+content_margin_bottom = 22.0
+
+[node name="BackpackPanel" type="CanvasLayer"]
+visible = false
+layer = 32
+script = ExtResource("bag")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.025, 0.04, 0.45)
+
+[node name="Frame" type="PanelContainer" parent="Shade"]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -185.0
+offset_right = 224.0
+offset_bottom = 185.0
+theme_override_styles/panel = SubResource("frame")
+
+[node name="Body" type="VBoxContainer" parent="Shade/Frame"]
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Shade/Frame/Body"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Shade/Frame/Body/Header"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.58, 0.91, 0.8, 1)
+theme_override_font_sizes/font_size = 23
+text = "随身背包"
+
+[node name="Weight" type="Label" parent="Shade/Frame/Body/Header"]
+unique_name_in_owner = true
+
+[node name="Sort" type="Button" parent="Shade/Frame/Body/Header"]
+unique_name_in_owner = true
+text = "按重量排序"
+
+[node name="Scroll" type="ScrollContainer" parent="Shade/Frame/Body"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Shade/Frame/Body/Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Footer" type="HBoxContainer" parent="Shade/Frame/Body"]
+theme_override_constants/separation = 12
+
+[node name="Status" type="Label" parent="Shade/Frame/Body/Footer"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Shade/Frame/Body/Footer"]
+unique_name_in_owner = true
+text = "  关闭  B / Esc  "

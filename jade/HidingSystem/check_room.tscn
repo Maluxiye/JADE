@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://epyo752qjlwq"]
+
+[ext_resource type="PackedScene" uid="uid://c7evb18gaxh2" path="res://PlayerSystem/player.tscn" id="11_vpfoa"]
+[ext_resource type="Resource" path="res://HidingSystem/barrel.tres" id="barrel"]
+[ext_resource type="Script" uid="uid://dlx1bn4be67r5" path="res://HidingSystem/Logic/B-hiding-room-config.gd" id="config"]
+[ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="eye"]
+[ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="floor"]
+[ext_resource type="Resource" path="res://HidingSystem/haystack.tres" id="hay"]
+[ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="interaction"]
+[ext_resource type="Script" uid="uid://cpeogf82tg88n" path="res://HidingSystem/Data/B-hiding-type.gd" id="kind"]
+[ext_resource type="PackedScene" path="res://HidingSystem/hiding_candidate.tscn" id="point"]
+[ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://Assets/Wall/Wall_4m.tscn" id="wall"]
+
+[sub_resource type="StandardMaterial3D" id="red"]
+shading_mode = 0
+albedo_color = Color(1, 0.25, 0.12, 1)
+
+[sub_resource type="SphereMesh" id="observer"]
+material = SubResource("red")
+radius = 0.15
+height = 0.3
+
+[sub_resource type="BoxShape3D" id="ground"]
+size = Vector3(12, 0.4, 12)
+
+[sub_resource type="BoxShape3D" id="barrier"]
+size = Vector3(12, 4, 0.4)
+
+[node name="HidingRoom" type="Node3D" unique_id=1123147177 node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
+script = ExtResource("room")
+player_spawn = NodePath("Spawn")
+key = NodePath("Key")
+exit_door = NodePath("Door")
+
+[node name="Spawn" type="Marker3D" parent="." unique_id=209611117]
+transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -0.4, 0, 0)
+
+[node name="Key" type="Marker3D" parent="." unique_id=1244454192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.3, -3)
+script = ExtResource("interaction")
+
+[node name="Door" type="Marker3D" parent="." unique_id=497742919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 5.5)
+script = ExtResource("interaction")
+
+[node name="HidingPoints" type="Node3D" parent="." unique_id=1337777647]
+script = ExtResource("config")
+min_count = 2
+max_count = 2
+
+[node name="Barrel" parent="HidingPoints" unique_id=1790924657 instance=ExtResource("point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.7, -1.7)
+types = Array[ExtResource("kind")]([ExtResource("barrel")])
+
+[node name="Haystack" parent="HidingPoints" unique_id=1128571047 instance=ExtResource("point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.7, -1.7)
+types = Array[ExtResource("kind")]([ExtResource("hay")])
+
+[node name="Observer" parent="." unique_id=1664245102 instance=ExtResource("eye")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7, -4.5)
+sensed_channels = Array[StringName]([&"visual"])
+
+[node name="Marker" type="MeshInstance3D" parent="Observer" unique_id=1123634926]
+mesh = SubResource("observer")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=893232403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -2)
+light_color = Color(1, 0.84, 0.63, 1)
+light_energy = 4.5
+omni_range = 10.0
+
+[node name="Terrain" type="StaticBody3D" parent="." unique_id=923226677]
+
+[node name="Ground" type="CollisionShape3D" parent="Terrain" unique_id=2025246265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("ground")
+
+[node name="Tile00" parent="Terrain" unique_id=456175667 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Tile01" parent="Terrain" unique_id=24747253 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Tile02" parent="Terrain" unique_id=915501150 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Tile10" parent="Terrain" unique_id=932051648 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Tile11" parent="Terrain" unique_id=1884702207 instance=ExtResource("floor")]
+
+[node name="Tile12" parent="Terrain" unique_id=1109056731 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Tile20" parent="Terrain" unique_id=860736845 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Tile21" parent="Terrain" unique_id=2006628017 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Tile22" parent="Terrain" unique_id=1570339596 instance=ExtResource("floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Boundary0" type="CollisionShape3D" parent="Terrain" unique_id=269404517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+shape = SubResource("barrier")
+
+[node name="Wall0" parent="Terrain/Boundary0" unique_id=1058122464 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -4, -0.2, 0)
+
+[node name="Wall1" parent="Terrain/Boundary0" unique_id=995054192 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Wall2" parent="Terrain/Boundary0" unique_id=1806656546 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 4, -0.2, 0)
+
+[node name="Boundary1" type="CollisionShape3D" parent="Terrain" unique_id=1198901783]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6, 2, 0)
+shape = SubResource("barrier")
+
+[node name="Wall0" parent="Terrain/Boundary1" unique_id=1717309750 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -4, -0.2, 0)
+
+[node name="Wall1" parent="Terrain/Boundary1" unique_id=1482064718 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Wall2" parent="Terrain/Boundary1" unique_id=802052681 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 4, -0.2, 0)
+
+[node name="Boundary2" type="CollisionShape3D" parent="Terrain" unique_id=822985757]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 6)
+shape = SubResource("barrier")
+
+[node name="Wall0" parent="Terrain/Boundary2" unique_id=1103256278 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -4, -0.2, 0)
+
+[node name="Wall1" parent="Terrain/Boundary2" unique_id=1266438117 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Wall2" parent="Terrain/Boundary2" unique_id=503688906 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 4, -0.2, 0)
+
+[node name="Boundary3" type="CollisionShape3D" parent="Terrain" unique_id=89046342]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 6, 2, 0)
+shape = SubResource("barrier")
+
+[node name="Wall0" parent="Terrain/Boundary3" unique_id=1406853830 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -4, -0.2, 0)
+
+[node name="Wall1" parent="Terrain/Boundary3" unique_id=1640261172 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Wall2" parent="Terrain/Boundary3" unique_id=1661459958 instance=ExtResource("wall")]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 4, -0.2, 0)
+
+[node name="Player" parent="." unique_id=209544776 instance=ExtResource("11_vpfoa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07049608, 2.0677202, 3.4074879)

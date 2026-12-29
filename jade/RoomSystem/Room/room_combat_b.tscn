@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://j26rjatyf2g1"]
 
+[ext_resource type="Script" path="res://HidingSystem/Logic/B-hiding-room-config.gd" id="hide_config"]
+[ext_resource type="PackedScene" path="res://HidingSystem/hiding_candidate.tscn" id="hide_point"]
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_v6x21"]
 [ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_n8ss3"]
 
@@ -79,3 +81,18 @@ script = ExtResource("2_n8ss3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8858576, 0, 0)
 size = Vector3(1, 2, 1)
 material = SubResource("StandardMaterial3D_door")
+
+[node name="HidingPoints" type="Node3D" parent="."]
+script = ExtResource("hide_config")
+
+[node name="Point1" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(-12.7, 0.956, 2)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Point2" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(-3, 0.956, -5)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Point3" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(9, 0.956, 5)
+rotation_degrees = Vector3(0, 90, 0)

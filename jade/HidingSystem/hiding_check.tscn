@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://World.tscn" id="world"]
+[ext_resource type="Script" path="res://HidingSystem/Logic/B-hiding-check.gd" id="check"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-monster-ai.gd" id="ai"]
+
+[node name="HidingCheck" type="Node"]
+script = ExtResource("check")
+
+[node name="World" parent="." instance=ExtResource("world")]
+
+[node name="ObserverAI" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("ai")
+target = NodePath("../World/Player")
+
+[node name="Readout" type="CanvasLayer" parent="."]
+layer = 31
+
+[node name="State" type="Label" parent="Readout"]
+offset_left = 22.0
+offset_top = 64.0
+theme_override_colors/font_color = Color(0.88, 0.98, 1, 1)
+theme_override_colors/font_outline_color = Color(0.01, 0.03, 0.06, 0.95)
+theme_override_constants/outline_size = 6
+theme_override_constants/line_spacing = 5
+mouse_filter = 2

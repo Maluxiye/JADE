@@ -30,6 +30,8 @@ enum RunState { IDLE, ACTIVE, SWITCHING, EXTRACTED }
 var _state: RunState = RunState.IDLE
 ## 当前已加载并负责接收交互的房间实例。
 var _room: BRoom
+## 当前实例对应的目录配置，供稍后挂载的房间玩法同步。
+var _room_data: BRoomData
 ## 当前房间在本局中的序号。
 var _room_number := 0
 ## 抽取下一间房间的类型和地形时使用的随机数生成器。
@@ -50,6 +52,10 @@ func get_run_state() -> RunState:
 ## 供场景中的玩法管理器查询已加载的房间，开局前为空。
 func get_current_room() -> BRoom:
 	return _room
+
+
+func get_current_data() -> BRoomData:
+	return _room_data
 
 
 ## 在空闲或已撤离时校验场景依赖和首房配置，并加载首个战斗房。
@@ -140,6 +146,7 @@ func _load_room(data: BRoomData, room_number: int) -> bool:
 	room_container.add_child(candidate)
 	player.teleport_to(candidate.player_spawn.global_transform)
 	_room = candidate
+	_room_data = data
 	_room_number = room_number
 	_state = RunState.ACTIVE
 	if previous_state == RunState.EXTRACTED and is_instance_valid(interaction_manager):

@@ -10,6 +10,10 @@ extends CharacterBody3D
 signal prompt_changed(message: String)
 ## 收到房间消息时通知可选界面。
 signal feedback_requested(message: String)
+## 请求打开随身背包，未组装独立面板时不显示入口。
+signal backpack_requested
+## 通过背包库存和当前操作检查后提交物品编号，实际效果由物品处理者执行。
+signal item_use_requested(item_id: StringName)
 
 ## 按移动状态枚举顺序映射视觉姿态。
 const POSTURES := [&"idle", &"walk", &"run"]
@@ -28,6 +32,14 @@ var controls_locked: bool:
 		return is_instance_valid(control) and control.has_restrictions()
 ## 当前占用的隐藏点，未躲藏时为空。
 var hiding_spot: BHidingSpot
+## 进入前的站位和朝向，用于所有类型的退出。
+var _outside_transform: Transform3D
+## 进入前的俯仰角，单位为弧度。
+var _outside_pitch := 0.0
+## 躲藏时的基准水平朝向，单位为弧度。
+var _hiding_yaw := 0.0
+## 相对基准的水平和俯仰角，单位为弧度。
+var _hiding_angles := Vector2.ZERO
 ## 上次发给界面的提示，用于避免重复通知。
 var _prompt := ""
 ## 兼容旧版总锁调用的独立凭证。
@@ -94,7 +106,10 @@ func _on_holding_changed(holding: bool) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if control.cursor_requested:
 		return
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("backpack") and can_perform(&"backpack") and backpack_requested.has_connections():
+		get_viewport().set_input_as_handled()
+		backpack_requested.emit()
+	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		input_source.clear_transient()
 	elif Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -111,12 +126,19 @@ func _physics_process(delta: float) -> void:
 		intent.interact_pressed = false
 	# 本帧的移动模式同时决定速度、视觉姿态与镜头表现。
 	var mode := update_abilities(intent, delta)
+	if hiding_spot != null:
+		# 固定藏身位置，仍按玩家规则更新屏息、体力和观察。
+		_hiding_angles = control.hiding_rules.clamp_view(_hiding_angles + intent.look_delta)
+		rotation.y = _hiding_yaw + _hiding_angles.x
+		camera_rig.pivot.rotation.x = _hiding_angles.y
+		_update_interaction(false)
+		return
 	rotate_y(intent.look_delta.x)
 	camera_rig.apply_pitch(intent.look_delta.y)
 	# 即使禁止主动移动，仍处理重力和外力。
 	var result := movement.step(delta, intent, mode)
 	if is_instance_valid(detection):
-		detection.visual.posture = &"hiding" if hiding_spot != null else POSTURES[mode]
+		detection.visual.posture = POSTURES[mode]
 	footsteps.update(result)
 	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
 	_update_interaction(intent.interact_pressed)
@@ -144,7 +166,9 @@ func _update_interaction(pressed: bool) -> void:
 	if pressed and can_perform(&"interact") and is_instance_valid(interaction_manager):
 		interaction_manager.try_interact(self, get_interaction_origin())
 	if hiding_spot != null:
-		_set_prompt("[E] 离开隐藏点")
+		# 独立玩家场景可以不挂载随身背包面板。
+		var bag_hint := "　[B] 背包" if backpack_requested.has_connections() and can_perform(&"backpack") else ""
+		_set_prompt("[E] 离开隐藏点　[Q] 按住屏息" + bag_hint)
 	elif can_perform(&"interact") and is_instance_valid(interaction_manager):
 		# 请求可能触发换房或打开面板，重新读取当前目标。
 		var message := interaction_manager.get_interaction_prompt(self, get_interaction_origin())
@@ -211,6 +235,51 @@ func set_controls_locked(locked: bool) -> void:
 	elif not locked:
 		release_control(_legacy)
 		_legacy = null
+
+
+func can_use_item(id: StringName) -> bool:
+	if not can_perform(&"use_item") or backpack.inventory.get_items().get(id, 0) <= 0:
+		return false
+	# 材料没有直接使用动作，躲藏时还须通过白名单。
+	var item := GameManager.item_database.get_item(id)
+	return item != null and item.category == &"消耗品" \
+		and (hiding_spot == null or control.hiding_rules.can_use(id))
+
+
+func request_item_use(id: StringName) -> bool:
+	if not can_use_item(id):
+		return false
+	item_use_requested.emit(id)
+	return true
+
+
+## 隐藏点确认本次凭证完整后才移动角色，退出时恢复入口位置。
+func begin_hiding(spot: BHidingSpot, anchor: Marker3D) -> void:
+	hiding_spot = spot
+	_outside_transform = global_transform
+	_outside_pitch = camera_rig.pivot.rotation.x
+	if is_instance_valid(anchor):
+		global_transform = anchor.global_transform.orthonormalized()
+	_hiding_yaw = rotation.y
+	_hiding_angles = Vector2.ZERO
+	velocity = Vector3.ZERO
+	state_machine.mode = BMovementStateMachine.Mode.IDLE
+	camera_rig.reset_view()
+	if is_instance_valid(detection):
+		detection.visual.posture = &"hiding"
+	reset_physics_interpolation()
+
+
+func end_hiding(spot: BHidingSpot) -> void:
+	if hiding_spot != spot:
+		return
+	hiding_spot = null
+	global_transform = _outside_transform
+	camera_rig.pivot.rotation.x = _outside_pitch
+	if is_instance_valid(detection):
+		detection.visual.posture = &"idle"
+	reset_physics_interpolation()
+	_set_prompt("")
 
 
 func exit_hiding() -> void:

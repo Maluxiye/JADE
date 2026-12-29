@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BHidingType" format=3]
+
+[ext_resource type="Script" path="res://HidingSystem/Data/B-hiding-type.gd" id="kind"]
+[ext_resource type="PackedScene" path="res://HidingSystem/blue_spot.tscn" id="blue"]
+
+[resource]
+script = ExtResource("kind")
+type_id = &"haystack"
+display_name = "稻草堆"
+scene = ExtResource("blue")
+channels = Array[StringName]([&"visual", &"light"])

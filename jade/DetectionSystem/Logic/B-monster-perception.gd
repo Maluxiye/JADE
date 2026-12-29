@@ -9,6 +9,8 @@ extends Area3D
 ## 房间分发器查找接收者所用的组。
 const LISTENERS := &"detection_listeners"
 
+## 本怪物具备的感知能力，可只保留视觉等部分通道。
+@export var sensed_channels: Array[StringName] = [&"visual", &"breath", &"light", &"sound"]
 ## 正前方完整视角，单位为度。
 @export_range(0.0, 360.0) var field_of_view := 100.0
 ## 视线会被这些物理层的实体遮挡。
@@ -44,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 	if Time.get_ticks_msec() >= _next_cleanup_ms:
 		_prune()
 	for area in get_overlapping_areas():
-		if area is BDetectionChannel and area.channel != "sound":
+		if area is BDetectionChannel and area.channel != "sound" and area.channel in sensed_channels:
 			_confirm(area)
 
 
@@ -95,7 +97,7 @@ func _attenuated(strength: float, point: Vector3, receiver: Vector3) -> float:
 
 
 func receive(event: BSoundEvent, listener_position: Vector3) -> void:
-	if _attenuated(event.strength, event.position, listener_position) >= hearing_threshold:
+	if &"sound" in sensed_channels and _attenuated(event.strength, event.position, listener_position) >= hearing_threshold:
 		_history.append(event)
 
 

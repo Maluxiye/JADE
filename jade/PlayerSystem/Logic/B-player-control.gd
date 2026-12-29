@@ -6,6 +6,8 @@
 class_name BPlayerControl
 extends Node
 
+## 所有隐藏点共用玩家侧的观察角度、物品和禁用动作规则。
+@export var hiding_rules := BHidingRules.new()
 ## 按申请编号保存有效凭证。
 var _tokens: Dictionary[int, BControlToken] = {}
 ## 所有申请禁止的动作名集合。
@@ -94,6 +96,7 @@ func filter_intent(intent: BPlayerIntent) -> BPlayerIntent:
 		intent.direction = Vector2.ZERO
 	if not allows(&"look"):
 		intent.look_delta = Vector2.ZERO
+	intent.exit_hiding = intent.exit_hiding and allows(&"exit_hiding")
 	intent.interact_pressed = intent.interact_pressed and allows(&"interact")
 	intent.breath_held = intent.breath_held and allows(&"hold_breath")
 	intent.run_held = intent.run_held and allows(&"run")

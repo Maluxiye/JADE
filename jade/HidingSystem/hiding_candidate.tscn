@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://HidingSystem/Logic/B-hiding-candidate.gd" id="point"]
+[ext_resource type="Script" path="res://HidingSystem/Data/B-hiding-type.gd" id="kind"]
+[ext_resource type="Resource" path="res://HidingSystem/barrel.tres" id="barrel"]
+[ext_resource type="Resource" path="res://HidingSystem/haystack.tres" id="hay"]
+
+[node name="Candidate" type="Marker3D"]
+script = ExtResource("point")
+types = Array[ExtResource("kind")]([ExtResource("barrel"), ExtResource("hay")])

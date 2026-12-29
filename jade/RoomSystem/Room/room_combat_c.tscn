@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://cas7m43fndk2r"]
 
+[ext_resource type="Script" path="res://HidingSystem/Logic/B-hiding-room-config.gd" id="hide_config"]
+[ext_resource type="PackedScene" path="res://HidingSystem/hiding_candidate.tscn" id="hide_point"]
 [ext_resource type="Script" uid="uid://dbq5ktxvvosr1" path="res://RoomSystem/Logic/B-room.gd" id="1_room"]
 [ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="2_eepdt"]
 [ext_resource type="PackedScene" path="res://Assets/Wall/Wall_4m.tscn" id="3_wall"]
 [ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="4_floor"]
 [ext_resource type="PackedScene" path="res://Assets/Pillar/Pillar_2p8m.tscn" id="5_pillar"]
 [ext_resource type="PackedScene" uid="uid://b57gl1u4h8x5s" path="res://Assets/Door/DungeonGate.glb" id="6_gate"]
+[ext_resource type="PackedScene" uid="uid://jguq7u8b257k" path="res://Assets/wall_torch/WallTorch.tscn" id="7_al7h6"]
 [ext_resource type="PackedScene" path="res://SearchSystem/search_point.tscn" id="item_chest"]
 
 [sub_resource type="BoxShape3D" id="FloorBox"]
@@ -1234,15 +1237,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0797367, 0, -14.998949)
 
 [node name="Lights" type="Node3D" parent="." unique_id=541352442]
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=1226562338]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.571367, 2.6085472, 0.422112)
-layers = 2
-light_color = Color(1.0039686, 0.8701337, 0, 1)
-light_energy = 5.76
-omni_range = 3.6706247
+[node name="WallTorch" parent="Lights" unique_id=664538806 instance=ExtResource("7_al7h6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5.983574, 2.346242, -0.3435728)
 
 [node name="chests" type="Node3D" parent="." unique_id=708530428]
 
-[node name="DungeonChest" parent="chests" instance=ExtResource("item_chest")]
-position = Vector3(-9.6444025, 0.33, -8.581667)
-rotation = Vector3(0, -1.570796, 0)
+[node name="DungeonChest" parent="chests" unique_id=1523922189 instance=ExtResource("item_chest")]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, -9.6444025, 0.33, -8.581667)
+
+[node name="HidingPoints" type="Node3D" parent="."]
+script = ExtResource("hide_config")
+min_count = 3
+max_count = 4
+
+[node name="Point1" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(-3.2, 0.7, -16.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Point2" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(-1.0, 0.7, -16.8)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Point3" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(-7.5, 0.7, -7.2)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Point4" parent="HidingPoints" instance=ExtResource("hide_point")]
+position = Vector3(1.9, 0.7, 0)
+rotation_degrees = Vector3(0, 0, 0)

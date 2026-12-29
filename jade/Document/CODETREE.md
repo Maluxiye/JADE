@@ -8,12 +8,14 @@
 
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
 | --- | --- | --- | --- |
+| 挂壁火把 | 未声明 | 控制挂壁火把的点燃、熄灭、火星发射和灯光闪烁。 | `res://Assets/wall_torch/wall_torch.gd` |
+| 挂壁火把火焰着色器 | 未声明 | 沿视线采样三维噪声，绘制动态火焰和底部光晕。 | `res://Assets/wall_torch/combustion.gdshader` |
 | 游戏管理器 | BGameManager | 协调全局游戏流程和跨场景生命周期。 | `res://Manager/B-game-manager.gd` |
 | 第一人称玩家 | BPlayer | 协调玩家输入、权限、移动、视角、场景交互和换房重置。 | `res://PlayerSystem/Logic/B-player.gd` |
 | 单帧操作意图 | BPlayerIntent | 记录一次物理帧的持续按键和未被界面消费的操作。 | `res://PlayerSystem/Data/B-player-intent.gd` |
 | 操作限制凭证 | BControlToken | 记录一次操作限制的来源、禁用项和鼠标请求。 | `res://PlayerSystem/Data/B-control-token.gd` |
 | 移动结果 | BMotionResult | 保存物理移动后的位移、有效步距和着地状态。 | `res://PlayerSystem/Data/B-motion-result.gd` |
-| 隐藏点 | BHidingSpot | 处理玩家进入与离开隐藏点并管理本点的操作限制。 | `res://PlayerSystem/Logic/B-hiding-spot.gd` |
+| 隐藏点 | BHidingSpot | 处理进入、强制退出与卸载，独立回收躲藏的操作和感知凭证。 | `res://PlayerSystem/Logic/B-hiding-spot.gd` |
 | 玩家输入 | BPlayerInput | 采集持续按键并缓存未消费的单次操作。 | `res://PlayerSystem/Logic/B-player-input.gd` |
 | 玩家操作控制 | BPlayerControl | 合并各来源的操作限制并管理鼠标模式。 | `res://PlayerSystem/Logic/B-player-control.gd` |
 | 移动状态机 | BMovementStateMachine | 按方向和奔跑资格决定待机、行走或奔跑。 | `res://PlayerSystem/Logic/B-movement-state-machine.gd` |
@@ -54,6 +56,15 @@
 | 怪物感知组件 | BMonsterPerception | 复查重叠目标、筛选视觉及听觉并分别保留实时与历史线索。 | `res://DetectionSystem/Logic/B-monster-perception.gd` |
 | 房间声音分发器 | BRoomSoundDispatcher | 在发声时筛选当前房间的听者并固定各自的位置。 | `res://DetectionSystem/Manager/B-room-sound-dispatcher.gd` |
 | 判定盒验证 | BDetectionCheck | 通过实际玩家和房间自动验证通道、事件快照、来源清理和换房。 | `res://DetectionSystem/Logic/B-detection-check.gd` |
+| 怪物线索决策 | BMonsterAI | 根据目标实时与历史线索选择追击、调查或放弃，仅在干预成功时要求退出。 | `res://DetectionSystem/Logic/B-monster-ai.gd` |
+| 隐藏点类型 | BHidingType | 定义隐藏点的场景、显示名称和独立抑制通道。 | `res://HidingSystem/Data/B-hiding-type.gd` |
+| 隐藏候选点 | BHidingCandidate | 提供房间内手摆的生成位置与朝向并抽取可用类型。 | `res://HidingSystem/Logic/B-hiding-candidate.gd` |
+| 隐藏系统验证 | BHidingCheck | 提供双蓝方块试玩房间，验证正式关卡布局、感知、操作和异常清理。 | `res://HidingSystem/Logic/B-hiding-check.gd` |
+| 隐藏点布局 | BHidingLayout | 保留本关选定的点位和类型，按房间实例生成或清理隐藏点。 | `res://HidingSystem/Logic/B-hiding-layout.gd` |
+| 房间隐藏配置 | BHidingRoomConfig | 校验房间的隐藏点数量范围并筛选不重叠的候选位置。 | `res://HidingSystem/Logic/B-hiding-room-config.gd` |
+| 隐藏点生成器 | BHidingGenerator | 开局逐房抽取隐藏布局，换房时装卸当前房间的隐藏点。 | `res://HidingSystem/Manager/B-hiding-generator.gd` |
+| 玩家躲藏规则 | BHidingRules | 统一限制躲藏时的移动、外部交互、观察角度和可用物品。 | `res://PlayerSystem/Logic/B-hiding-rules.gd` |
+| 随身背包面板 | BBackpackPanel | 独立展示和排序随身物品，向玩家提交使用请求并管理界面凭证。 | `res://PlayerSystem/Manager/B-backpack-panel.gd` |
 
 ## 登记约定
 
