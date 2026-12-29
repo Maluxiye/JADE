@@ -198,15 +198,22 @@ func _check_view() -> bool:
 		assert(camera.global_basis.is_equal_approx(barrel.anchor.global_basis))
 		assert(camera.global_position.is_equal_approx(barrel.anchor.global_position + Vector3.UP * 1.65))
 		assert(camera.fov == fov)
-		for x in [-1, 1]:
-			for y in [-1, 1]:
-				# 以足够大的输入触及四组观察边界。
+		# 两个方向各连续转动两圈以上，每次检查实际朝向和俯仰上限。
+		var expected_yaw := player.rotation.y
+		for direction in [-1, 1]:
+			for step in 9:
+				# 每帧水平转动四分之一圈，交替抬头和低头。
+				var delta_yaw: float = direction * PI / 2.0
+				# 垂直输入超过俯仰限制，验证水平方向仍能自由转动。
+				var pitch_sign := 1.0 if step % 2 == 0 else -1.0
+				# 使用玩家当前的鼠标灵敏度换算位移。
 				var motion := InputEventMouseMotion.new()
-				motion.screen_relative = Vector2(x, y) * -5000
+				motion.screen_relative = -Vector2(delta_yaw, pitch_sign * PI) / player.input_source.mouse_sensitivity
 				player.input_source.collect(motion)
 				await get_tree().physics_frame
-				assert(is_equal_approx(player.rotation_degrees.y, x * 60.0))
-				assert(is_equal_approx(player.camera_rig.pivot.rotation_degrees.x, y * 30.0))
+				expected_yaw += delta_yaw
+				assert(absf(angle_difference(expected_yaw, camera.global_rotation.y)) < 0.0001)
+				assert(is_equal_approx(camera.global_rotation_degrees.x, pitch_sign * 30.0))
 		# 整理背包不改变已达到的观察角度。
 		var observed := camera.global_transform
 		_press_key(KEY_B)
@@ -223,7 +230,7 @@ func _check_view() -> bool:
 	player.teleport_to(spawn)
 	for i in 4:
 		await get_tree().physics_frame
-	print("VIEW PASS  正侧进入、四角限位、背包、同步淡入淡出和中断")
+	print("VIEW PASS  正侧进入、水平双向多圈、俯仰限位、背包、同步淡入淡出和中断")
 	return true
 
 
@@ -259,7 +266,7 @@ func _check_hiding() -> bool:
 	assert(observer.perception.current(player, &"visual") == null)
 	assert(not observer.intervene(barrel, false, true) and not observer.intervene(barrel, true, false))
 	print("SIGHT PASS  被锁定时进入，保留最后坐标，未干预不退出")
-	# 大幅转向和持续跑动输入不能突破观察角度或改变站位。
+	# 大幅转向和持续跑动输入不能突破俯仰限制或改变站位。
 	var motion := InputEventMouseMotion.new()
 	motion.screen_relative = Vector2(-5000, 5000)
 	player.input_source.collect(motion)
@@ -267,7 +274,7 @@ func _check_hiding() -> bool:
 	Input.action_press("move_forward")
 	Input.action_press("hold_breath")
 	await get_tree().physics_frame
-	assert(is_equal_approx(player.rotation_degrees.y, 60.0))
+	assert(absf(angle_difference(5000 * player.input_source.mouse_sensitivity, player.rotation.y)) < 0.0001)
 	assert(is_equal_approx(player.camera_rig.pivot.rotation_degrees.x, -30.0))
 	assert(player.global_position == barrel.anchor.global_position)
 	assert(player.breath.holding and not player.detection.is_detection_enabled(&"breath"))
@@ -297,7 +304,7 @@ func _check_hiding() -> bool:
 	Input.action_release("hold_breath")
 	player.update_abilities(BPlayerIntent.new(), 600.0)
 	assert(player.hiding_spot == barrel and not player.detection.is_detection_enabled(&"visual"))
-	print("CONTROL PASS  限角、背包、独立屏息、退出再入和耗尽")
+	print("CONTROL PASS  俯仰限位、背包、独立屏息、退出再入和耗尽")
 	# 强制退出后仍须保留其他来源的移动限制和静音凭证。
 	var lock := player.request_control(self, [&"move"])
 	# 独立于隐藏点的声音限制。

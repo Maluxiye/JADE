@@ -23,7 +23,6 @@ height = 1.8
 
 [sub_resource type="Resource" id="Resource_quax1"]
 script = ExtResource("4_v6vmi")
-yaw_range = Vector2(0, 360)
 metadata/_custom_type_script = "uid://c55r77wk5vpat"
 
 [sub_resource type="ShaderMaterial" id="mask_material"]
