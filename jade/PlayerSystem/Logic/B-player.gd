@@ -128,7 +128,8 @@ func _physics_process(delta: float) -> void:
 	var mode := update_abilities(intent, delta)
 	if hiding_spot != null:
 		# 固定藏身位置，仍按玩家规则更新屏息、体力和观察。
-		_hiding_angles = control.hiding_rules.clamp_view(_hiding_angles + intent.look_delta)
+		if not camera_rig.transitioning():
+			_hiding_angles = control.hiding_rules.clamp_view(_hiding_angles + intent.look_delta)
 		rotation.y = _hiding_yaw + _hiding_angles.x
 		camera_rig.pivot.rotation.x = _hiding_angles.y
 		_update_interaction(false)
@@ -188,7 +189,9 @@ func _on_room_changed(_room: BRoomData, number: int) -> void:
 
 
 func teleport_to(destination: Transform3D) -> void:
-	exit_hiding()
+	if is_instance_valid(hiding_spot):
+		hiding_spot.force_exit()
+	camera_rig.finish_view(false)
 	global_transform = destination
 	input_source.clear_transient()
 	movement.reset_motion()
@@ -255,11 +258,14 @@ func request_item_use(id: StringName) -> bool:
 
 ## 隐藏点确认本次凭证完整后才移动角色，退出时恢复入口位置。
 func begin_hiding(spot: BHidingSpot, anchor: Marker3D) -> void:
+	# 切换角色位置前保存当前画面，支持淡出中立即再次进入。
+	var previous := camera_rig.camera.global_transform
 	hiding_spot = spot
 	_outside_transform = global_transform
 	_outside_pitch = camera_rig.pivot.rotation.x
 	if is_instance_valid(anchor):
-		global_transform = anchor.global_transform.orthonormalized()
+		global_position = anchor.global_position
+		global_rotation = Vector3(0, anchor.global_rotation.y, 0)
 	_hiding_yaw = rotation.y
 	_hiding_angles = Vector2.ZERO
 	velocity = Vector3.ZERO
@@ -267,15 +273,22 @@ func begin_hiding(spot: BHidingSpot, anchor: Marker3D) -> void:
 	camera_rig.reset_view()
 	if is_instance_valid(detection):
 		detection.visual.posture = &"hiding"
+	camera_rig.transition_view(previous, true)
 	reset_physics_interpolation()
 
 
-func end_hiding(spot: BHidingSpot) -> void:
+func end_hiding(spot: BHidingSpot, interrupted: bool) -> void:
 	if hiding_spot != spot:
 		return
+	# 从当前显示的位置返回，即使玩家在过渡中提前离开。
+	var previous := Transform3D.IDENTITY if interrupted else camera_rig.camera.global_transform
 	hiding_spot = null
 	global_transform = _outside_transform
 	camera_rig.pivot.rotation.x = _outside_pitch
+	if interrupted:
+		camera_rig.finish_view(false)
+	else:
+		camera_rig.transition_view(previous, false)
 	if is_instance_valid(detection):
 		detection.visual.posture = &"idle"
 	reset_physics_interpolation()

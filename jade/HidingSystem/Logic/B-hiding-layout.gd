@@ -38,7 +38,7 @@ func spawn(room: BRoom) -> void:
 func clear_instances() -> void:
 	for spot in _spots:
 		if is_instance_valid(spot):
-			spot.leave()
+			spot.force_exit()
 			if spot.is_inside_tree():
 				spot.get_parent().remove_child(spot)
 			spot.queue_free()

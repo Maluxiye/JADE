@@ -44,6 +44,10 @@ func create_spot() -> BHidingSpot:
 		return null
 	# 为独立实例复制通道，避免改写共享配置。
 	var spot := instance as BHidingSpot
+	if not is_instance_valid(spot.anchor) or not spot.is_ancestor_of(spot.anchor):
+		spot.free()
+		push_error("隐藏类型 [%s] 缺少场景内的观察锚点 Anchor。" % type_id)
+		return null
 	spot.type_id = type_id
 	spot.interaction_prompt = "躲进" + display_name
 	spot.suppressed_channels = channels.duplicate()

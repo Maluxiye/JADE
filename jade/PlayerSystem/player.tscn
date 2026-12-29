@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dck0nopkog0x4" path="res://PlayerSystem/Logic/B-player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://Assets/CrystalLantern/Lantern.tscn" id="2_xppss"]
+[ext_resource type="Script" uid="uid://c55r77wk5vpat" path="res://PlayerSystem/Logic/B-hiding-rules.gd" id="4_v6vmi"]
 [ext_resource type="Script" uid="uid://uy0cypl8f1uk" path="res://PlayerSystem/Logic/B-player-backpack.gd" id="bag"]
 [ext_resource type="Script" uid="uid://dxait1rtit8ah" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
 [ext_resource type="Script" uid="uid://d30sfyaky8s4y" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
@@ -9,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://DetectionSystem/detection_component.tscn" id="detection"]
 [ext_resource type="Script" uid="uid://bfkk3mgywtp4o" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
 [ext_resource type="Script" uid="uid://bxjruun6nqbfg" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
+[ext_resource type="Shader" uid="uid://bwd2j7vfuyfow" path="res://PlayerSystem/hiding_mask.gdshader" id="mask_shader"]
 [ext_resource type="Script" uid="uid://brs2whh4h23pl" path="res://PlayerSystem/Logic/B-movement.gd" id="Movement"]
 [ext_resource type="Script" uid="uid://cvrop5ff8etgd" path="res://PlayerSystem/Logic/B-movement-state-machine.gd" id="MovementStateMachine"]
 [ext_resource type="Script" uid="uid://li7uxanwh0c3" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
@@ -18,6 +20,16 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.35
 height = 1.8
+
+[sub_resource type="Resource" id="Resource_quax1"]
+script = ExtResource("4_v6vmi")
+yaw_range = Vector2(0, 360)
+metadata/_custom_type_script = "uid://c55r77wk5vpat"
+
+[sub_resource type="ShaderMaterial" id="mask_material"]
+shader = ExtResource("mask_shader")
+shader_parameter/clear_radius = 0.52
+shader_parameter/feather = 0.45
 
 [sub_resource type="StyleBoxFlat" id="Stamina"]
 bg_color = Color(0.47, 0.87, 0.63, 1)
@@ -37,6 +49,7 @@ script = ExtResource("Input")
 
 [node name="Control" type="Node" parent="." unique_id=407757557]
 script = ExtResource("Control")
+hiding_rules = SubResource("Resource_quax1")
 
 [node name="MovementStateMachine" type="Node" parent="." unique_id=1793533079]
 script = ExtResource("MovementStateMachine")
@@ -51,6 +64,18 @@ script = ExtResource("Footsteps")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 script = ExtResource("CameraRig")
 walk_bob_height = 0.03
+
+[node name="HidingOverlay" type="CanvasLayer" parent="CameraRig" unique_id=418451937]
+layer = 10
+
+[node name="Mask" type="ColorRect" parent="CameraRig/HidingOverlay" unique_id=1560682201]
+visible = false
+modulate = Color(1, 1, 1, 0)
+material = SubResource("mask_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="PitchPivot" type="Node3D" parent="CameraRig" unique_id=2145587673]
 

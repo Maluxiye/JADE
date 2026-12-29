@@ -46,7 +46,7 @@ func _ready() -> void:
 	for i in 4:
 		await get_tree().physics_frame
 	if automated:
-		if not await _check_hiding():
+		if not await _check_view() or not await _check_hiding():
 			get_tree().quit(1)
 			return
 		print("HIDING SYSTEM PASS")
@@ -168,6 +168,65 @@ func _check_bag() -> bool:
 	return true
 
 
+func _check_view() -> bool:
+	# 从正面和侧面进入同一木桶，视点应重合，退出后各自恢复。
+	var barrel: BHidingSpot = rooms.get_current_room().get_node("HidingSpot_Barrel")
+	# 记录原始出生点以便继续验证其他玩法。
+	var spawn := player.global_transform
+	# 视场角在过渡前后均不应发生变化。
+	var camera := player.get_view_camera()
+	# 玩家自定义视场角。
+	var fov := camera.fov
+	assert(get_viewport().get_camera_3d() == camera)
+	for offset in [Vector3.BACK, Vector3.LEFT]:
+		player.position = barrel.anchor.global_position + offset * 1.6
+		player.look_at(barrel.anchor.global_position)
+		player.camera_rig.pivot.rotation.x = 0.23
+		# 每个方向单独保存原始画面。
+		var outside := camera.global_transform
+		assert(barrel.try_enter(player))
+		assert(camera.global_transform.is_equal_approx(outside))
+		for i in 14:
+			await get_tree().physics_frame
+		assert(player.camera_rig.mask.modulate.a > 0.0 and player.camera_rig.mask.modulate.a < 1.0)
+		barrel.force_exit()
+		assert(not player.camera_rig.mask.visible and not player.camera_rig.transitioning())
+		assert(camera.global_transform.is_equal_approx(outside))
+		assert(barrel.try_enter(player))
+		for i in 35:
+			await get_tree().physics_frame
+		assert(camera.global_basis.is_equal_approx(barrel.anchor.global_basis))
+		assert(camera.global_position.is_equal_approx(barrel.anchor.global_position + Vector3.UP * 1.65))
+		assert(camera.fov == fov)
+		for x in [-1, 1]:
+			for y in [-1, 1]:
+				# 以足够大的输入触及四组观察边界。
+				var motion := InputEventMouseMotion.new()
+				motion.screen_relative = Vector2(x, y) * -5000
+				player.input_source.collect(motion)
+				await get_tree().physics_frame
+				assert(is_equal_approx(player.rotation_degrees.y, x * 60.0))
+				assert(is_equal_approx(player.camera_rig.pivot.rotation_degrees.x, y * 30.0))
+		# 整理背包不改变已达到的观察角度。
+		var observed := camera.global_transform
+		_press_key(KEY_B)
+		await get_tree().physics_frame
+		_press_key(KEY_B)
+		await get_tree().physics_frame
+		assert(camera.global_transform.is_equal_approx(observed))
+		player.exit_hiding()
+		assert(camera.global_transform.is_equal_approx(observed))
+		for i in 35:
+			await get_tree().physics_frame
+		assert(camera.global_transform.is_equal_approx(outside))
+		assert(not player.camera_rig.mask.visible and camera.fov == fov)
+	player.teleport_to(spawn)
+	for i in 4:
+		await get_tree().physics_frame
+	print("VIEW PASS  正侧进入、四角限位、背包、同步淡入淡出和中断")
+	return true
+
+
 func _check_hiding() -> bool:
 	# 出生点正前方的木酒桶，测试使用正式交互管理器。
 	var room := rooms.get_current_room()
@@ -191,6 +250,11 @@ func _check_hiding() -> bool:
 		assert(player.detection.is_detection_enabled(channel))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	assert(player.camera_rig.transitioning())
+	for i in 34:
+		await get_tree().physics_frame
+	assert(not player.camera_rig.transitioning())
+	assert(player.camera_rig.mask.visible and is_equal_approx(player.camera_rig.mask.modulate.a, 1.0))
 	assert(observer.decide() == BMonsterAI.Decision.INVESTIGATE and observer.last_position == last)
 	assert(observer.perception.current(player, &"visual") == null)
 	assert(not observer.intervene(barrel, false, true) and not observer.intervene(barrel, true, false))

@@ -21,6 +21,7 @@
 | 移动状态机 | BMovementStateMachine | 按方向和奔跑资格决定待机、行走或奔跑。 | `res://PlayerSystem/Logic/B-movement-state-machine.gd` |
 | 玩家移动 | BMovement | 统一执行主动移动、推力和重力并测量有效步距。 | `res://PlayerSystem/Logic/B-movement.gd` |
 | 玩家脚步 | BFootsteps | 根据有效步距和着地变化报告脚步与落地。 | `res://PlayerSystem/Logic/B-footsteps.gd` |
+| 躲藏视野遮罩 | 未声明 | 在屏幕中心保留透明椭圆，向四边渐变至纯黑。 | `res://PlayerSystem/hiding_mask.gdshader` |
 | 第一人称镜头 | BCameraRig | 控制俯仰和镜头起伏，提供独立的稳定交互视点。 | `res://PlayerSystem/Logic/B-camera-rig.gd` |
 | 玩家屏息 | BBreathHold | 独立记录屏息状态并通知监听者。 | `res://PlayerSystem/Logic/B-breath-hold.gd` |
 | 玩家体力与肺活量 | BPlayerReserve | 分别管理体力或肺活量的消耗、恢复和耗尽限制。 | `res://PlayerSystem/Logic/B-player-reserve.gd` |

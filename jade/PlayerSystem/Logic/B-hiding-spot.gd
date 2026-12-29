@@ -44,26 +44,26 @@ func try_enter(player: BPlayer) -> bool:
 			_restriction = null
 			return false
 	_player = player
-	player.tree_exiting.connect(leave)
+	player.tree_exiting.connect(force_exit)
 	player.begin_hiding(self, anchor)
 	return true
 
 
-func leave() -> void:
+func leave(interrupted := false) -> void:
 	if is_instance_valid(_player):
-		_player.tree_exiting.disconnect(leave)
+		_player.tree_exiting.disconnect(force_exit)
 		if is_instance_valid(_player.detection):
 			_player.detection.release(_suppression)
 		_player.release_control(_restriction)
-		_player.end_hiding(self)
+		_player.end_hiding(self, interrupted)
 	_suppression = null
 	_player = null
 	_restriction = null
 
 
 func force_exit() -> void:
-	leave()
+	leave(true)
 
 
 func _exit_tree() -> void:
-	leave()
+	force_exit()
