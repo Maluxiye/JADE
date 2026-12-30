@@ -4,6 +4,10 @@
 
 接到脚本修改任务时，先按功能关键词、中文名或类名查下表，再打开对应路径核对实现。例如，需求写的是“调整敌人追踪速度”，可以先查“追踪”。涉及多个脚本时，沿命中脚本的调用或信号连接查看相关文件。若没有匹配项或路径失效，先在相关模块中定向查找，确认后补全或修正记录。
 
+## 白盒测试入口
+
+Codex 默认从 [`res://Whitebox.tscn`](../Whitebox.tscn) 验证新系统和玩法改动。要调整地形或测试点，编辑 [`res://RoomSystem/Room/room_whitebox.tscn`](../RoomSystem/Room/room_whitebox.tscn)。感知显示由 [BWhitebox](../RoomSystem/Logic/B-whitebox.gd) 控制。接入步骤、运行命令和验证方法见[白盒测试指南](whitebox.md)。
+
 ## 脚本索引
 
 | 脚本中文名 | 类名（class_name） | 脚本作用 | 脚本路径 |
