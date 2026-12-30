@@ -3,6 +3,9 @@
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-monster.gd" id="root"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-movement.gd" id="movement"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd" id="machine"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-patrol.gd" id="patrol"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-return.gd" id="return"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-track.gd" id="track"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack.gd" id="attack"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd" id="area"]
 [ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="perception"]
@@ -50,10 +53,24 @@ target_desired_distance = 0.06
 radius = 0.35
 script = ExtResource("movement")
 
-[node name="StateMachine" type="Node" parent="."]
+[node name="StateMachine" type="Node3D" parent="."]
 script = ExtResource("machine")
 
-[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("area")]
+[node name="Patrol" type="Node3D" parent="StateMachine"]
+script = ExtResource("patrol")
+
+[node name="Return" type="Node3D" parent="StateMachine"]
+script = ExtResource("return")
+
+[node name="BreathTrack" type="Node3D" parent="StateMachine"]
+script = ExtResource("track")
+lifetime_ms = 6000
+
+[node name="VisualTrack" type="Node3D" parent="StateMachine"]
+script = ExtResource("track")
+lifetime_ms = 10000
+
+[node name="Attack" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("area")]
 script = ExtResource("attack")
 area = NodePath("../../AttackArea")
 

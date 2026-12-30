@@ -18,8 +18,6 @@ extends NavigationAgent3D
 var spawn: Vector3
 ## 上次提交的世界目标，初始无穷大确保原点也能触发首次寻路。
 var _goal := Vector3.INF
-## 下个巡逻点相对出生位置的方向。
-var _direction: Vector3
 ## 上帧实际走过的水平速度（米每秒），停下等候时为零。
 var speed := 0.0
 ## 执行物理碰撞与转向的角色。
@@ -28,32 +26,17 @@ var speed := 0.0
 
 func _ready() -> void:
 	spawn = _body.global_position
-	_direction = -_body.global_basis.z.normalized()
 
 
 func at_home() -> bool:
-	return _body.global_position.distance_to(spawn) <= path_desired_distance
+	return reached(spawn)
 
 
-func step(machine: BShadowStateMachine, dt: float) -> void:
-	# 所有路径都以脚底为基准，视觉和气息采样高度不参与导航。
-	var goal := spawn
-	# 本帧的水平速度上限（米每秒）。
-	var limit := return_speed
-	match machine.state:
-		BShadowStateMachine.State.PATROL:
-			goal = spawn + _direction * patrol_radius
-			if _body.global_position.distance_to(goal) <= path_desired_distance:
-				_direction = -_direction
-				goal = spawn + _direction * patrol_radius
-			limit = patrol_speed
-		BShadowStateMachine.State.VISUAL, BShadowStateMachine.State.BREATH:
-			goal = machine.destination()
-			goal.y = spawn.y
-			limit = chase_speed
-		BShadowStateMachine.State.ATTACK:
-			stop()
-			return
+func reached(point: Vector3) -> bool:
+	return _body.global_position.distance_to(point) <= path_desired_distance
+
+
+func go_to(goal: Vector3, limit: float, dt: float) -> void:
 	if NavigationServer3D.map_get_iteration_id(get_navigation_map()) == 0:
 		stop()
 		return

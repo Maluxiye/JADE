@@ -66,6 +66,22 @@
 
 回归用实际物理帧、屏息、抑制凭证、交互和换房测试边界。最后一次视觉记为第 0 秒。第 7 秒停止气息时，第 10 秒转追气息，第 13 秒返回。第 4 秒停止气息时，第 10 秒直接返回。还会检查到期同帧重新发现、受击盒关闭、两怪锁定、移除玩家和模式切换。
 
+### 给影子怪物的状态添加特效
+
+打开 [shadow_monster.tscn](../ShadowMonsterSystem/shadow_monster.tscn)，展开 `StateMachine`。五个状态都是可挂载特效的 `Node3D`。只调整特效子节点的位置和朝向，保留状态节点的原点、朝向和名称。
+
+| 状态节点 | 启用时机 |
+| --- | --- |
+| `Patrol` | 在刷新点附近巡逻 |
+| `Return` | 解除锁定后返回刷新点 |
+| `BreathTrack` | 追踪气息或在气息位置等候 |
+| `VisualTrack` | 追踪身体视觉或在最后看见的位置等候 |
+| `Attack` | 从起手到收招结束，出手判定时另发 `resolved(hit)` |
+
+1. 将 `CPUParticles3D` 或 `GPUParticles3D` 直接放到 `BreathTrack` 下，配置粒子网格，保持 `Emitting` 开启并保存。进入状态时会重新发射，退出时停止发射并隐藏。持续处于同一状态不会逐帧重播。
+2. 运行 [shadow_check.tscn](../ShadowMonsterSystem/shadow_check.tscn)，按 **R**。怪物靠近木桶时应显示气息特效。等它停稳后按住 **Q** 约 6 秒，进入返回状态时特效消失。间距约 5 米时松开 **Q**，特效应再次出现。
+3. 普通网格和灯光继承状态可见性。需要单独播放和停止的动画、音效或嵌套粒子可连接对应节点的 `entered` 和 `exited` 信号。状态切换时，继承处理模式的子节点随状态一起启停。
+
 ### 试玩参数与后续布置
 
 在 [shadow_monster.tscn](../ShadowMonsterSystem/shadow_monster.tscn) 中，`Perception` 的视觉范围为 5 米、完整视角 100°、气息阈值 0.11，根节点限制气息半径为 8 米。`Movement` 的巡逻半径为 1.5 米，巡逻、追击和返回速度分别为 1、3.5 和 3 米/秒。`AttackArea` 的起手距离为 1.5 米，`StateMachine/Attack` 的前摇为 0.8 秒、收招为 1 秒、伤害为 10 点。玩家生命上限在 `player.tscn` 的根节点设置，默认 100 点。

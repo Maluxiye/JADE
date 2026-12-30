@@ -29,6 +29,7 @@ func run(host: BWhitebox) -> void:
 	player = fixture.player
 	mob = fixture.monster
 	_expect(mob.machine.state == State.PATROL and mob.movement.speed > 0.9, "出生巡逻")
+	await _state_nodes()
 	await _senses()
 	await _corner(7)
 	await _corner(4)
@@ -68,6 +69,65 @@ func _place(at: Vector3, facing: Vector3, actor: Vector3) -> void:
 	mob = fixture.monster
 	mob.position = at
 	mob.look_at(at + facing)
+
+
+func _state_nodes() -> void:
+	# 用真实怪物场景临时挂粒子，模拟在编辑器中给气息追踪加特效。
+	mob.free()
+	mob = fixture.MONSTER.instantiate()
+	fixture.monster = mob
+	mob.position = Vector3(-5, 0, 4)
+	# 记录单次进入和退出，持续追踪时不得重复启动特效。
+	var events: Array[String] = []
+	# 只在此项回归中使用的气息粒子。
+	var particles := CPUParticles3D.new()
+	particles.emitting = true
+	particles.position = Vector3(0, 1, -0.5)
+	# 气息节点直接拥有粒子，位置和朝向应继承怪物。
+	var track: BShadowState = mob.get_node("StateMachine/BreathTrack")
+	track.add_child(particles)
+	track.entered.connect(func(): events.append("进入"))
+	track.exited.connect(func(): events.append("退出"))
+	fixture.room.add_child(mob)
+	mob.bind_target(player)
+	player.position = Vector3(4, 0, 4)
+	await _frames(4)
+	_check_active("Patrol")
+	_expect(not particles.emitting, "非当前状态粒子待机")
+	player.position.x = 2.0
+	await _frames(6)
+	_check_active("BreathTrack")
+	_expect(events == ["进入"] and particles.emitting, "持续追踪只启用一次")
+	_expect(particles.global_position.is_equal_approx(mob.to_global(particles.position)), "特效跟随怪物转向和位移")
+	player.position.x = -1.5
+	await _frames(3)
+	_check_active("VisualTrack")
+	_expect(events == ["进入", "退出"] and not particles.emitting, "切换视觉后停止气息粒子")
+	player.position.x = -3.4
+	await _frames(6)
+	_check_active("Attack")
+	player.position = Vector3(6, 0, -6)
+	await _frames(602)
+	_check_active("Return")
+	player.position = Vector3(2, 0, 4)
+	await _frames(3)
+	_check_active("BreathTrack")
+	_expect(particles.emitting and events == ["进入", "退出", "进入"], "返回途中重入气息状态并重播粒子")
+	mob.clear_target()
+	_check_active("")
+	_expect(not particles.emitting and events == ["进入", "退出", "进入", "退出"], "清除目标时停止特效")
+	print("STATE NODES  巡逻、气息、视觉、攻击、返回、重入、清理")
+
+
+func _check_active(expected: String) -> void:
+	# 清理后允许全部停用，其他时刻只有当前节点可见且能处理。
+	for child in mob.machine.get_children():
+		if child is BShadowState:
+			# 按场景节点名核对实际启用状态和状态机引用。
+			var enabled := child.name == expected
+			_expect(child.active == enabled and child.is_visible_in_tree() == enabled
+				and child.can_process() == enabled and (mob.machine.active_state == child) == enabled,
+				"%s 的启停应对应状态 %s" % [child.name, expected])
 
 
 func _senses() -> void:
@@ -218,6 +278,7 @@ func _cleanup() -> void:
 	var room := fixture.room
 	room.key.interact(player)
 	room.exit_door.interact(player)
+	_check_active("")
 	_expect(not mob.machine.is_locked() and mob.machine.visual.confirmed_ms == -1 and mob.machine.attack.phase == Phase.IDLE, "离场重置")
 	await _frames(70)
 	mob = fixture.monster

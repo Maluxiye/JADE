@@ -4,7 +4,7 @@
 # 创建者：Maluxiye
 
 class_name BShadowAttack
-extends Node
+extends BShadowState
 
 ## 本次出手完成判定时报告是否命中，取消攻击不发出。
 signal resolved(hit: bool)

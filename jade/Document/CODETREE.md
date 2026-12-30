@@ -73,7 +73,11 @@ Codex 默认从 [`res://Whitebox.tscn`](../Whitebox.tscn) 验证新系统和玩�
 | 玩家躲藏规则 | BHidingRules | 统一限制躲藏时的移动、外部交互、观察角度和可用物品。 | `res://PlayerSystem/Logic/B-hiding-rules.gd` |
 | 随身背包面板 | BBackpackPanel | 独立展示和排序随身物品，向玩家提交使用请求并管理界面凭证。 | `res://PlayerSystem/Manager/B-backpack-panel.gd` |
 | 影子怪物线索 | BShadowClue | 独立保存一个感知通道最后确认的坐标和到期时刻。 | `res://ShadowMonsterSystem/Data/B-shadow-clue.gd` |
-| 影子怪物状态机 | BShadowStateMachine | 按实时可见性、双通道记忆和攻击进度选择行动与追踪点。 | `res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd` |
+| 影子怪物状态节点 | BShadowState | 控制当前状态的显示、处理和特效启停并通知进入与退出。 | `res://ShadowMonsterSystem/Logic/B-shadow-state.gd` |
+| 影子怪物巡逻状态 | BShadowPatrol | 沿刷新朝向往返选择巡逻路点。 | `res://ShadowMonsterSystem/Logic/B-shadow-patrol.gd` |
+| 影子怪物返回状态 | BShadowReturn | 保持返回速度向刷新点移动。 | `res://ShadowMonsterSystem/Logic/B-shadow-return.gd` |
+| 影子怪物追踪状态 | BShadowTrack | 持有单个通道的记忆并追向最后确认的位置。 | `res://ShadowMonsterSystem/Logic/B-shadow-track.gd` |
+| 影子怪物状态机 | BShadowStateMachine | 依据感知与攻击进度切换五个状态节点并调度当前行动。 | `res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd` |
 | 影子怪物攻击 | BShadowAttack | 管理起手与收招，在出手帧复核视觉和覆盖并只结算一次。 | `res://ShadowMonsterSystem/Logic/B-shadow-attack.gd` |
 | 影子怪物攻击区域 | BShadowAttackArea | 分别检查起手距离与出手瞬间玩家受击盒的实际覆盖。 | `res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd` |
 | 影子怪物移动 | BShadowMovement | 沿导航路径巡逻、追向记忆坐标或加速回到刷新点。 | `res://ShadowMonsterSystem/Logic/B-shadow-movement.gd` |

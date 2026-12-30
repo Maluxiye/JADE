@@ -56,8 +56,7 @@ func _physics_process(delta: float) -> void:
 	if scent != null and perception.global_position.distance_to(scent) <= breath_radius:
 		machine.breath.update(scent, now_ms)
 	machine.visual.update(seen, now_ms)
-	machine.tick(_target, seen != null, movement.at_home(), delta, now_ms)
-	movement.step(machine, delta)
+	machine.tick(_target, seen != null, movement, delta, now_ms)
 	_pose()
 	_report_lock(machine.is_locked())
 
