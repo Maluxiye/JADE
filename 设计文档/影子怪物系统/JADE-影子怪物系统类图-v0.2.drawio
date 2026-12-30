@@ -1,0 +1,617 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false" type="device">
+  <diagram id="shadow-v02" name="影子怪物系统类图 v0.2">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2378" pageHeight="2389" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="JADE    影子怪物系统 UML 类图    v0.2" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=29;fontStyle=1;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="24" width="2278" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" parent="1" value="图中沿用项目现有的 BMonsterPerception、BPlayer 和 BThreatTracker。其余类与带 * 的成员为实现建议。每只影子怪物独立维护追踪记录、巡逻范围与攻击进度。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="77" width="2278" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" value="+  公有      -  私有      «signal»  信号      实心菱形  组合（菱形端拥有部件）      实线箭头  关联      虚线箭头  依赖      //  中文注释" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="109" width="2278" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="sense" parent="1" value="BMonsterPerception  ·  感知组件&#10;复用 Area3D，每个物理帧重新确认身体视觉和气息。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="54" y="154" width="590" height="632" as="geometry">
+            <mxRectangle x="54" y="154" width="590" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sense-field0" parent="sense" value="+ sensed_channels: Array[StringName]" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="80" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field0-cn" parent="sense" value="// 本怪物只启用 visual 和 breath，忽略脚步声与灯光。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="103" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field1" parent="sense" value="+ field_of_view: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="133" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field1-cn" parent="sense" value="// 正前方的完整视角（度），气息检测不受朝向限制。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="156" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field2" parent="sense" value="+ occlusion_mask: int" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="187" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field2-cn" parent="sense" value="// 指定遮挡视线的物理层，例如墙体所在层。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="210" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field3" parent="sense" value="+ breath_threshold: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="241" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field3-cn" parent="sense" value="// 气息衰减后须达到的最低强度，需按试玩距离校准。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="264" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field4" parent="sense" value="+ lifetime_ms: int = 5000" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="294" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field4-cn" parent="sense" value="// 通用历史默认保留 5 秒，追踪期限由怪物独立管理。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="317" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field5" parent="sense" value="- _live: Dictionary[int, Dictionary]" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="348" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-field5-cn" parent="sense" value="// 按目标编号和通道保存本帧已确认的位置，每帧清空。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="371" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-divider" parent="sense" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="401" width="590" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method0" parent="sense" value="+ current(target: Node3D, channel: StringName): Variant" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="415" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method0-cn" parent="sense" value="// 返回该目标在指定通道的当前坐标，未确认时返回 null。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="438" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method1" parent="sense" value="- _confirm(area: BDetectionChannel): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="469" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method1-cn" parent="sense" value="// 排除受抑制的通道，再按视觉或气息规则确认线索。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="492" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method2" parent="sense" value="- _can_see(point: Vector3, target: Node3D): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="523" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method2-cn" parent="sense" value="// 检查身体采样点是否在视野内且无遮挡，任一点可见即可。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="546" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method3" parent="sense" value="- _attenuated(strength: float, point: Vector3, receiver: Vector3): float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="576" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="sense-method3-cn" parent="sense" value="// 用气息强度除以（1 + 距离），结果与气息阈值比较。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="599" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue" parent="1" value="BShadowClue  ·  单通道记忆&#10;每只怪物各存一份视觉记录和一份气息记录，两者独立计时。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="854" y="154" width="630" height="632" as="geometry">
+            <mxRectangle x="854" y="154" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="clue-field0" parent="clue" value="+ channel: StringName" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="87" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field0-cn" parent="clue" value="// 标识这份记录属于身体视觉 visual 还是气息 breath。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="110" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field1" parent="clue" value="+ position: Vector3" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="153" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field1-cn" parent="clue" value="// 保存最后确认的世界坐标，失去线索后位置保持不变。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="176" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field2" parent="clue" value="+ confirmed_ms: int = -1" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="221" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field2-cn" parent="clue" value="// 最后一次确认的时刻（毫秒），−1 表示没有记录。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="244" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field3" parent="clue" value="+ lifetime_ms: int" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="287" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-field3-cn" parent="clue" value="// 视觉保留 10 000 毫秒，气息暂定保留 6 000 毫秒。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="310" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-divider" parent="clue" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="347" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method0" parent="clue" value="+ update(sample: Variant, now_ms: int): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="369" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method0-cn" parent="clue" value="// 有新坐标才写入位置和时刻，空采样不覆盖旧记录。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="392" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method1" parent="clue" value="+ is_valid(now_ms: int): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="435" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method1-cn" parent="clue" value="// 记录存在且距上次确认未满保留时长才有效，达到时限即失效。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="458" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method2" parent="clue" value="+ expires_at_ms(): int" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="503" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method2-cn" parent="clue" value="// 返回最后确认时刻加保留时长，到达目标或切换状态均不顺延。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="526" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method3" parent="clue" value="+ clear(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="569" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="clue-method3-cn" parent="clue" value="// 清除位置并将确认时间置为 −1，防止跨房间沿用目标。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="592" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state" parent="1" value="BShadowStateMachine  ·  状态机&#10;管理五种行动状态，先确认本帧线索，再检查记忆是否到期。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="1694" y="154" width="630" height="632" as="geometry">
+            <mxRectangle x="1694" y="154" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="state-field0" parent="state" value="+ state: State" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="80" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field0-cn" parent="state" value="// 当前状态为巡逻、返回巡逻点、气息追踪、视觉追踪或攻击。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="103" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field1" parent="state" value="- _visual: BShadowClue" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="133" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field1-cn" parent="state" value="// 引用本怪物的视觉记录，决定是否继续追向最后看见的位置。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="156" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field2" parent="state" value="- _breath: BShadowClue" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="187" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field2-cn" parent="state" value="// 引用同一怪物的气息记录，视觉到期后才用它选定追踪点。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="210" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field3" parent="state" value="- _attack: BShadowAttack" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="241" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-field3-cn" parent="state" value="// 管理本次攻击的阶段，收招结束前不发起下一次攻击。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="264" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-divider" parent="state" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="293" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method0" parent="state" value="+ tick(target: BPlayer, seen: bool, home: bool, dt: float, now_ms: int): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="308" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method0-cn" parent="state" value="// 按可见性和距离决定起手，攻击中按秒推进阶段，收招后重选状态。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="331" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method1" parent="state" value="- _choose_track(now_ms: int): State" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="362" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method1-cn" parent="state" value="// 先查视觉，再查气息。若都失效，结束追踪或完成收招后加速返回。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="385" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method2" parent="state" value="+ destination(): Vector3" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="415" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method2-cn" parent="state" value="// 追踪时只取当前通道的记忆位置，提前到达就原地等候。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="438" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method3" parent="state" value="+ is_locked(): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="469" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method3-cn" parent="state" value="// 追踪、等候和攻击期间保持锁定，返回或巡逻时解除。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="492" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method4" parent="state" value="- _change_state(next: State): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="523" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method4-cn" parent="state" value="// 记忆到期时即使还在途中也要切换状态，抵达刷新点才恢复巡逻。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="546" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method5" parent="state" value="+ reset(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="576" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="state-method5-cn" parent="state" value="// 取消未结算攻击，退出追踪并恢复初始巡逻状态。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="599" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move" parent="1" value="BShadowMovement  ·  移动控制&#10;按状态控制 CharacterBody3D 的行进方向和速度。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="54" y="936" width="590" height="808" as="geometry">
+            <mxRectangle x="54" y="936" width="590" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="move-field0" parent="move" value="+ patrol_radius: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="85" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field0-cn" parent="move" value="// 以刷新点为中心的巡逻半径（米），只约束巡逻选点。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="108" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field1" parent="move" value="+ patrol_speed: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="150" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field1-cn" parent="move" value="// 常规巡逻速度（米/秒），低于返回速度。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="173" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field2" parent="move" value="+ chase_speed: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="215" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field2-cn" parent="move" value="// 两种追踪状态下的移动速度（米/秒），可追出巡逻边界。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="238" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field3" parent="move" value="+ return_speed: float = 3.0" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="280" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field3-cn" parent="move" value="// 暂定以每秒 3 米返回，穿过巡逻边界时仍保持加速。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="303" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field4" parent="move" value="- _goal: Vector3" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="344" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field4-cn" parent="move" value="// 当前要到达的巡逻路点、线索位置或刷新点。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="367" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field5" parent="move" value="- _speed: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="409" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-field5-cn" parent="move" value="// 当前实际采用的速度，离开返回状态立即取消返回加速。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="432" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-divider" parent="move" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="467" width="590" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method0" parent="move" value="+ patrol(spawn: Vector3): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="488" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method0-cn" parent="move" value="// 在刷新点附近选择巡逻路点，按巡逻速度行进。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="511" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method1" parent="move" value="+ chase(point: Vector3): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="552" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method1-cn" parent="move" value="// 前往记忆坐标，到点即停。新线索可立即改变目的地。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="575" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method2" parent="move" value="+ return_home(spawn: Vector3): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="617" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method2-cn" parent="move" value="// 加速走向刷新点，途中发现新线索可立即折返。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="640" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method3" parent="move" value="+ at_home(spawn: Vector3): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="682" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method3-cn" parent="move" value="// 判断是否抵达刷新点，刚跨入巡逻范围仍返回 false。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="705" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method4" parent="move" value="+ stop(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="747" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="move-method4-cn" parent="move" value="// 等候时停止位移，保留原有的记忆时刻与锁定状态。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="770" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root" parent="1" value="ShadowMonster  ·  影子怪物&#10;继承 CharacterBody3D，协调本实例的感知、决策、移动和锁定。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="854" y="936" width="630" height="808" as="geometry">
+            <mxRectangle x="854" y="936" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="root-field0" parent="root" value="- _spawn: Vector3" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="77" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field0-cn" parent="root" value="// 本实例出生时的世界坐标，同时作为返回的巡逻点。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="100" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field1" parent="root" value="- _target: BPlayer" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="124" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field1-cn" parent="root" value="// 引用当前房间的候选玩家，追踪路线不读取玩家实时坐标。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="147" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field2" parent="root" value="+ breath_radius: float = 8.0" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="172" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field2-cn" parent="root" value="// 气息检测半径暂定 8 米，范围内仍要通过强度判定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="195" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field3" parent="root" value="+ visual_range: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="219" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field3-cn" parent="root" value="// 身体视觉距离小于气息半径，按身体采样点检查距离。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="242" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field4" parent="root" value="- _perception: BMonsterPerception" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="267" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field4-cn" parent="root" value="// 读取本帧线索，返回途中沿用相同检测范围、阈值与遮挡规则。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="290" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field5" parent="root" value="- _visual: BShadowClue" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="314" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field5-cn" parent="root" value="// 最后看见的位置和时间，视觉有效期内始终优先追踪此点。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="337" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field6" parent="root" value="- _breath: BShadowClue" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="362" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field6-cn" parent="root" value="// 最后闻到的位置和时间，视觉追踪期间照常更新。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="385" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field7" parent="root" value="- _machine: BShadowStateMachine" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="409" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field7-cn" parent="root" value="// 决定当前行动，切换状态时保留两条记录的原时刻。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="432" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field8" parent="root" value="- _movement: BShadowMovement" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="456" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field8-cn" parent="root" value="// 将当前状态和目标位置转换为角色移动。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="479" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field9" parent="root" value="- _locked: bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="504" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-field9-cn" parent="root" value="// 缓存本怪物上次报告的锁定状态，避免重复通知玩家。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="527" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-divider" parent="root" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="554" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method0" parent="root" value="+ _ready(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="565" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method0-cn" parent="root" value="// 记录刷新点，初始化记忆、检测范围和移动参数。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="588" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method1" parent="root" value="+ _physics_process(delta: float): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="613" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method1-cn" parent="root" value="// 采样后更新两份记忆，再决策、移动并报告锁定变化。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="636" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method2" parent="root" value="- _sample(now_ms: int): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="660" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method2-cn" parent="root" value="// 分别读取两个通道并筛选距离，返回本帧身体是否可见。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="683" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method3" parent="root" value="- _report_lock(active: bool): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="708" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method3-cn" parent="root" value="// 只报告自身的锁定变化，不清除其他怪物的警告。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="731" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method4" parent="root" value="+ clear_target(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="755" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="root-method4-cn" parent="root" value="// 换房、目标移除或离场时撤锁、清空记忆、取消攻击并释放目标。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="778" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack" parent="1" value="BShadowAttack  ·  攻击流程&#10;管理前摇、出手与收招，攻击期间仍由主脚本持续感知。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="1694" y="936" width="630" height="808" as="geometry">
+            <mxRectangle x="1694" y="936" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="attack-field0" parent="attack" value="- _area: BShadowAttackArea" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="85" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field0-cn" parent="attack" value="// 独立检查起手距离和出手时的受击盒覆盖情况。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="108" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field1" parent="attack" value="- _phase: Phase" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="150" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field1-cn" parent="attack" value="// 空闲时等待起手，攻击时依次经历前摇、出手、收招。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="173" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field2" parent="attack" value="- _elapsed: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="215" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field2-cn" parent="attack" value="// 当前阶段已过的秒数，进入下一阶段时归零。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="238" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field3" parent="attack" value="- _resolved: bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="280" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field3-cn" parent="attack" value="// 标识本次出手已判定，命中与扑空都不能再次结算。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="303" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field4" parent="attack" value="+ windup_s: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="344" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field4-cn" parent="attack" value="// 起手到出手的时间（秒），待试玩确定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="367" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field5" parent="attack" value="+ recovery_s: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="409" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field5-cn" parent="attack" value="// 出手后收招所需时间（秒），待试玩确定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="432" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field6" parent="attack" value="+ damage: int" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="474" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-field6-cn" parent="attack" value="// 单次命中的扣血量，待试玩确定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="497" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-divider" parent="attack" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="532" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method0" parent="attack" value="+ try_start(target: BPlayer, seen: bool): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="552" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method0-cn" parent="attack" value="// 当前可见且在攻击距离内才播放起手动作，并重置结算标记。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="575" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method1" parent="attack" value="+ advance(dt: float, target: BPlayer, seen: bool): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="617" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method1-cn" parent="attack" value="// 按秒推进攻击阶段，收招完成时返回 true，随后重选行动。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="640" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method2" parent="attack" value="- _resolve(target: BPlayer, seen: bool): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="682" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method2-cn" parent="attack" value="// 出手帧仍可见且覆盖受击盒才请求一次扣血，命中或扑空均收招。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="705" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method3" parent="attack" value="+ cancel(): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="747" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="attack-method3-cn" parent="attack" value="// 作废待结算的出手，清空阶段进度，阻止旧攻击跨房间生效。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="770" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="threat" parent="1" value="BThreatTracker  ·  威胁追踪&#10;复用玩家侧组件，根据仍锁定玩家的怪物数量控制警告。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="54" y="1892" width="590" height="342" as="geometry">
+            <mxRectangle x="54" y="1892" width="590" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="threat-field0" parent="threat" value="- _sources: Dictionary[int, Node]" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="84" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-field0-cn" parent="threat" value="// 按怪物实例编号去重，保存所有仍在锁定玩家的来源。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="107" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-divider" parent="threat" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="140" width="590" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method0" parent="threat" value="+ set_locked(source: Node, locked: bool): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="159" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method0-cn" parent="threat" value="// 添加或移除指定来源，怪物离场时自动撤销它的锁定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="182" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method1" parent="threat" value="+ is_threatened(): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="221" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method1-cn" parent="threat" value="// 只要仍有怪物锁定就保持警告。警告消失时玩家仍可能被闻到。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="244" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method2" parent="threat" value="«signal» danger_changed(active: bool)" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="282" width="564" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="threat-method2-cn" parent="threat" value="// 首次被锁定或最后一个锁定解除时，通知界面更新危险提示。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="305" width="564" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" value="BPlayer  ·  玩家接口&#10;复用玩家角色，接收锁定变化与命中请求。星号标出建议新增的成员。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="854" y="1892" width="630" height="342" as="geometry">
+            <mxRectangle x="854" y="1892" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="player-field0" parent="player" value="+ threats: BThreatTracker" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="78" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="player-field0-cn" parent="player" value="// 汇总所有怪物的锁定，统一驱动玩家危险提示。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="101" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="player-field1" parent="player" value="+ detection: BDetectionComponent" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="127" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="player-field1-cn" parent="player" value="// 屏息抑制气息，木酒桶只遮蔽身体。怪物闻到气息也不会把玩家赶出桶。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="150" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="player-field2" parent="player" value="+ hurt_box: Area3D  *" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="176" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="player-field2-cn" parent="player" value="// 玩家受击盒，供攻击区域核对命中对象。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="199" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="player-divider" parent="player" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="227" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="player-method0" parent="player" value="+ set_monster_locked(source: Node, locked: bool): void" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="239" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="player-method0-cn" parent="player" value="// 将指定怪物的锁定变化转交给威胁追踪组件。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="262" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="player-method1" parent="player" value="+ request_damage(amount: int): void  *" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="288" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="player-method1-cn" parent="player" value="// 接收单次扣血请求，直接扣血，不触发反击或普通接触战斗。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="311" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="area" parent="1" value="BShadowAttackArea  ·  攻击区域&#10;以独立 Area3D 完成起手和出手两次空间判定。" style="swimlane;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=17;horizontal=1;startSize=70;fontStyle=1;align=center;verticalAlign=middle;strokeColor=#000000;strokeWidth=1.5;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;collapsible=1;recursiveResize=0;container=1;childLayout=none;resizeParent=0;" vertex="1">
+          <mxGeometry x="1694" y="1892" width="630" height="342" as="geometry">
+            <mxRectangle x="1694" y="1892" width="630" height="70" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="area-field0" parent="area" value="+ attack_range: float" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="84" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="area-field0-cn" parent="area" value="// 允许发起攻击的最远距离（米），待试玩确定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="107" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="area-field1" parent="area" value="- _shape: CollisionShape3D" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="145" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="area-field1-cn" parent="area" value="// 出手时的攻击覆盖范围，独立于怪物身体碰撞体。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="168" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="area-divider" parent="area" value="" style="line;html=0;strokeColor=#000000;strokeWidth=1.3;fillColor=none;startArrow=none;endArrow=none;" vertex="1" connectable="0">
+          <mxGeometry x="0" y="202" width="630" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="area-method0" parent="area" value="+ in_range(target: BPlayer): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="221" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="area-method0-cn" parent="area" value="// 起手前检查目标是否在攻击距离内，视觉条件由攻击流程另查。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="244" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="area-method1" parent="area" value="+ covers(target: BPlayer): bool" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="282" width="604" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="area-method1-cn" parent="area" value="// 出手时重新检查攻击区域是否与该玩家的受击盒重叠。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="15" y="305" width="604" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-root-sense" parent="1" value="每帧查询视觉与气息" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0.13;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.76;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="root" target="sense">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <Array as="points">
+              <mxPoint x="935.9" y="861.0" />
+              <mxPoint x="502.4" y="861.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-root-clue" parent="1" value="分别保存 2 份记录&#10;视觉与气息各 1 份" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="root" target="clue">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-state-clue" parent="1" value="读取两份记忆&#10;优先采用视觉" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;endArrow=open;endFill=0;endSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="state" target="clue">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-root-state" parent="1" value="传入可见性与是否已回到刷新点" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0.87;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.24;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="root" target="state">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <Array as="points">
+              <mxPoint x="1402.1" y="861.0" />
+              <mxPoint x="1845.2" y="861.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-root-move" parent="1" value="下达移动指令&#10;指定追踪点或刷新点" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0;exitY=0.57;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.57;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="root" target="move">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-state-attack" parent="1" value="满足条件时起手&#10;收招后重新决策" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0.72;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.72;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="state" target="attack">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-root-player" parent="1" value="仅报告自身的&#10;锁定与解除" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;endArrow=open;endFill=0;endSize=12;exitX=0.41;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.41;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="root" target="player">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-attack-player" parent="1" value="命中后请求一次扣血" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=12;exitX=0.17;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="attack" target="player">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <Array as="points">
+              <mxPoint x="1801.1" y="1818.0" />
+              <mxPoint x="1358.0" y="1818.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-attack-area" parent="1" value="起手检查距离&#10;出手检查受击盒" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0.56;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.56;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="attack" target="area">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-area-player" parent="1" value="核对目标受击盒" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=12;exitX=0;exitY=0.56;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.56;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="area" target="player">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-player-threat" parent="1" value="按怪物实例&#10;登记或撤销锁定" style="fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;edgeStyle=none;noEdgeStyle=1;orthogonalLoop=1;strokeWidth=1.5;strokeColor=#000000;fillColor=#000000;fontSize=16;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=middle;startArrow=diamond;startFill=1;startSize=15;endArrow=none;exitX=0;exitY=0.56;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.56;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" source="player" target="threat">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="scene" parent="1" value="场景配置    ShadowMonster 下的 CollisionShape3D 负责身体阻挡，Model 挂载黑影模型并播放动作。感知只使用身体视觉与气息，本版不接入水晶提灯保护。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="2258" width="2270" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="timing" parent="1" value="计时示例    第 0 秒最后看见玩家，第 7 秒最后闻到气息，则第 10 秒改追气息，第 13 秒返回。若第 4 秒最后闻到气息，两条记录同时在第 10 秒失效，直接返回。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="2291" width="2270" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="tuning" parent="1" value="试玩校准    气息强度为 1、阈值为 0.2 时，最远只能闻到 4 米。验证 8 米效果时需同时校准阈值和检测范围。攻击距离、前摇、收招时长与单次伤害均待试玩确定。" style="text;fontFamily=Microsoft YaHei;fontColor=#000000;html=0;rounded=0;fontSize=16;fontStyle=0;align=left;verticalAlign=middle;spacing=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;" vertex="1" connectable="0">
+          <mxGeometry x="54" y="2324" width="2270" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

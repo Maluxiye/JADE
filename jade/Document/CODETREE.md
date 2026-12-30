@@ -34,6 +34,8 @@
 | 游戏交互点 | BGameInteractable | 定义交互提示、距离、优先级和可用条件，向所属对象发出交互请求。 | `res://InteractionSystem/Logic/B-game-interactable.gd` |
 | 交互管理器 | BInteractionManager | 从玩家视点筛选交互目标并提交交互请求。 | `res://InteractionSystem/Manager/B-interaction-manager.gd` |
 | 房间实例 | BRoom | 校验手动摆放的房间组件并管理本次访问中的钥匙、出口锁与交互提示。 | `res://RoomSystem/Logic/B-room.gd` |
+| 白盒测试场景 | BWhitebox | 在白盒房间中连接固定观察者，显示其决策和实际感知到的玩家线索。 | `res://RoomSystem/Logic/B-whitebox.gd` |
+| 白盒地面网格 | 未声明 | 在白盒地面绘制间隔一米的网格，方便估测移动和交互距离。 | `res://RoomSystem/Room/whitebox_grid.gdshader` |
 | 物品定义 | BItemData | 保存物品表中一行的共享属性。 | `res://ItemSystem/Data/B-item-data.gd` |
 | 物品数据库 | BItemDatabase | 校验并加载物品表，提供定义和图标查询。 | `res://ItemSystem/Data/B-item-database.gd` |
 | 通用库存 | BInventory | 校验并原子增减和转移物品数量。 | `res://ItemSystem/Data/B-inventory.gd` |
