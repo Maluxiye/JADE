@@ -1,6 +1,6 @@
 # 脚本中文名：第一人称玩家
 # 脚本类型：Logic
-# 脚本作用：协调玩家输入、权限、移动、视角、场景交互和换房重置。
+# 脚本作用：协调玩家输入、权限、移动、视角、受击扣血、场景交互和换房重置。
 # 创建者：Maluxiye
 
 class_name BPlayer
@@ -15,9 +15,18 @@ signal backpack_requested
 ## 通过背包库存和当前操作检查后提交物品编号，实际效果由物品处理者执行。
 signal item_use_requested(item_id: StringName)
 
+## 生命值实际变化后报告剩余值和上限。
+signal health_changed(current: int, maximum: int)
+
 ## 按移动状态枚举顺序映射视觉姿态。
 const POSTURES := [&"idle", &"walk", &"run"]
 
+## 开局生命上限，换房保留当前生命。
+@export_range(1, 10000) var max_health := 100
+## 当前生命，归零后保留操作权，等待后续死亡规则。
+@onready var health := max_health
+## 攻击判定使用的独立受击区域。
+@onready var hurt_box: Area3D = $HurtBox
 ## 可选的场景交互服务。
 @export var interaction_manager: BInteractionManager
 ## 可选的房间通知来源。
@@ -84,6 +93,8 @@ func _ready() -> void:
 		_on_holding_changed(breath.holding)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if is_instance_valid(hud):
+		health_changed.connect(hud.show_health)
+		hud.show_health(health, max_health)
 		prompt_changed.connect(hud.show_prompt)
 		feedback_requested.connect(hud.show_feedback)
 		threats.danger_changed.connect(hud.show_danger)
@@ -298,6 +309,13 @@ func end_hiding(spot: BHidingSpot, interrupted: bool) -> void:
 func exit_hiding() -> void:
 	if is_instance_valid(hiding_spot):
 		hiding_spot.leave()
+
+
+func request_damage(amount: int) -> void:
+	if amount <= 0 or health == 0:
+		return
+	health = maxi(0, health - amount)
+	health_changed.emit(health, max_health)
 
 
 func set_monster_locked(source: Node, locked: bool) -> void:

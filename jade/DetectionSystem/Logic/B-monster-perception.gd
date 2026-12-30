@@ -13,6 +13,8 @@ const LISTENERS := &"detection_listeners"
 @export var sensed_channels: Array[StringName] = [&"visual", &"breath", &"light", &"sound"]
 ## 正前方完整视角，单位为度。
 @export_range(0.0, 360.0) var field_of_view := 100.0
+## 各身体采样点允许的最远距离（米），0 表示只受感知盒限制。
+@export_range(0.0, 50.0, 0.1, "or_greater") var visual_range := 0.0
 ## 视线会被这些物理层的实体遮挡。
 @export_flags_3d_physics var occlusion_mask := 1
 ## 按距离衰减后仍可听见的最低强度。
@@ -69,6 +71,8 @@ func _confirm(area: BDetectionChannel) -> void:
 
 
 func _can_see(point: Vector3, target: Node3D) -> bool:
+	if visual_range > 0.0 and global_position.distance_squared_to(point) > visual_range * visual_range:
+		return false
 	# 先按视锥筛选，再检查眼睛到身体部位之间的遮挡。
 	var direction := global_position.direction_to(point)
 	if -global_basis.z.normalized().dot(direction) < cos(deg_to_rad(field_of_view * 0.5)):

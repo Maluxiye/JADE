@@ -43,6 +43,15 @@ script = ExtResource("1_player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_player")
 
+[node name="HurtBox" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 256
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox"]
+shape = SubResource("CapsuleShape3D_player")
+
 [node name="Input" type="Node" parent="." unique_id=1788381326]
 script = ExtResource("Input")
 
@@ -114,6 +123,19 @@ offset_top = -90.0
 offset_right = 250.0
 offset_bottom = -24.0
 mouse_filter = 2
+
+[node name="Health" type="Label" parent="PlayerHUD"]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -122.0
+offset_right = 250.0
+offset_bottom = -94.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.43, 0.36, 1)
+theme_override_constants/outline_size = 5
 
 [node name="Stamina" type="HBoxContainer" parent="PlayerHUD/Reserves" unique_id=1973681623]
 visible = false

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-monster.gd" id="root"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-movement.gd" id="movement"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd" id="machine"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack.gd" id="attack"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd" id="area"]
+[ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="perception"]
+
+[sub_resource type="CapsuleShape3D" id="body"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.91, 0.025, 0.035, 1)
+roughness = 0.55
+emission_enabled = true
+emission = Color(0.25, 0.002, 0.005, 1)
+
+[sub_resource type="CapsuleMesh" id="capsule"]
+material = SubResource("red")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="strike"]
+radius = 1.5
+
+[node name="ShadowMonster" type="CharacterBody3D"]
+process_physics_priority = 2
+script = ExtResource("root")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="Model" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("capsule")
+
+[node name="Perception" parent="." instance=ExtResource("perception")]
+position = Vector3(0, 1.6, 0)
+process_physics_priority = 1
+sensed_channels = Array[StringName]([&"visual", &"breath"])
+visual_range = 5.0
+breath_threshold = 0.11
+
+[node name="Movement" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.12
+target_desired_distance = 0.06
+radius = 0.35
+script = ExtResource("movement")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("machine")
+
+[node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("area")]
+script = ExtResource("attack")
+area = NodePath("../../AttackArea")
+
+[node name="AttackArea" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 0
+collision_mask = 256
+monitoring = false
+monitorable = false
+script = ExtResource("area")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea"]
+shape = SubResource("strike")

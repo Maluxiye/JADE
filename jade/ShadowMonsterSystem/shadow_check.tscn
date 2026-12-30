@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Whitebox.tscn" id="whitebox"]
+
+[node name="ShadowCheckRoom" instance=ExtResource("whitebox")]
+shadow_mode = true

@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://RoomSystem/Data/B-room-type-data.gd" id="type"]
 [ext_resource type="Script" path="res://DetectionSystem/Logic/B-monster-ai.gd" id="ai"]
 [ext_resource type="Script" path="res://RoomSystem/Logic/B-whitebox.gd" id="test"]
+[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-check.gd" id="shadow"]
 
 [sub_resource type="Resource" id="Whitebox"]
 script = ExtResource("data")
@@ -42,6 +43,9 @@ directional_shadow_max_distance = 32.0
 [node name="ObserverAI" type="Node" parent="." node_paths=PackedStringArray("target")]
 script = ExtResource("ai")
 target = NodePath("../Player")
+
+[node name="ShadowCheck" type="Node" parent="."]
+script = ExtResource("shadow")
 
 [node name="Readout" type="CanvasLayer" parent="."]
 layer = 11

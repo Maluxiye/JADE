@@ -1,6 +1,6 @@
 # 脚本中文名：玩家提示界面
 # 脚本类型：Logic
-# 脚本作用：显示体力、肺活量、交互提示、房间反馈与危险警告。
+# 脚本作用：显示生命、体力、肺活量、交互提示、房间反馈与危险警告。
 # 创建者：Maluxiye
 
 class_name BPlayerHud
@@ -18,6 +18,11 @@ extends CanvasLayer
 
 func _ready() -> void:
 	_feedback_timer.timeout.connect(_feedback.hide)
+
+
+func show_health(current: int, maximum: int) -> void:
+	$Health.text = "生命  %d / %d" % [current, maximum]
+	$Health.visible = current < maximum
 
 
 func show_reserves(stamina: float, lung_capacity: float) -> void:
