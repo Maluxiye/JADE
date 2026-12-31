@@ -21,5 +21,5 @@ func emit_sound(power := 1.0) -> void:
 		return
 	# 发声时冻结信息，静音请求不排队。
 	var event := BSoundPulse.new(component.actor_id, box_id, origin(), value)
-	(component as BExposureComponent).publish(event, collision_layer)
+	(component as BDetectionComponent).publish(event, collision_layer)
 	emitted.emit(event)

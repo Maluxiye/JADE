@@ -1,12 +1,14 @@
 # Codex 接入指南 · 判定盒子系统 v1.0
 
-当任务涉及“谁能被发现、谁能发现目标、如何临时屏蔽线索”时，先查本页。当前项目保留新旧两套接口。**新增能力使用新版。已有玩家、隐藏点、影子怪物等系统的迁移和旧代码删除需单独安排。** 看到旧接口时先核对调用链，避免在同一对象上重复发声或重复报告发现。
+当任务涉及“谁能被发现、谁能发现目标、如何临时屏蔽线索”时，先查本页。玩家、隐藏点、固定观察者和影子怪物均使用统一的判定与感知接口。
+
+实际接入可参考 [玩家判定组件](../DetectionSystem/detection_component.tscn)、[隐藏点凭证](../PlayerSystem/Logic/B-hiding-spot.gd)、[影子怪物](../ShadowMonsterSystem/shadow_monster.tscn) 和 [固定观察者的调查记忆](../DetectionSystem/Logic/B-monster-ai.gd)。玩家头部和躯干分别为 head、torso，屏息只作用于 breath。影子怪物只接收 visual 和 breath。
 
 ## 1. 先确定改动落在哪一侧
 
 | 需求 | 挂载位置 | 实现方式 |
 | --- | --- | --- |
-| 目标能被看见、闻到，或携带灯具 | 目标的判定组件 `BExposureComponent` | 按部位放置一个或多个同类型判定盒 |
+| 目标能被看见、闻到，或携带灯具 | 目标的判定组件 `BDetectionComponent` | 按部位放置一个或多个同类型判定盒 |
 | 怪物可以看、听或感知气息 | 怪物的感知组件 `BPerceptionComponent` | 每个感官单独设置原点、朝向、形状和阈值 |
 | 玩家屏息，对所有观察者生效 | 玩家的判定组件 | 对 `breath` 申请零倍率 |
 | 只让怪物 A 失明，B 仍能看见 | A 的感知组件 | 只对 A 的 `visual` 申请零倍率 |
@@ -22,7 +24,7 @@
 
 ```text
 角色或机关（身份由此节点的 get_instance_id() 决定）
-├─ 判定组件  Node3D  BExposureComponent
+├─ 判定组件  Node3D  BDetectionComponent
 │  ├─ Head   Area3D  BVisualSource    box_id = head
 │  │  └─ CollisionShape3D
 │  └─ Steps  Area3D  BSoundSource     box_id = steps
@@ -36,7 +38,7 @@
 
 两侧可任选或同时安装。上图中角色不会发现自己。测试时需要另一个对象提供同通道线索。组件直属父节点决定对象身份，避免在角色与两个组件之间分别加不同的分组节点。每个盒子必须是组件的直属子节点。运行时创建盒子时，先配好脚本、ID 和带形状的子节点，再把整个盒子加入组件。
 
-脚本位于 [DetectionSystem/Logic](../DetectionSystem/Logic)。新版判定组件使用 [B-exposure-component.gd](../DetectionSystem/Logic/B-exposure-component.gd)，感知组件使用 [B-perception-component.gd](../DetectionSystem/Logic/B-perception-component.gd)。旧的 `BDetectionComponent` 和 `BMonsterPerception` 不提供下文这套接口。
+脚本位于 [DetectionSystem/Logic](../DetectionSystem/Logic)。新版判定组件使用 [B-detection-component.gd](../DetectionSystem/Logic/B-detection-component.gd)，感知组件使用 [B-perception-component.gd](../DetectionSystem/Logic/B-perception-component.gd)。
 
 | 通道 | 判定盒 | 感知盒 | 判定条件 |
 | --- | --- | --- | --- |

@@ -8,7 +8,11 @@
 [ext_resource type="Script" path="res://HidingSystem/Data/B-hiding-type.gd" id="kind"]
 [ext_resource type="Resource" path="res://HidingSystem/barrel.tres" id="barrel"]
 [ext_resource type="Resource" path="res://HidingSystem/haystack.tres" id="hay"]
-[ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="observer"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="senses"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="sense_visual"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-detector.gd" id="sense_light"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-detector.gd" id="sense_breath"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-detector.gd" id="sense_sound"]
 [ext_resource type="Shader" path="res://RoomSystem/Room/whitebox_grid.gdshader" id="grid"]
 
 [sub_resource type="ShaderMaterial" id="Floor"]
@@ -40,6 +44,22 @@ albedo_color = Color(0.98, 0.14, 0.09, 1)
 material = SubResource("Red")
 radius = 0.24
 height = 0.48
+
+[sub_resource type="SphereShape3D" id="range_visual"]
+resource_local_to_scene = true
+radius = 12.0
+
+[sub_resource type="SphereShape3D" id="range_light"]
+resource_local_to_scene = true
+radius = 12.0
+
+[sub_resource type="SphereShape3D" id="range_breath"]
+resource_local_to_scene = true
+radius = 12.0
+
+[sub_resource type="SphereShape3D" id="range_sound"]
+resource_local_to_scene = true
+radius = 12.0
 
 [node name="WhiteboxRoom" type="Node3D" node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
 script = ExtResource("room")
@@ -203,9 +223,51 @@ text = "稻草堆"
 font_size = 48
 outline_size = 10
 
-[node name="Observer" parent="." instance=ExtResource("observer")]
+[node name="Observer" type="Node3D" parent="."]
 position = Vector3(4.9, 1.65, -5)
 rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Perception" type="Node3D" parent="Observer"]
+script = ExtResource("senses")
+
+[node name="VisualDetector" type="Area3D" parent="Observer/Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_visual")
+box_id = &"visual"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Observer/Perception/VisualDetector"]
+shape = SubResource("range_visual")
+
+[node name="LightDetector" type="Area3D" parent="Observer/Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_light")
+box_id = &"light"
+fov_deg = 360.0
+block_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Observer/Perception/LightDetector"]
+shape = SubResource("range_light")
+
+[node name="BreathDetector" type="Area3D" parent="Observer/Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_breath")
+box_id = &"breath"
+threshold = 0.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Observer/Perception/BreathDetector"]
+shape = SubResource("range_breath")
+
+[node name="SoundDetector" type="Area3D" parent="Observer/Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_sound")
+box_id = &"sound"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Observer/Perception/SoundDetector"]
+shape = SubResource("range_sound")
 
 [node name="Marker" type="MeshInstance3D" parent="Observer"]
 mesh = SubResource("Ball")

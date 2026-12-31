@@ -2,7 +2,8 @@
 
 [ext_resource type="Resource" path="res://HidingSystem/barrel.tres" id="barrel"]
 [ext_resource type="Script" uid="uid://dlx1bn4be67r5" path="res://HidingSystem/Logic/B-hiding-room-config.gd" id="config"]
-[ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="eye"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="senses"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="sense_visual"]
 [ext_resource type="PackedScene" path="res://Assets/Floot/Floor_4m.tscn" id="floor"]
 [ext_resource type="Resource" path="res://HidingSystem/haystack.tres" id="hay"]
 [ext_resource type="Script" uid="uid://530l5yil8ll" path="res://InteractionSystem/Logic/B-game-interactable.gd" id="interaction"]
@@ -25,6 +26,10 @@ size = Vector3(12, 0.4, 12)
 
 [sub_resource type="BoxShape3D" id="barrier"]
 size = Vector3(12, 4, 0.4)
+
+[sub_resource type="SphereShape3D" id="range_visual"]
+resource_local_to_scene = true
+radius = 12.0
 
 [node name="HidingRoom" type="Node3D" unique_id=1123147177 node_paths=PackedStringArray("player_spawn", "key", "exit_door")]
 script = ExtResource("room")
@@ -56,9 +61,20 @@ types = Array[ExtResource("kind")]([ExtResource("barrel")])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.7, -1.7)
 types = Array[ExtResource("kind")]([ExtResource("hay")])
 
-[node name="Observer" parent="." unique_id=1664245102 instance=ExtResource("eye")]
+[node name="Observer" type="Node3D" parent="." unique_id=1664245102]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7, -4.5)
-sensed_channels = Array[StringName]([&"visual"])
+
+[node name="Perception" type="Node3D" parent="Observer"]
+script = ExtResource("senses")
+
+[node name="VisualDetector" type="Area3D" parent="Observer/Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_visual")
+box_id = &"visual"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Observer/Perception/VisualDetector"]
+shape = SubResource("range_visual")
 
 [node name="Marker" type="MeshInstance3D" parent="Observer" unique_id=1123634926]
 mesh = SubResource("observer")

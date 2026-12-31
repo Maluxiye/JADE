@@ -84,7 +84,7 @@
 
 ### 试玩参数与后续布置
 
-在 [shadow_monster.tscn](../ShadowMonsterSystem/shadow_monster.tscn) 中，`Perception` 的视觉范围为 5 米、完整视角 100°、气息阈值 0.11，根节点限制气息半径为 8 米。`Movement` 的巡逻半径为 1.5 米，巡逻、追击和返回速度分别为 1、3.5 和 3 米/秒。`AttackArea` 的起手距离为 1.5 米，`StateMachine/Attack` 的前摇为 0.8 秒、收招为 1 秒、伤害为 10 点。玩家生命上限在 `player.tscn` 的根节点设置，默认 100 点。
+在 [shadow_monster.tscn](../ShadowMonsterSystem/shadow_monster.tscn) 中，`Perception/VisualDetector` 的候选球半径为 8 米，用于提前登记接近的目标，实际视距由 `range_m` 限制为 5 米，完整视角 100°。`Perception/BreathDetector` 的气息半径为 8 米，阈值为 0.11。`Movement` 的巡逻半径为 1.5 米，巡逻、追击和返回速度分别为 1、3.5 和 3 米/秒。`AttackArea` 的起手距离为 1.5 米，`StateMachine/Attack` 的前摇为 0.8 秒、收招为 1 秒、伤害为 10 点。玩家生命上限在 `player.tscn` 的根节点设置，默认 100 点。
 
 白盒从地面、墙体和隐藏点箱形碰撞生成导航。后续接入其他关卡时，需要提供覆盖可行走地面的导航网格，按脚底位置实例化怪物到房间中，进树后调用 `bind_target(player)`。离场自动清理。红色胶囊位于 `Model`，替换它时保留身体碰撞、感知和攻击区域。
 

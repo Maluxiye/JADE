@@ -165,7 +165,7 @@ func _corner(seconds: int) -> void:
 	_expect(mob.machine.visual.position == visual and mob.machine.breath.position.x > 3.3, "墙后独立记录")
 	_expect(mob.movement.speed < 0.01 and mob.position.distance_to(Vector3(0.65, 0, -4.5)) < 0.2, "提前到点等候")
 	# 以抑制凭证精确控制最后一次气息采样帧。
-	var token := player.detection.suppress_channels(self, [&"breath"])
+	var token := player.detection.apply(self, 0.0, &"breath")
 	player.position = Vector3(6, 0, 5)
 	await _frames((10 - seconds) * 60 - 1)
 	_expect(mob.machine.state == State.VISUAL and player.threats.is_threatened(), "视觉到期前保持锁定")

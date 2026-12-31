@@ -18,8 +18,6 @@ signal item_use_requested(item_id: StringName)
 ## 生命值实际变化后报告剩余值和上限。
 signal health_changed(current: int, maximum: int)
 
-## 按移动状态枚举顺序映射视觉姿态。
-const POSTURES := [&"idle", &"walk", &"run"]
 
 ## 开局生命上限，换房保留当前生命。
 @export_range(1, 10000) var max_health := 100
@@ -54,7 +52,7 @@ var _prompt := ""
 ## 兼容旧版总锁调用的独立凭证。
 var _legacy: BControlToken
 ## 屏息只持有本次气息抑制，不影响隐藏点或其他来源。
-var _breath_token: BSuppressionToken
+var _breath_token: int
 ## 可选的感知判定组件。
 @onready var detection: BDetectionComponent = get_node_or_null("DetectionComponent")
 ## 换房保留的玩家背包。
@@ -85,11 +83,16 @@ var _breath_token: BSuppressionToken
 
 func _ready() -> void:
 	if is_instance_valid(detection):
-		footsteps.stepped.connect(detection.sound.try_emit)
-		footsteps.landed.connect(detection.sound.try_emit)
+		# 脚步和落地共用同一发声点，音频播放音量不影响线索。
+		var steps := detection.boxes.get(&"steps") as BSoundSource
+		if steps != null:
+			footsteps.stepped.connect(steps.emit_sound.unbind(1))
+			footsteps.landed.connect(steps.emit_sound.unbind(1))
 		breath.holding_changed.connect(_on_holding_changed)
-		if is_instance_valid(detection.light):
-			detection.light.lantern = get_view_camera().get_node_or_null("CrystalLantern/JadeLight")
+		# 读取实际灯具位置与开关，无灯时保持其余通道可用。
+		var light := detection.boxes.get(&"lamp") as BLightSource
+		if light != null:
+			light.lamp = get_view_camera().get_node_or_null("CrystalLantern/JadeLight")
 		_on_holding_changed(breath.holding)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if is_instance_valid(hud):
@@ -107,11 +110,11 @@ func _ready() -> void:
 func _on_holding_changed(holding: bool) -> void:
 	if not is_instance_valid(detection):
 		return
-	if holding and _breath_token == null:
-		_breath_token = detection.suppress_channels(breath, [&"breath"])
+	if holding and _breath_token == 0:
+		_breath_token = detection.apply(breath, 0.0, &"breath")
 	elif not holding:
 		detection.release(_breath_token)
-		_breath_token = null
+		_breath_token = 0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -149,8 +152,6 @@ func _physics_process(delta: float) -> void:
 	camera_rig.apply_pitch(intent.look_delta.y)
 	# 即使禁止主动移动，仍处理重力和外力。
 	var result := movement.step(delta, intent, mode)
-	if is_instance_valid(detection):
-		detection.visual.posture = POSTURES[mode]
 	footsteps.update(result)
 	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
 	_update_interaction(intent.interact_pressed)
@@ -207,8 +208,6 @@ func teleport_to(destination: Transform3D) -> void:
 	input_source.clear_transient()
 	movement.reset_motion()
 	state_machine.mode = BMovementStateMachine.Mode.IDLE
-	if is_instance_valid(detection):
-		detection.visual.posture = &"idle"
 	footsteps.reset()
 	camera_rig.reset_view()
 	reset_physics_interpolation()
@@ -282,8 +281,6 @@ func begin_hiding(spot: BHidingSpot, anchor: Marker3D) -> void:
 	velocity = Vector3.ZERO
 	state_machine.mode = BMovementStateMachine.Mode.IDLE
 	camera_rig.reset_view()
-	if is_instance_valid(detection):
-		detection.visual.posture = &"hiding"
 	camera_rig.transition_view(previous, true)
 	reset_physics_interpolation()
 
@@ -300,8 +297,6 @@ func end_hiding(spot: BHidingSpot, interrupted: bool) -> void:
 		camera_rig.finish_view(false)
 	else:
 		camera_rig.transition_view(previous, false)
-	if is_instance_valid(detection):
-		detection.visual.posture = &"idle"
 	reset_physics_interpolation()
 	_set_prompt("")
 

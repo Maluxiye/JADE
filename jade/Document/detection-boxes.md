@@ -8,7 +8,7 @@
 
 ```text
 目标（0, 0, 0）
-└─ 判定组件  Node3D · BExposureComponent
+└─ 判定组件  Node3D · BDetectionComponent
    ├─ Head   Area3D · BVisualSource · head
    │  └─ CollisionShape3D
    └─ Torso  Area3D · BVisualSource · torso
@@ -19,7 +19,7 @@
       └─ CollisionShape3D
 ```
 
-1. 在目标的判定组件挂 [B-exposure-component.gd](../DetectionSystem/Logic/B-exposure-component.gd)。Head 高 1.6 米、Torso 高 1.1 米，两个球形碰撞半径均设 0.18 米。判定盒 Collision Layer 仅勾第 8 层，Mask 清空，保留 Monitorable，可关闭 Monitoring。
+1. 在目标的判定组件挂 [B-detection-component.gd](../DetectionSystem/Logic/B-detection-component.gd)。Head 高 1.6 米、Torso 高 1.1 米，两个球形碰撞半径均设 0.18 米。判定盒 Collision Layer 仅勾第 8 层，Mask 清空，保留 Monitorable，可关闭 Monitoring。
 2. 给观察者的感知组件挂 [B-perception-component.gd](../DetectionSystem/Logic/B-perception-component.gd)。Front 高 1.6 米，球形半径 5 米，朝局部负 Z，Fov Deg 设 100。Layer 清空，Mask 仅勾第 8 层，打开 Monitoring。Block Mask 留第 1 层，在双方之间放该层的 StaticBody3D 墙体即可测试遮挡。
 3. 每个 Area3D 挂下面对应脚本，只放一个直属 CollisionShape3D。感知侧支持球、盒、胶囊、圆柱。Range M 是额外的米数上限，0 仅按形状限制。扩大范围时同时检查碰撞形状。运行时自动复制形状。编辑器里复制节点后若要独立调形状，先选“使其唯一”。
 4. 两侧 Scope 都留空时，同一物理世界内的对象可以匹配。并存的测试区或房间应分别绑定各自的共同根节点。同一角色可挂两种组件，默认排除同一个父对象。
@@ -27,7 +27,7 @@
 
 ## 脚本对照
 
-下表文件都在 [DetectionSystem/Logic](../DetectionSystem/Logic)。第五阶段沿用旧系统供现有玩法调用。类图的 DetectionComponent 在新脚本中命名为 BExposureComponent，避免与旧 BDetectionComponent 重名。新判定盒以 Source 结尾。
+下表文件都在 [DetectionSystem/Logic](../DetectionSystem/Logic)。判定组件为 BDetectionComponent，感知组件为 BPerceptionComponent。新判定盒以 Source 结尾。
 
 | 通道 | 判定盒脚本 | 感知盒脚本 | 配置提示 |
 | --- | --- | --- | --- |

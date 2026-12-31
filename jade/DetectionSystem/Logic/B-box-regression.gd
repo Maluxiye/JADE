@@ -57,7 +57,30 @@ func run_whitebox(world: BWhitebox) -> void:
 	_check(world.lab.counts[world.lab.a].z == 1, "新房没有重复订阅")
 	await _key(KEY_Y)
 	_check(not world.box_mode and player.get_view_camera().current, "切回原白盒")
-	_check(get_tree().get_nodes_in_group(BPerceptionComponent.LISTENERS).is_empty(), "移除后没有残留监听")
+	# 退出测试台后仅保留白盒固定观察者，旧房间与测试台均不得继续监听。
+	var listeners := get_tree().get_nodes_in_group(BPerceptionComponent.LISTENERS)
+	_check(listeners == [world.observer.perception], "移除后仅保留当前白盒观察者")
+	# 用换房后的实际玩家验证红球读数，防止只验证到独立测试台。
+	player.teleport_to(Transform3D(Basis.IDENTITY, Vector3(4.9, 0, -3.5)))
+	await _wait()
+	# 头和躯干都可见时，组件只报告一个目标。
+	var eye := world.observer.perception
+	_check(eye.targets(&"visual") == [player.get_instance_id()], "白盒红球发现真实玩家")
+	_check(world.observer.decide() == BMonsterAI.Decision.CHASE, "红球视觉追击")
+	# 单独遮住头部，躯干继续被看见。
+	var head := player.detection.apply(self, 0.0, &"visual", &"head")
+	await _wait()
+	# 读取实际获胜部位，不依赖判定盒遍历顺序。
+	var remaining := eye.current(player.get_instance_id(), &"visual")
+	_check(remaining != null and remaining.source_box_id == &"torso", "躯干接替头部")
+	player.detection.release(head)
+	player.footsteps.landed.emit(player.global_position)
+	_check(world.observer.heard_recently(), "红球收到玩家落地事件")
+	# 只保留记忆时不能继续追击。
+	var hidden := player.detection.apply(self, 0.0)
+	await _wait()
+	_check(world.observer.decide() == BMonsterAI.Decision.INVESTIGATE, "调查使用最近快照")
+	player.detection.release(hidden)
 	await _key(KEY_Y)
 	_check(world.box_mode and world.lab.a.targets(&"visual").size() == 1, "再次进入")
 	_finish()

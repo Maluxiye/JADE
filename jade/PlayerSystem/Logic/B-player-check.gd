@@ -21,11 +21,11 @@ func _process(_delta: float) -> void:
 
 
 func _state(channel: StringName) -> String:
-	return "开" if player.detection.is_detection_enabled(channel) else "关"
+	return "开" if _emitting(channel) else "关"
 
 
 func _ready() -> void:
-	player.detection.sound.sound_emitted.connect(func(_event: BSoundEvent): _sounds += 1)
+	player.detection.boxes[&"steps"].emitted.connect(func(_event: BSoundPulse): _sounds += 1)
 	if not "--check-player" in OS.get_cmdline_user_args():
 		return
 	# 仅在测试中开启灯笼，验证隐藏点对可用光源的抑制。
@@ -34,8 +34,8 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	assert(InputMap.action_get_events("run")[0].physical_keycode == KEY_SHIFT)
-	assert(player.detection.is_detection_enabled(&"visual"))
-	assert(player.detection.is_detection_enabled(&"light"))
+	assert(_emitting(&"visual"))
+	assert(_emitting(&"light"))
 	_check_reserves()
 	# 两个来源共享警告，离场还应释放同一来源的所有操作申请。
 	var source := Node.new()
@@ -56,11 +56,11 @@ func _ready() -> void:
 	assert(player.hiding_spot == spot and not player.can_perform(&"move"))
 	assert(player.can_perform(&"look") and not player.can_perform(&"interact"))
 	for channel in [&"visual", &"light", &"sound"]:
-		assert(not player.detection.is_detection_enabled(channel))
-	assert(player.detection.is_detection_enabled(&"breath"))
+		assert(not _emitting(channel))
+	assert(_emitting(&"breath"))
 	Input.action_press("hold_breath")
 	await get_tree().physics_frame
-	assert(player.breath.holding and not player.detection.is_detection_enabled(&"breath"))
+	assert(player.breath.holding and not _emitting(&"breath"))
 	# 用独立退出动作离开，屏息仍保留。
 	var event := InputEventAction.new()
 	event.action = &"exit_hiding"
@@ -69,13 +69,13 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	assert(player.hiding_spot == null and player.breath.holding)
 	for channel in [&"visual", &"light", &"sound"]:
-		assert(player.detection.is_detection_enabled(channel))
-	assert(not player.detection.is_detection_enabled(&"breath"))
+		assert(_emitting(channel))
+	assert(not _emitting(&"breath"))
 	Input.action_release("hold_breath")
 	assert(spot.try_enter(player))
 	spot.free()
 	assert(player.hiding_spot == null and not player.controls_locked)
-	assert(player.detection.is_detection_enabled(&"sound"))
+	assert(_emitting(&"sound"))
 	player.hud.free()
 	player.interaction_manager.free()
 	# 无界面与管理器时仍能转向和行走。
@@ -84,7 +84,7 @@ func _ready() -> void:
 	player.input_source.collect(motion)
 	await get_tree().physics_frame
 	assert(not player.breath.holding and player.camera_rig.pivot.rotation.x < 0.0)
-	assert(player.detection.is_detection_enabled(&"breath"))
+	assert(_emitting(&"breath"))
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		Input.action_press("move_forward")
 		Input.action_press("run")
@@ -150,7 +150,7 @@ func _check_reserves() -> void:
 	assert(player.update_abilities(intent, 3.0) == BMovementStateMachine.Mode.WALK)
 	assert(not player.can_perform(&"run") and player.breath.holding)
 	player.update_abilities(intent, 4.0)
-	assert(not player.breath.holding and player.detection.is_detection_enabled(&"breath"))
+	assert(not player.breath.holding and _emitting(&"breath"))
 	assert(not player.can_perform(&"run") and not player.can_perform(&"hold_breath"))
 	Input.action_release("run")
 	Input.action_release("hold_breath")
@@ -164,3 +164,7 @@ func _check_reserves() -> void:
 	assert(not player.hud.get_node("Reserves/Stamina").visible)
 	assert(not player.hud.get_node("Reserves/LungCapacity").visible)
 	print("PLAYER RESERVES PASS")
+
+
+func _emitting(channel: StringName) -> bool:
+	return not player.detection.active_areas(channel).is_empty()

@@ -12,7 +12,6 @@
 [ext_resource type="Script" path="res://SearchSystem/Manager/B-search-manager.gd" id="search"]
 [ext_resource type="PackedScene" path="res://ItemSystem/item_panel.tscn" id="panel"]
 
-[ext_resource type="Script" path="res://DetectionSystem/Manager/B-room-sound-dispatcher.gd" id="dispatcher"]
 
 [ext_resource type="PackedScene" path="res://PlayerSystem/backpack_panel.tscn" id="backpack"]
 [ext_resource type="Script" path="res://HidingSystem/Manager/B-hiding-generator.gd" id="hiding"]
@@ -45,11 +44,6 @@ interaction_manager = NodePath("../InteractionSystem")
 
 [node name="Player" parent="." unique_id=976160072 node_paths=PackedStringArray("interaction_manager", "room_manager") instance=ExtResource("3_eu7l1")]
 interaction_manager = NodePath("../InteractionSystem")
-room_manager = NodePath("../RoomSystem")
-
-[node name="RoomSoundDispatcher" type="Node" parent="." node_paths=PackedStringArray("emitter", "room_manager")]
-script = ExtResource("dispatcher")
-emitter = NodePath("../Player/DetectionComponent/SoundArea")
 room_manager = NodePath("../RoomSystem")
 
 [node name="SearchSystem" type="Node" parent="." node_paths=PackedStringArray("player", "room_manager")]

@@ -50,8 +50,9 @@ func _apply_mode() -> void:
 	var room: BRoom = $RoomSystem.get_current_room()
 	if not is_instance_valid(room) or not is_instance_valid(observer.target):
 		return
-	observer.perception = room.get_node("Observer")
-	observer.perception.visible = not shadow_mode and not box_mode
+	observer.perception = room.get_node("Observer/Perception")
+	observer.perception.get_parent().visible = not shadow_mode and not box_mode
+	observer.perception.set_stopped(shadow_mode or box_mode)
 	if box_mode:
 		shadow.stop()
 		observer.target.set_monster_locked(observer.perception, false)
@@ -105,12 +106,10 @@ func _refresh() -> void:
 	# 显示实时线索，最近半秒听到的声音短暂保留，便于辨认单次脚步。
 	var clues := PackedStringArray()
 	for channel in CHANNELS:
-		if observer.perception.current(observer.target, channel) != null:
+		if observer.perception.current(observer.target.get_instance_id(), channel) != null:
 			clues.append(CHANNELS[channel])
-	for record in observer.perception.recent():
-		if record is BSoundEvent and not record.expired(Time.get_ticks_msec(), 500):
-			clues.append("声音")
-			break
+	if observer.heard_recently():
+		clues.append("声音")
 	$Readout/Status.text = "红球 · %s　线索  %s\nE 交互　B 背包　Q 屏息　Shift 奔跑　T 切换影子　Y 判定盒" % [
 		DECISIONS[decision], "无" if clues.is_empty() else "、".join(clues)
 	]

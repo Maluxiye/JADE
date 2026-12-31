@@ -31,7 +31,7 @@ script = ExtResource("test")
 first_room = SubResource("Whitebox")
 room_types = Array[ExtResource("type")]([SubResource("Repeat")])
 
-[node name="WorldEnvironment" parent="." index="8"]
+[node name="WorldEnvironment" parent="." index="7"]
 environment = SubResource("Daylight")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]

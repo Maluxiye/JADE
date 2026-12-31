@@ -42,7 +42,7 @@ func _ready() -> void:
 		if not await _check_layouts(fixture):
 			get_tree().quit(1)
 			return
-	observer.perception = rooms.get_current_room().get_node("Observer")
+	observer.perception = rooms.get_current_room().get_node("Observer/Perception")
 	for i in 4:
 		await get_tree().physics_frame
 	if automated:
@@ -83,7 +83,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _state(channel: StringName) -> String:
-	return "开" if player.detection.is_detection_enabled(channel) else "关"
+	return "开" if _emitting(channel) else "关"
 
 
 func _switch_to(data: BRoomData) -> void:
@@ -252,9 +252,9 @@ func _check_hiding() -> bool:
 	for action in [&"move", &"run", &"interact"]:
 		assert(not player.can_perform(action))
 	assert(player.interaction_manager.get_interaction_target(player, player.get_interaction_origin()) == null)
-	assert(not player.detection.is_detection_enabled(&"visual"))
+	assert(not _emitting(&"visual"))
 	for channel in [&"breath", &"light", &"sound"]:
-		assert(player.detection.is_detection_enabled(channel))
+		assert(_emitting(channel))
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	assert(player.camera_rig.transitioning())
@@ -263,7 +263,7 @@ func _check_hiding() -> bool:
 	assert(not player.camera_rig.transitioning())
 	assert(player.camera_rig.mask.visible and is_equal_approx(player.camera_rig.mask.modulate.a, 1.0))
 	assert(observer.decide() == BMonsterAI.Decision.INVESTIGATE and observer.last_position == last)
-	assert(observer.perception.current(player, &"visual") == null)
+	assert(observer.perception.current(player.get_instance_id(), &"visual") == null)
 	assert(not observer.intervene(barrel, false, true) and not observer.intervene(barrel, true, false))
 	print("SIGHT PASS  被锁定时进入，保留最后坐标，未干预不退出")
 	# 大幅转向和持续跑动输入不能突破俯仰限制或改变站位。
@@ -277,12 +277,12 @@ func _check_hiding() -> bool:
 	assert(absf(angle_difference(5000 * player.input_source.mouse_sensitivity, player.rotation.y)) < 0.0001)
 	assert(is_equal_approx(player.camera_rig.pivot.rotation_degrees.x, -30.0))
 	assert(player.global_position == barrel.anchor.global_position)
-	assert(player.breath.holding and not player.detection.is_detection_enabled(&"breath"))
+	assert(player.breath.holding and not _emitting(&"breath"))
 	Input.action_release("move_forward")
 	Input.action_release("run")
 	Input.action_release("hold_breath")
 	await get_tree().physics_frame
-	assert(player.detection.is_detection_enabled(&"breath") and not player.detection.is_detection_enabled(&"visual"))
+	assert(_emitting(&"breath") and not _emitting(&"visual"))
 	assert(_check_bag())
 	Input.action_press("hold_breath")
 	await get_tree().physics_frame
@@ -293,44 +293,44 @@ func _check_hiding() -> bool:
 	player.input_source.collect(exit_key)
 	await get_tree().physics_frame
 	assert(player.hiding_spot == null and player.breath.holding)
-	assert(player.detection.is_detection_enabled(&"visual") and not player.detection.is_detection_enabled(&"breath"))
+	assert(_emitting(&"visual") and not _emitting(&"breath"))
 	assert(player.global_position.is_equal_approx(outside))
 	assert(barrel.try_enter(player))
 	# 模拟屏息耗尽与长时间停留，隐藏不额外消耗资源。
 	var intent := BPlayerIntent.new()
 	intent.breath_held = true
 	player.update_abilities(intent, 12.0)
-	assert(not player.breath.holding and player.detection.is_detection_enabled(&"breath"))
+	assert(not player.breath.holding and _emitting(&"breath"))
 	Input.action_release("hold_breath")
 	player.update_abilities(BPlayerIntent.new(), 600.0)
-	assert(player.hiding_spot == barrel and not player.detection.is_detection_enabled(&"visual"))
+	assert(player.hiding_spot == barrel and not _emitting(&"visual"))
 	print("CONTROL PASS  俯仰限位、背包、独立屏息、退出再入和耗尽")
 	# 强制退出后仍须保留其他来源的移动限制和静音凭证。
 	var lock := player.request_control(self, [&"move"])
 	# 独立于隐藏点的声音限制。
-	var mute := player.detection.suppress_channels(self, [&"sound"])
+	var mute := player.detection.apply(self, 0.0, &"sound")
 	assert(observer.intervene(barrel, true, true))
-	assert(not player.can_perform(&"move") and not player.detection.is_detection_enabled(&"sound"))
-	assert(player.hiding_spot == null and player.detection.is_detection_enabled(&"visual"))
+	assert(not player.can_perform(&"move") and not _emitting(&"sound"))
+	assert(player.hiding_spot == null and _emitting(&"visual"))
 	# 模拟本次申请时判定组件暂不可用，验证请求操作限制后的失败回滚。
 	var detection := player.detection
 	player.detection = null
 	assert(not barrel.try_enter(player))
 	player.detection = detection
 	assert(player.can_perform(&"interact") and player.hiding_spot == null)
-	assert(not player.can_perform(&"move") and not player.detection.is_detection_enabled(&"sound"))
+	assert(not player.can_perform(&"move") and not _emitting(&"sound"))
 	player.release_control(lock)
 	player.detection.release(mute)
-	assert(player.can_perform(&"move") and player.detection.is_detection_enabled(&"sound"))
+	assert(player.can_perform(&"move") and _emitting(&"sound"))
 	assert(barrel.try_enter(player))
 	barrel.free()
 	assert(player.hiding_spot == null and not player.controls_locked)
-	assert(player.detection.is_detection_enabled(&"visual"))
+	assert(_emitting(&"visual"))
 	player.position.x = hay.global_position.x
 	assert(hay.try_enter(player))
-	assert(not player.detection.is_detection_enabled(&"visual") and not player.detection.is_detection_enabled(&"light"))
+	assert(not _emitting(&"visual") and not _emitting(&"light"))
 	generator.unload_room(&"hiding_check")
-	assert(player.hiding_spot == null and player.detection.is_detection_enabled(&"light"))
+	assert(player.hiding_spot == null and _emitting(&"light"))
 	generator.load_room(&"hiding_check")
 	assert(_snapshot().size() == 2)
 	hay = room.get_node("HidingSpot_Haystack")
@@ -339,7 +339,7 @@ func _check_hiding() -> bool:
 	room.key.interacted.emit(player)
 	room.exit_door.interacted.emit(player)
 	assert(rooms.get_current_room() != room and not player.controls_locked and player.hiding_spot == null)
-	assert(player.detection.is_detection_enabled(&"light"))
+	assert(_emitting(&"light"))
 	generator.free()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -354,3 +354,7 @@ func _check_hiding() -> bool:
 	assert(rooms.get_current_room().find_children("*", "BHidingSpot", true, false).is_empty())
 	print("CLEANUP PASS  失败回滚、强退、移除、卸载、换房和可选系统")
 	return true
+
+
+func _emitting(channel: StringName) -> bool:
+	return not player.detection.active_areas(channel).is_empty()

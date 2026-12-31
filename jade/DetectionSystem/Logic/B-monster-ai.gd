@@ -10,30 +10,67 @@ extends Node
 enum Decision { IDLE, INVESTIGATE, CHASE }
 
 ## 提供本怪物可获得的线索。
-@export var perception: BMonsterPerception
+@export var perception: BPerceptionComponent:
+	set(value):
+		if perception == value:
+			return
+		if is_instance_valid(perception) and perception.sensed_event.is_connected(_remember):
+			perception.sensed_event.disconnect(_remember)
+		perception = value
+		_latest = null
+		_last_sound = null
+		last_position = Vector3.ZERO
+		if is_instance_valid(perception):
+			perception.sensed_event.connect(_remember)
 ## 当前追踪的角色。
 @export var target: BPlayer
 ## 最近一次确认的目标坐标，不随隐藏中的玩家移动。
 var last_position := Vector3.ZERO
+## 仅保存调查需要的最后一条线索，保留五秒。
+var _latest: BSenseResult
+## 白盒声音提示使用的最近一次命中。
+var _last_sound: BSenseResult
+
+
+func _remember(hit: BSenseResult) -> void:
+	if hit == null or not is_instance_valid(target) or hit.target_id != target.get_instance_id():
+		return
+	if hit.channel == &"sound":
+		_last_sound = hit
+	if _latest == null or hit.timestamp >= _latest.timestamp:
+		_latest = hit
+
+
+func heard_recently() -> bool:
+	return _last_sound != null and is_instance_valid(target) and _last_sound.target_id == target.get_instance_id() \
+			and Time.get_ticks_usec() / 1000000.0 - _last_sound.timestamp < 0.5
+
+
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(perception) and is_instance_valid(target) and perception.is_inside_tree():
+		for channel in [&"breath", &"light", &"visual"]:
+			_remember(perception.current(target.get_instance_id(), channel))
 
 
 func decide() -> Decision:
-	if not is_instance_valid(perception) or not is_instance_valid(target):
+	if not is_instance_valid(perception) or not is_instance_valid(target) \
+			or not perception.is_inside_tree() or not target.is_inside_tree():
 		return Decision.IDLE
-	# 实时身体视觉可直接追击，其他线索只提供调查位置。
-	var seen: Variant = perception.current(target, &"visual")
+	# 视觉只在本轮有效时允许追击。
+	var seen := perception.current(target.get_instance_id(), &"visual")
 	if seen != null:
-		last_position = seen
+		_remember(seen)
+		last_position = seen.position
 		return Decision.CHASE
-	# 从尚未过期的目标线索中选取最新快照，兼容声音延迟投递。
-	var latest: BClueRecord
-	for record in perception.recent():
-		if record.target_id == target.get_instance_id() and (latest == null or record.time_ms >= latest.time_ms):
-			latest = record
-	if latest == null:
+	if _latest == null or _latest.target_id != target.get_instance_id() \
+			or Time.get_ticks_usec() / 1000000.0 - _latest.timestamp >= 5.0:
 		return Decision.IDLE
-	last_position = latest.position
+	last_position = _latest.position
 	return Decision.INVESTIGATE
+
+
+func _exit_tree() -> void:
+	perception = null
 
 
 func intervene(spot: BHidingSpot, succeeded: bool, require_exit: bool) -> bool:

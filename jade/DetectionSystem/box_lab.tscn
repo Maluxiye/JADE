@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://DetectionSystem/Logic/B-box-lab.gd" id="BoxLab"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-exposure-component.gd" id="ExposureComponent"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-component.gd" id="DetectionComponent"]
 [ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="PerceptionComponent"]
 [ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-source.gd" id="VisualSource"]
 [ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-source.gd" id="BreathSource"]
@@ -90,11 +90,11 @@ text = "目标"
 position = Vector3(0, 1.6, 0)
 omni_range = 2.5
 
-[node name="ExposureComponent" type="Node3D" parent="Target" node_paths=PackedStringArray("scope")]
-script = ExtResource("ExposureComponent")
+[node name="DetectionComponent" type="Node3D" parent="Target" node_paths=PackedStringArray("scope")]
+script = ExtResource("DetectionComponent")
 scope = NodePath("../..")
 
-[node name="Head" type="Area3D" parent="Target/ExposureComponent"]
+[node name="Head" type="Area3D" parent="Target/DetectionComponent"]
 position = Vector3(0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
@@ -102,10 +102,10 @@ monitoring = false
 script = ExtResource("VisualSource")
 box_id = &"head"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Head"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/DetectionComponent/Head"]
 shape = SubResource("small")
 
-[node name="Torso" type="Area3D" parent="Target/ExposureComponent"]
+[node name="Torso" type="Area3D" parent="Target/DetectionComponent"]
 position = Vector3(0, 1.1, 0)
 collision_layer = 128
 collision_mask = 0
@@ -113,10 +113,10 @@ monitoring = false
 script = ExtResource("VisualSource")
 box_id = &"torso"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Torso"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/DetectionComponent/Torso"]
 shape = SubResource("small")
 
-[node name="Breath" type="Area3D" parent="Target/ExposureComponent"]
+[node name="Breath" type="Area3D" parent="Target/DetectionComponent"]
 position = Vector3(0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
@@ -124,10 +124,10 @@ monitoring = false
 script = ExtResource("BreathSource")
 box_id = &"breath"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Breath"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/DetectionComponent/Breath"]
 shape = SubResource("small")
 
-[node name="Steps" type="Area3D" parent="Target/ExposureComponent"]
+[node name="Steps" type="Area3D" parent="Target/DetectionComponent"]
 position = Vector3(0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
@@ -135,10 +135,10 @@ monitoring = false
 script = ExtResource("SoundSource")
 box_id = &"steps"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Steps"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/DetectionComponent/Steps"]
 shape = SubResource("small")
 
-[node name="Lamp" type="Area3D" parent="Target/ExposureComponent" node_paths=PackedStringArray("lamp")]
+[node name="Lamp" type="Area3D" parent="Target/DetectionComponent" node_paths=PackedStringArray("lamp")]
 position = Vector3(0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
@@ -147,7 +147,7 @@ script = ExtResource("LightSource")
 box_id = &"lamp"
 lamp = NodePath("../../Lamp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Lamp"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/DetectionComponent/Lamp"]
 shape = SubResource("small")
 
 [node name="A" type="Node3D" parent="."]

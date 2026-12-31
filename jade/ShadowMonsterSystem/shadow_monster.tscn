@@ -8,7 +8,9 @@
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-track.gd" id="track"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack.gd" id="attack"]
 [ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd" id="area"]
-[ext_resource type="PackedScene" path="res://DetectionSystem/monster_perception.tscn" id="perception"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="senses"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="sense_visual"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-detector.gd" id="sense_breath"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.35
@@ -28,6 +30,14 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="strike"]
 radius = 1.5
 
+[sub_resource type="SphereShape3D" id="range_visual"]
+resource_local_to_scene = true
+radius = 8.0
+
+[sub_resource type="SphereShape3D" id="range_breath"]
+resource_local_to_scene = true
+radius = 8.0
+
 [node name="ShadowMonster" type="CharacterBody3D"]
 process_physics_priority = 2
 script = ExtResource("root")
@@ -40,12 +50,30 @@ shape = SubResource("body")
 position = Vector3(0, 0.9, 0)
 mesh = SubResource("capsule")
 
-[node name="Perception" parent="." instance=ExtResource("perception")]
+[node name="Perception" type="Node3D" parent="."]
 position = Vector3(0, 1.6, 0)
 process_physics_priority = 1
-sensed_channels = Array[StringName]([&"visual", &"breath"])
-visual_range = 5.0
-breath_threshold = 0.11
+script = ExtResource("senses")
+
+[node name="VisualDetector" type="Area3D" parent="Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_visual")
+box_id = &"visual"
+range_m = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/VisualDetector"]
+shape = SubResource("range_visual")
+
+[node name="BreathDetector" type="Area3D" parent="Perception"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("sense_breath")
+box_id = &"breath"
+threshold = 0.11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/BreathDetector"]
+shape = SubResource("range_breath")
 
 [node name="Movement" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.12

@@ -10,7 +10,7 @@ extends Node3D
 const MODES := [preload("res://DetectionSystem/Examples/patrol.tres"),
 		preload("res://DetectionSystem/Examples/alert.tres"), preload("res://DetectionSystem/Examples/sleep.tres")]
 ## 目标上负责提供全部四种线索的判定组件。
-@onready var source: BExposureComponent = $Target/ExposureComponent
+@onready var source: BDetectionComponent = $Target/DetectionComponent
 ## 受按键控制的观察者。
 @onready var a: BPerceptionComponent = $A/PerceptionComponent
 ## 始终保持巡逻配置的对照观察者。
