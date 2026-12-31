@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BModeProfile" format=3]
+
+[ext_resource type="Script" path="res://DetectionSystem/Data/B-mode-profile.gd" id="mode"]
+
+[resource]
+script = ExtResource("mode")
+mode_id = &"patrol"
+enabled_ids = Array[StringName]([&"front", &"nose", &"ears", &"ears2", &"lamp"])

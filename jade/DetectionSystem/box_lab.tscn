@@ -1,0 +1,324 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-box-lab.gd" id="BoxLab"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-exposure-component.gd" id="ExposureComponent"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="PerceptionComponent"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-source.gd" id="VisualSource"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-source.gd" id="BreathSource"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-source.gd" id="LightSource"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-source.gd" id="SoundSource"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="VisualDetector"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-detector.gd" id="BreathDetector"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-detector.gd" id="LightDetector"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-detector.gd" id="SoundDetector"]
+[ext_resource type="Resource" path="res://DetectionSystem/Examples/patrol.tres" id="patrol"]
+
+[sub_resource type="BoxShape3D" id="wall"]
+size = Vector3(4, 3, 0.2)
+[sub_resource type="BoxMesh" id="block"]
+size = Vector3(4, 3, 0.2)
+[sub_resource type="BoxMesh" id="floor"]
+size = Vector3(30, 0.1, 30)
+[sub_resource type="StandardMaterial3D" id="blue"]
+albedo_color = Color(0.1, 0.5, 0.96, 1)
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.94, 0.12, 0.08, 1)
+[sub_resource type="StandardMaterial3D" id="gray"]
+albedo_color = Color(0.12, 0.17, 0.23, 1)
+[sub_resource type="CapsuleMesh" id="target"]
+material = SubResource("blue")
+[sub_resource type="CapsuleMesh" id="observer"]
+material = SubResource("red")
+
+[sub_resource type="SphereShape3D" id="small"]
+resource_local_to_scene = true
+radius = 0.18
+
+[sub_resource type="SphereShape3D" id="r5"]
+resource_local_to_scene = true
+radius = 5
+
+
+[sub_resource type="SphereShape3D" id="r8"]
+resource_local_to_scene = true
+radius = 8
+
+[sub_resource type="SphereShape3D" id="r12"]
+resource_local_to_scene = true
+radius = 12
+
+[node name="BoxLab" type="Node3D"]
+script = ExtResource("BoxLab")
+
+[node name="View" type="Camera3D" parent="."]
+position = Vector3(0, 11, 10)
+rotation_degrees = Vector3(-52, 0, 0)
+projection = 1
+size = 11.2
+current = true
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+light_energy = 1.1
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("floor")
+material_override = SubResource("gray")
+
+[node name="EffectA" type="Node" parent="."]
+[node name="EffectB" type="Node" parent="."]
+[node name="Wall" type="StaticBody3D" parent="."]
+position = Vector3(6, 1.5, 2.35)
+[node name="Mesh" type="MeshInstance3D" parent="Wall"]
+mesh = SubResource("block")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall"]
+shape = SubResource("wall")
+
+[node name="Target" type="Node3D" parent="."]
+position = Vector3(0, 0, 0)
+[node name="Body" type="MeshInstance3D" parent="Target"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("target")
+[node name="Label" type="Label3D" parent="Target"]
+position = Vector3(0, 2.2, 0)
+billboard = 1
+font_size = 72
+text = "目标"
+
+[node name="Lamp" type="OmniLight3D" parent="Target"]
+position = Vector3(0, 1.6, 0)
+omni_range = 2.5
+
+[node name="ExposureComponent" type="Node3D" parent="Target" node_paths=PackedStringArray("scope")]
+script = ExtResource("ExposureComponent")
+scope = NodePath("../..")
+
+[node name="Head" type="Area3D" parent="Target/ExposureComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("VisualSource")
+box_id = &"head"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Head"]
+shape = SubResource("small")
+
+[node name="Torso" type="Area3D" parent="Target/ExposureComponent"]
+position = Vector3(0, 1.1, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("VisualSource")
+box_id = &"torso"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Torso"]
+shape = SubResource("small")
+
+[node name="Breath" type="Area3D" parent="Target/ExposureComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("BreathSource")
+box_id = &"breath"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Breath"]
+shape = SubResource("small")
+
+[node name="Steps" type="Area3D" parent="Target/ExposureComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("SoundSource")
+box_id = &"steps"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Steps"]
+shape = SubResource("small")
+
+[node name="Lamp" type="Area3D" parent="Target/ExposureComponent" node_paths=PackedStringArray("lamp")]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("LightSource")
+box_id = &"lamp"
+lamp = NodePath("../../Lamp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target/ExposureComponent/Lamp"]
+shape = SubResource("small")
+
+[node name="A" type="Node3D" parent="."]
+position = Vector3(-1.4, 0, 4.7)
+[node name="Body" type="MeshInstance3D" parent="A"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("observer")
+[node name="Label" type="Label3D" parent="A"]
+position = Vector3(0, 2.2, 0)
+billboard = 1
+font_size = 72
+text = "A"
+
+[node name="PerceptionComponent" type="Node3D" parent="A" node_paths=PackedStringArray("scope")]
+script = ExtResource("PerceptionComponent")
+scope = NodePath("../..")
+initial_mode = ExtResource("patrol")
+
+[node name="Front" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("VisualDetector")
+box_id = &"front"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Front"]
+shape = SubResource("r5")
+
+[node name="Rear" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("VisualDetector")
+box_id = &"rear"
+range_m = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Rear"]
+shape = SubResource("r5")
+
+[node name="Nose" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("BreathDetector")
+box_id = &"nose"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Nose"]
+shape = SubResource("r8")
+
+[node name="Ears" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("SoundDetector")
+box_id = &"ears"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Ears"]
+shape = SubResource("r12")
+
+[node name="Ears2" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("SoundDetector")
+box_id = &"ears2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Ears2"]
+shape = SubResource("r12")
+
+[node name="Lamp" type="Area3D" parent="A/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("LightDetector")
+box_id = &"lamp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="A/PerceptionComponent/Lamp"]
+shape = SubResource("r12")
+
+[node name="B" type="Node3D" parent="."]
+position = Vector3(1.4, 0, 4.7)
+[node name="Body" type="MeshInstance3D" parent="B"]
+position = Vector3(0, 1, 0)
+mesh = SubResource("observer")
+[node name="Label" type="Label3D" parent="B"]
+position = Vector3(0, 2.2, 0)
+billboard = 1
+font_size = 72
+text = "B"
+
+[node name="PerceptionComponent" type="Node3D" parent="B" node_paths=PackedStringArray("scope")]
+script = ExtResource("PerceptionComponent")
+scope = NodePath("../..")
+initial_mode = ExtResource("patrol")
+
+[node name="Front" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("VisualDetector")
+box_id = &"front"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Front"]
+shape = SubResource("r12")
+
+[node name="Rear" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("VisualDetector")
+box_id = &"rear"
+range_m = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Rear"]
+shape = SubResource("r5")
+
+[node name="Nose" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("BreathDetector")
+box_id = &"nose"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Nose"]
+shape = SubResource("r8")
+
+[node name="Ears" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("SoundDetector")
+box_id = &"ears"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Ears"]
+shape = SubResource("r12")
+
+[node name="Ears2" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("SoundDetector")
+box_id = &"ears2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Ears2"]
+shape = SubResource("r12")
+
+[node name="Lamp" type="Area3D" parent="B/PerceptionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("LightDetector")
+box_id = &"lamp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="B/PerceptionComponent/Lamp"]
+shape = SubResource("r12")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="Status" type="Label" parent="Hud"]
+offset_left = 18.0
+offset_top = 12.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+
+[node name="Help" type="Label" parent="Hud"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -77.0
+offset_left = 18.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 16
