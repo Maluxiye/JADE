@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://3ll6834d4xpk"]
+
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-monster-perception.gd" id="receiver"]
+
+[sub_resource type="SphereShape3D" id="range"]
+radius = 12.0
+
+[node name="MonsterPerception" type="Area3D" unique_id=1901509566]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("receiver")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1364510610]
+shape = SubResource("range")

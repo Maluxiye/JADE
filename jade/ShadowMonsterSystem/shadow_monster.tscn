@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://diuk3do3t3elo"]
 
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-monster.gd" id="root"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-movement.gd" id="movement"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd" id="machine"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-patrol.gd" id="patrol"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-return.gd" id="return"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-track.gd" id="track"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack.gd" id="attack"]
-[ext_resource type="Script" path="res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd" id="area"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-perception-component.gd" id="senses"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="sense_visual"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-detector.gd" id="sense_breath"]
+[ext_resource type="Script" uid="uid://bd2lj3lahvmr6" path="res://ShadowMonsterSystem/Logic/B-shadow-attack-area.gd" id="area"]
+[ext_resource type="Script" uid="uid://dkjcfv6phn3ab" path="res://ShadowMonsterSystem/Logic/B-shadow-attack.gd" id="attack"]
+[ext_resource type="Script" uid="uid://tb835qjl0u3h" path="res://ShadowMonsterSystem/Logic/B-shadow-state-machine.gd" id="machine"]
+[ext_resource type="Script" uid="uid://d0jvcoby7qm3n" path="res://ShadowMonsterSystem/Logic/B-shadow-movement.gd" id="movement"]
+[ext_resource type="Script" uid="uid://csnla3lfpbdv1" path="res://ShadowMonsterSystem/Logic/B-shadow-patrol.gd" id="patrol"]
+[ext_resource type="Script" uid="uid://d2a74d15onics" path="res://ShadowMonsterSystem/Logic/B-shadow-return.gd" id="return"]
+[ext_resource type="Script" uid="uid://dkgln4drs41ec" path="res://ShadowMonsterSystem/Logic/B-shadow-monster.gd" id="root"]
+[ext_resource type="Script" uid="uid://bgyx6weyfcppi" path="res://DetectionSystem/Logic/B-perception-component.gd" id="senses"]
+[ext_resource type="Script" uid="uid://1qgqeyh52qkt" path="res://DetectionSystem/Logic/B-breath-detector.gd" id="sense_breath"]
+[ext_resource type="Script" uid="uid://dshjcplyqc655" path="res://DetectionSystem/Logic/B-visual-detector.gd" id="sense_visual"]
+[ext_resource type="Script" uid="uid://di2u1cjbbl44q" path="res://ShadowMonsterSystem/Logic/B-shadow-track.gd" id="track"]
 
 [sub_resource type="CapsuleShape3D" id="body"]
 radius = 0.35
@@ -27,9 +27,6 @@ material = SubResource("red")
 radius = 0.35
 height = 1.8
 
-[sub_resource type="SphereShape3D" id="strike"]
-radius = 1.5
-
 [sub_resource type="SphereShape3D" id="range_visual"]
 resource_local_to_scene = true
 radius = 8.0
@@ -38,77 +35,79 @@ radius = 8.0
 resource_local_to_scene = true
 radius = 8.0
 
-[node name="ShadowMonster" type="CharacterBody3D"]
+[sub_resource type="SphereShape3D" id="strike"]
+radius = 1.5
+
+[node name="ShadowMonster" type="CharacterBody3D" unique_id=424829469]
 process_physics_priority = 2
 script = ExtResource("root")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1613566044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("body")
 
-[node name="Model" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1176575678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("capsule")
 
-[node name="Perception" type="Node3D" parent="."]
-position = Vector3(0, 1.6, 0)
+[node name="Perception" type="Node3D" parent="." unique_id=1825434810]
 process_physics_priority = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 script = ExtResource("senses")
 
-[node name="VisualDetector" type="Area3D" parent="Perception"]
+[node name="VisualDetector" type="Area3D" parent="Perception" unique_id=1033993359]
 collision_layer = 0
 collision_mask = 128
 script = ExtResource("sense_visual")
-box_id = &"visual"
 range_m = 5.0
+box_id = &"visual"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/VisualDetector"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/VisualDetector" unique_id=350278904]
 shape = SubResource("range_visual")
 
-[node name="BreathDetector" type="Area3D" parent="Perception"]
+[node name="BreathDetector" type="Area3D" parent="Perception" unique_id=1879717718]
 collision_layer = 0
 collision_mask = 128
 script = ExtResource("sense_breath")
-box_id = &"breath"
 threshold = 0.11
+box_id = &"breath"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/BreathDetector"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Perception/BreathDetector" unique_id=1218402133]
 shape = SubResource("range_breath")
 
-[node name="Movement" type="NavigationAgent3D" parent="."]
+[node name="Movement" type="NavigationAgent3D" parent="." unique_id=285241838]
 path_desired_distance = 0.12
 target_desired_distance = 0.06
 radius = 0.35
 script = ExtResource("movement")
 
-[node name="StateMachine" type="Node3D" parent="."]
+[node name="StateMachine" type="Node3D" parent="." unique_id=854507589]
 script = ExtResource("machine")
 
-[node name="Patrol" type="Node3D" parent="StateMachine"]
+[node name="Patrol" type="Node3D" parent="StateMachine" unique_id=1755361620]
 script = ExtResource("patrol")
 
-[node name="Return" type="Node3D" parent="StateMachine"]
+[node name="Return" type="Node3D" parent="StateMachine" unique_id=396416116]
 script = ExtResource("return")
 
-[node name="BreathTrack" type="Node3D" parent="StateMachine"]
+[node name="BreathTrack" type="Node3D" parent="StateMachine" unique_id=764764419]
 script = ExtResource("track")
-lifetime_ms = 6000
 
-[node name="VisualTrack" type="Node3D" parent="StateMachine"]
+[node name="VisualTrack" type="Node3D" parent="StateMachine" unique_id=1949678702]
 script = ExtResource("track")
 lifetime_ms = 10000
 
-[node name="Attack" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("area")]
+[node name="Attack" type="Node3D" parent="StateMachine" unique_id=1580204442 node_paths=PackedStringArray("area")]
 script = ExtResource("attack")
 area = NodePath("../../AttackArea")
 
-[node name="AttackArea" type="Area3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="AttackArea" type="Area3D" parent="." unique_id=9245156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 collision_layer = 0
 collision_mask = 256
 monitoring = false
 monitorable = false
 script = ExtResource("area")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackArea" unique_id=2072214373]
 shape = SubResource("strike")

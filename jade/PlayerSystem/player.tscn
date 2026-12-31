@@ -7,7 +7,11 @@
 [ext_resource type="Script" uid="uid://dxait1rtit8ah" path="res://PlayerSystem/Logic/B-breath-hold.gd" id="BreathHold"]
 [ext_resource type="Script" uid="uid://d30sfyaky8s4y" path="res://PlayerSystem/Logic/B-camera-rig.gd" id="CameraRig"]
 [ext_resource type="Script" uid="uid://dkb0eef0vidty" path="res://PlayerSystem/Logic/B-player-control.gd" id="Control"]
-[ext_resource type="PackedScene" path="res://DetectionSystem/detection_component.tscn" id="detection"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-component.gd" id="component"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-source.gd" id="visual"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-source.gd" id="breath"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-source.gd" id="sound"]
+[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-source.gd" id="light"]
 [ext_resource type="Script" uid="uid://bfkk3mgywtp4o" path="res://PlayerSystem/Logic/B-footsteps.gd" id="Footsteps"]
 [ext_resource type="Script" uid="uid://bxjruun6nqbfg" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
 [ext_resource type="Shader" uid="uid://bwd2j7vfuyfow" path="res://PlayerSystem/hiding_mask.gdshader" id="mask_shader"]
@@ -35,6 +39,26 @@ bg_color = Color(0.47, 0.87, 0.63, 1)
 
 [sub_resource type="StyleBoxFlat" id="LungCapacity"]
 bg_color = Color(0.46, 0.78, 1, 1)
+
+[sub_resource type="SphereShape3D" id="Shape_HeadVisualSource"]
+resource_local_to_scene = true
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="Shape_TorsoVisualSource"]
+resource_local_to_scene = true
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="Shape_BreathSource"]
+resource_local_to_scene = true
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="Shape_SoundSource"]
+resource_local_to_scene = true
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="Shape_LightSource"]
+resource_local_to_scene = true
+radius = 0.2
 
 [node name="Player" type="CharacterBody3D" unique_id=209544776]
 script = ExtResource("1_player")
@@ -221,4 +245,60 @@ horizontal_alignment = 1
 [node name="Backpack" type="Node" parent="." unique_id=1640740721]
 script = ExtResource("bag")
 
-[node name="DetectionComponent" parent="." unique_id=374723402 instance=ExtResource("detection")]
+[node name="DetectionComponent" type="Node3D" parent="." unique_id=374723402]
+script = ExtResource("component")
+
+[node name="HeadVisualSource" type="Area3D" parent="DetectionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("visual")
+box_id = &"head"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent/HeadVisualSource"]
+shape = SubResource("Shape_HeadVisualSource")
+
+[node name="TorsoVisualSource" type="Area3D" parent="DetectionComponent"]
+position = Vector3(0, 0.9, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("visual")
+box_id = &"torso"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent/TorsoVisualSource"]
+shape = SubResource("Shape_TorsoVisualSource")
+
+[node name="BreathSource" type="Area3D" parent="DetectionComponent"]
+position = Vector3(0, 1.6, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("breath")
+box_id = &"breath"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent/BreathSource"]
+shape = SubResource("Shape_BreathSource")
+
+[node name="SoundSource" type="Area3D" parent="DetectionComponent"]
+position = Vector3(0, 0, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("sound")
+box_id = &"steps"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent/SoundSource"]
+shape = SubResource("Shape_SoundSource")
+
+[node name="LightSource" type="Area3D" parent="DetectionComponent"]
+position = Vector3(0, 1, 0)
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("light")
+box_id = &"lamp"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent/LightSource"]
+shape = SubResource("Shape_LightSource")

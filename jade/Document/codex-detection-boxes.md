@@ -2,7 +2,7 @@
 
 当任务涉及“谁能被发现、谁能发现目标、如何临时屏蔽线索”时，先查本页。玩家、隐藏点、固定观察者和影子怪物均使用统一的判定与感知接口。
 
-实际接入可参考 [玩家判定组件](../DetectionSystem/detection_component.tscn)、[隐藏点凭证](../PlayerSystem/Logic/B-hiding-spot.gd)、[影子怪物](../ShadowMonsterSystem/shadow_monster.tscn) 和 [固定观察者的调查记忆](../DetectionSystem/Logic/B-monster-ai.gd)。玩家头部和躯干分别为 head、torso，屏息只作用于 breath。影子怪物只接收 visual 和 breath。
+实际接入可参考 [玩家判定组件](../PlayerSystem/player.tscn)、[隐藏点凭证](../PlayerSystem/Logic/B-hiding-spot.gd)、[影子怪物](../ShadowMonsterSystem/shadow_monster.tscn) 和 [固定观察者的调查记忆](../DetectionSystem/Logic/B-monster-ai.gd)。玩家头部和躯干分别为 head、torso，屏息只作用于 breath。影子怪物只接收 visual 和 breath。
 
 ## 1. 先确定改动落在哪一侧
 
@@ -19,6 +19,10 @@
 接入前按 [AGENTS.MD](../AGENTS.MD) 和 [CODETREE.md](CODETREE.md) 定位脚本，再检查实际场景、导出引用、信号连接和调用方。新建或移动脚本时遵循 [脚本规范](script-guidelines.md) 并同步索引。仅接入已有通道时，优先复用下列脚本。
 
 ## 2. 组装场景
+
+在角色场景中直接创建组件、盒子及其碰撞节点，按需挂载通用脚本。让设计者打开角色场景就能展开、增删和调整盒子。每个 CollisionShape3D 使用独立的形状资源，避免编辑一个部位时连带改变其他部位。
+
+玩家的 DetectionComponent 下有 HeadVisualSource、TorsoVisualSource、BreathSource、SoundSource 和 LightSource，对应 ID 依次为 head、torso、breath、steps 和 lamp。修改节点显示名称时保留这些 ID，脚步和灯光绑定依赖它们。
 
 参考 [可运行示例](../DetectionSystem/box_lab.tscn) 和 [编辑器组装说明](detection-boxes.md)。示例中的 A、B、Target 和按键驱动只用于验收，业务场景无需依赖测试台。
 

@@ -1,69 +1,68 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ca0vjkxk5pyp6"]
 
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-detection-component.gd" id="component"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-visual-source.gd" id="visual"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-breath-source.gd" id="breath"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-sound-source.gd" id="sound"]
-[ext_resource type="Script" path="res://DetectionSystem/Logic/B-light-source.gd" id="light"]
+[ext_resource type="Script" uid="uid://dwyyyq2p0vr2v" path="res://DetectionSystem/Logic/B-breath-source.gd" id="breath"]
+[ext_resource type="Script" uid="uid://cxuet68i00j1e" path="res://DetectionSystem/Logic/B-detection-component.gd" id="component"]
+[ext_resource type="Script" uid="uid://rlb4cgsv3bw8" path="res://DetectionSystem/Logic/B-light-source.gd" id="light"]
+[ext_resource type="Script" uid="uid://bgyfcq1v2bog" path="res://DetectionSystem/Logic/B-sound-source.gd" id="sound"]
+[ext_resource type="Script" uid="uid://bknhry70mycji" path="res://DetectionSystem/Logic/B-visual-source.gd" id="visual"]
 
 [sub_resource type="SphereShape3D" id="small"]
 resource_local_to_scene = true
 radius = 0.2
 
-[node name="DetectionComponent" type="Node3D"]
+[node name="DetectionComponent" type="Node3D" unique_id=740759038]
 script = ExtResource("component")
 
-[node name="Head" type="Area3D" parent="."]
-position = Vector3(0, 1.6, 0)
+[node name="Head" type="Area3D" parent="." unique_id=1028950720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
 monitoring = false
 script = ExtResource("visual")
 box_id = &"head"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Head"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head" unique_id=1001523522]
 shape = SubResource("small")
 
-[node name="Torso" type="Area3D" parent="."]
-position = Vector3(0, 0.9, 0)
+[node name="Torso" type="Area3D" parent="." unique_id=956470332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 collision_layer = 128
 collision_mask = 0
 monitoring = false
 script = ExtResource("visual")
 box_id = &"torso"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Torso"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Torso" unique_id=319913915]
 shape = SubResource("small")
 
-[node name="BreathArea" type="Area3D" parent="."]
-position = Vector3(0, 1.6, 0)
+[node name="BreathArea" type="Area3D" parent="." unique_id=252699362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 collision_layer = 128
 collision_mask = 0
 monitoring = false
 script = ExtResource("breath")
 box_id = &"breath"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BreathArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BreathArea" unique_id=891174817]
 shape = SubResource("small")
 
-[node name="SoundArea" type="Area3D" parent="."]
-position = Vector3(0, 0, 0)
+[node name="SoundArea" type="Area3D" parent="." unique_id=1776563170]
 collision_layer = 128
 collision_mask = 0
 monitoring = false
 script = ExtResource("sound")
 box_id = &"steps"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SoundArea" unique_id=806714753]
 shape = SubResource("small")
 
-[node name="LightArea" type="Area3D" parent="."]
-position = Vector3(0, 1, 0)
+[node name="LightArea" type="Area3D" parent="." unique_id=473923981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_layer = 128
 collision_mask = 0
 monitoring = false
 script = ExtResource("light")
 box_id = &"lamp"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LightArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightArea" unique_id=2118467652]
 shape = SubResource("small")
