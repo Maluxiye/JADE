@@ -1,0 +1,896 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram name="01 系统总体架构" id="jade01">
+    <mxGraphModel grid="0" page="1" pageWidth="1260" background="#ffffff" math="0" shadow="0" pageHeight="1312">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;01 系统总体架构&lt;/b&gt;　　左侧提供线索，右侧独立感知。同一对象可挂任一组件或同时挂载两者。" style="text;align=left;fontSize=17;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="14" width="1172" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent" value="&lt;b&gt;DetectionComponent　判定组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 管理本对象可被检测的部位和声源&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="76" width="484" height="344" as="geometry">
+            <mxRectangle x="44" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DetectionComponent0_0" value="+ actor_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 所属对象的实例 ID，用于排除自身&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent0_1" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent0_2" value="- areas: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本对象的判定盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_0" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_1" value="+ active_areas(type: StringName): Array[DetectionArea]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按类型查询当前可用的判定盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent" value="&lt;b&gt;PerceptionComponent　感知组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 仅保存本观察者的运行状态与感知结果&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="76" width="484" height="344" as="geometry">
+            <mxRectangle x="732" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionComponent0_0" value="+ actor_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 所属对象的实例 ID，用于排除自身&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_1" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_2" value="- detectors: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本观察者的感知盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_0" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_1" value="+ scan(now: float): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每个物理帧重算持续线索，静止时也检查&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea" value="&lt;b&gt;DetectionArea　判定盒基类&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Area3D · 为一种通道提供检测位置与强度&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="528" width="484" height="344" as="geometry">
+            <mxRectangle x="44" y="528" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DetectionArea0_0" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 组件内唯一的盒子标识，允许多个同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 固定通道，由具体子类指定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_2" value="+ shape: CollisionShape3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立的碰撞形状，修改尺寸前复制共享资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_0" value="+ is_active(): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查当前开关、抑制效果与场景有效性&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_1" value="+ effective_strength(): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 返回应用所有倍率后的非负输出强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector" value="&lt;b&gt;PerceptionDetector　感知盒基类&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Area3D · 按通道执行空间与强度检查&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="528" width="484" height="344" as="geometry">
+            <mxRectangle x="732" y="528" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionDetector0_0" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 组件内唯一的盒子标识，允许多个同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 固定通道，由具体子类指定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_2" value="+ shape: CollisionShape3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立的碰撞形状，修改尺寸前复制共享资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_0" value="+ is_active(): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查当前开关、抑制效果与场景有效性&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_1" value="+ evaluate(area: DetectionArea): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 评估同类持续线索，未达条件返回空&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="独立管理 0..* 个判定盒" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="DetectionComponent" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="独立管理 0..* 个感知盒" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="先按物理层筛选&lt;br&gt;再匹配同类型并排除自身" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionDetector" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent" value="&lt;b&gt;SoundEvent　声音事件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 仅在发声时生成的只读快照&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="978" width="484" height="290" as="geometry">
+            <mxRectangle x="44" y="978" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundEvent0_0" value="+ event_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 区分每一次真实发声&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_1" value="+ position: Vector3&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时的世界坐标&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_2" value="+ timestamp: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时刻，单位为秒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent1_0" value="&lt;span style=&quot;font-size:14px&quot;&gt;//  仅承载数据，发声后不再修改&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult" value="&lt;b&gt;SenseResult　感知结果&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 记录本观察者实际接收到的线索&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="978" width="484" height="290" as="geometry">
+            <mxRectangle x="732" y="978" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SenseResult0_0" value="+ target_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 提供线索的对象实例 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 线索所属通道&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_2" value="+ source_box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 提供该线索的判定盒 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult1_0" value="&lt;span style=&quot;font-size:14px&quot;&gt;//  只读快照，完整字段见第 5 页&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="声音判定盒在发声时创建" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="DetectionArea" target="SoundEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" value="通过检测后生成候选结果" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionDetector" target="SenseResult">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e48" value="听觉命中时保留&lt;br&gt;原事件编号与发生时刻" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SoundEvent" target="SenseResult">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 判定组件与判定盒" id="jade02">
+    <mxGraphModel grid="0" page="1" pageWidth="1948" background="#ffffff" math="0" shadow="0" pageHeight="1398">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;02 判定组件与判定盒&lt;/b&gt;　　实心菱形表示组件拥有子节点，空心三角指向基类。属性与方法前的 + 表示公开，− 表示私有。带 «signal» 的成员为通知。" style="text;align=left;fontSize=17;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="14" width="1860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent" value="&lt;b&gt;DetectionComponent　判定组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Node3D · 自动登记和移除直属盒子，拒绝重复 ID&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="76" width="484" height="452" as="geometry">
+            <mxRectangle x="732" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DetectionComponent0_0" value="+ actor_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 所属对象的实例 ID，用于排除自身&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent0_1" value="- areas: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本对象的判定盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent0_2" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_0" value="+ active_areas(type: StringName): Array[DetectionArea]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按类型返回所有有效部位或声源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_1" value="+ publish(event: SoundEvent): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 同步转发当前发声，退出场景时注销连接&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_2" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="340" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_3" value="«signal» mode_changed(old: StringName, now: StringName)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 模式实际改变且开关更新后，通知前后模式名&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea" value="&lt;b&gt;DetectionArea　判定盒基类&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Area3D · 各子类固定通道，形状资源按实例隔离&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="632" width="484" height="722" as="geometry">
+            <mxRectangle x="732" y="632" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DetectionArea0_0" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 组件内唯一的盒子标识，允许多个同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 固定通道，由具体子类指定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_2" value="+ shape: CollisionShape3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立的碰撞形状，修改尺寸前复制共享资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_3" value="+ source: Node3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 定位身体部位、呼吸点、声源或发光点&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_4" value="+ base_strength: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 未应用效果前的非负基础强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="284" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_5" value="+ actor_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 提供线索的对象实例 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="338" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea0_6" value="+ controller: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 读取所属组件独立维护的开关和倍率&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="392" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="446" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_0" value="+ is_active(): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查当前开关、抑制效果与场景有效性&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="448" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_1" value="+ effective_strength(): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 返回应用所有倍率后的非负输出强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="502" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_2" value="+ points(): Array[Vector3]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 给出当前可用的世界采样点，声音不参与轮询&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="556" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_3" value="+ channel_power(): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 返回子类提供的原始强度，供倍率计算&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="610" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionArea1_4" value="+ origin(): Vector3&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 将来源位置转换为世界坐标&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionArea">
+          <mxGeometry x="0" y="664" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="管理 0..* 个盒子，按 ID 或类型控制" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="DetectionComponent" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualArea" value="&lt;b&gt;VisualArea　视觉判定盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// visual · 按身体部位独立暴露&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="632" width="484" height="182" as="geometry">
+            <mxRectangle x="44" y="632" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VisualArea0_0" value="+ samples: Array[Node3D]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 随部位移动的采样点，如头部和肩部&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualArea">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualArea1_0" value="+ points(): Array[Vector3]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 返回有效采样点，未配置时取部位原点&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualArea">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="继承通用能力&lt;br&gt;视觉通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.1260387811634349;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="VisualArea" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathArea" value="&lt;b&gt;BreathArea　气息判定盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// breath · 每个呼吸点分别提供气息&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="632" width="484" height="182" as="geometry">
+            <mxRectangle x="1420" y="632" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BreathArea0_0" value="+ breathing: bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 当前部位是否正在呼吸&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathArea">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathArea1_0" value="+ channel_power(): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 停止呼吸时为零，否则取基础强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathArea">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" value="继承通用能力&lt;br&gt;气息通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.1260387811634349;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="BreathArea" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea" value="&lt;b&gt;SoundArea　声音判定盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// sound · 脚步、落地等动作逐次触发&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="1118" width="484" height="236" as="geometry">
+            <mxRectangle x="44" y="1118" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundArea0_0" value="+ gain: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 事件强度系数，独立于音频播放音量&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea1_0" value="+ emit_sound(power: float): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 由发声动作调用，静音时直接丢弃&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea1_1" value="«signal» emitted(event: SoundEvent)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 传出带全局唯一编号的发声快照&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e42" value="继承通用能力&lt;br&gt;声音通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.8365650969529086;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SoundArea" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LightArea" value="&lt;b&gt;LightArea　光源判定盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// light · 跟随灯具的位置和开关&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="1172" width="484" height="182" as="geometry">
+            <mxRectangle x="1420" y="1172" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LightArea0_0" value="+ lamp: Light3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 读取发光位置、可见性与当前亮度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="LightArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightArea">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="LightArea1_0" value="+ channel_power(): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 使用当前亮度，熄灭、移除或零亮度时返回零&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightArea">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" value="继承通用能力&lt;br&gt;光源通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.8739612188365651;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="LightArea" target="DetectionArea">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 感知组件与感知盒" id="jade03">
+    <mxGraphModel grid="0" page="1" pageWidth="1948" background="#ffffff" math="0" shadow="0" pageHeight="1452">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;03 感知组件与感知盒&lt;/b&gt;　　实心菱形表示组件拥有子节点，空心三角指向基类。属性与方法前的 + 表示公开，− 表示私有。带 «signal» 的成员为通知。" style="text;align=left;fontSize=17;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="14" width="1860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent" value="&lt;b&gt;PerceptionComponent　感知组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Node3D · 自动登记和移除直属盒子，拒绝重复 ID&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="76" width="484" height="506" as="geometry">
+            <mxRectangle x="732" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionComponent0_0" value="+ actor_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 所属对象的实例 ID，用于排除自身&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_1" value="- detectors: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本观察者的感知盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_2" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_0" value="+ scan(now: float): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每个物理帧重算持续线索，静止时也检查&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_1" value="+ current(target_id: int, type: StringName): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 查询当前持续线索，失效返回空，不延长追踪&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_2" value="+ targets(type: StringName): Array[int]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按通道查询当前目标，按对象去重&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="340" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_3" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_4" value="«signal» mode_changed(old: StringName, now: StringName)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 模式实际改变且开关更新后，通知前后模式名&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="448" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector" value="&lt;b&gt;PerceptionDetector　感知盒基类&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Area3D · 各子类固定通道，形状资源按实例隔离&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="686" width="484" height="722" as="geometry">
+            <mxRectangle x="732" y="686" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionDetector0_0" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 组件内唯一的盒子标识，允许多个同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 固定通道，由具体子类指定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_2" value="+ shape: CollisionShape3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立的碰撞形状，修改尺寸前复制共享资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_3" value="+ origin: Node3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检测原点与朝向，随观察者移动&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_4" value="+ range_m: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 硬性最大距离，单位为米&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="284" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_5" value="+ threshold: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 通过判定所需的最低接收强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="338" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_6" value="+ sensitivity: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 基础灵敏度，叠加效果后不得小于零&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="392" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="446" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_0" value="+ is_active(): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查当前开关、抑制效果与场景有效性&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="448" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_1" value="+ evaluate(area: DetectionArea): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 评估同类持续线索，未达条件返回空&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="502" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_2" value="+ in_range(point: Vector3): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查世界坐标是否在有效形状和距离内&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="556" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_3" value="+ receive(power: float, attenuation: float): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 源强度乘有效灵敏度与传播系数&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="610" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_4" value="+ accepts(value: float): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 仅接受大于零且达到阈值的接收强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="664" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="管理 0..* 个盒子，按 ID 或类型控制" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualDetector" value="&lt;b&gt;VisualDetector　视觉感知盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// visual · 任一合格采样点可见即可确认&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="686" width="484" height="236" as="geometry">
+            <mxRectangle x="44" y="686" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="VisualDetector0_0" value="+ fov_deg: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 水平视角，单位为度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualDetector0_1" value="+ block_mask: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 视线射线使用的遮挡层&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualDetector">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="VisualDetector1_0" value="+ visible(point: Vector3): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查距离、视角和视线遮挡&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="VisualDetector">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="继承通用能力&lt;br&gt;视觉通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.1634349030470914;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="VisualDetector" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathDetector" value="&lt;b&gt;BreathDetector　气息感知盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// breath · 按呼吸点距离衰减&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="686" width="484" height="236" as="geometry">
+            <mxRectangle x="1420" y="686" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BreathDetector0_0" value="+ omnidirectional: bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 开启后忽略朝向&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathDetector0_1" value="+ fov_deg: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 定向感知时使用的视角&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathDetector">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="BreathDetector1_0" value="+ attenuation(distance: float): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按距离计算传播系数，例如 1 / (1 + 距离)&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BreathDetector">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" value="继承通用能力&lt;br&gt;气息通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.1634349030470914;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="BreathDetector" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundDetector" value="&lt;b&gt;SoundDetector　声音感知盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// sound · 仅在发声时检查听者位置与有效条件&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="1226" width="484" height="182" as="geometry">
+            <mxRectangle x="44" y="1226" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundDetector0_0" value="+ falloff: Curve&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按距离比例读取声音传播系数&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundDetector">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundDetector1_0" value="+ hear(event: SoundEvent): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 同步核验范围和阈值，返回命中或空&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundDetector">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e44" value="继承通用能力&lt;br&gt;声音通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.8739612188365651;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SoundDetector" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LightDetector" value="&lt;b&gt;LightDetector　光源感知盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// light · 根据实际发光点判断可见性&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="1172" width="484" height="236" as="geometry">
+            <mxRectangle x="1420" y="1172" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="LightDetector0_0" value="+ fov_deg: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 可接收灯光的视角&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="LightDetector0_1" value="+ block_mask: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检测光源遮挡的物理层，零表示忽略&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="LightDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightDetector">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="LightDetector1_0" value="+ visible(point: Vector3): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查范围、朝向与遮挡，再交由基类判断强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="LightDetector">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" value="继承通用能力&lt;br&gt;光源通道专用" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=block;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.8365650969529086;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="LightDetector" target="PerceptionDetector">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="04 模式、抑制与强度管理" id="jade04">
+    <mxGraphModel grid="0" page="1" pageWidth="1948" background="#ffffff" math="0" shadow="0" pageHeight="1194">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;04 模式、抑制与强度管理&lt;/b&gt;　　模式资源只读共享。每个组件持有独立控制器，应用新模式时保留仍生效的效果。" style="text;align=left;fontSize=17;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="14" width="1860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent" value="&lt;b&gt;DetectionComponent　判定组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 控制本对象的判定盒&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="76" width="484" height="236" as="geometry">
+            <mxRectangle x="44" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="DetectionComponent0_0" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent0_1" value="- areas: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本对象的判定盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="DetectionComponent1_0" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="DetectionComponent">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent" value="&lt;b&gt;PerceptionComponent　感知组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 控制本对象的感知盒&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="76" width="484" height="236" as="geometry">
+            <mxRectangle x="1420" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionComponent0_0" value="- control: BoxController&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本组件独有的开关、模式与效果记录&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_1" value="- detectors: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按盒子 ID 登记本观察者的感知盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_0" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ModeProfile" value="&lt;b&gt;ModeProfile　模式配置&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// Resource · 保存为 .tres，可跨实例复用&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="76" width="484" height="236" as="geometry">
+            <mxRectangle x="732" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ModeProfile0_0" value="+ mode_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 模式名称，如潜行或警戒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="ModeProfile">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ModeProfile0_1" value="+ enabled_ids: Array[StringName]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 切换模式后基础开关为开的盒子 ID 集合&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="ModeProfile">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ModeProfile-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="ModeProfile">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="ModeProfile1_0" value="+ includes(id: StringName): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 查询指定盒子是否列入此模式&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="ModeProfile">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="引用判定模式&lt;br&gt;如站立、潜行" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="DetectionComponent" target="ModeProfile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="引用感知模式&lt;br&gt;如巡逻、警戒" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="ModeProfile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController" value="&lt;b&gt;BoxController　盒子控制器&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每个组件各持一份，统一计算开关和倍率&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="428" width="484" height="722" as="geometry">
+            <mxRectangle x="732" y="428" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BoxController0_0" value="- profile: ModeProfile&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 当前模式，只读取预设，不写回资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController0_1" value="- switches: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每个盒子当前的基础开关&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController0_2" value="- effects: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按唯一令牌保存所有有效效果&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController0_3" value="- stopped: bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 显式停用整个组件，优先于模式和增益&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="284" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_0" value="+ set_mode(profile: ModeProfile): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 一次更新整组基础开关，重复请求同一模式无效&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_1" value="+ set_box(id: StringName, on: bool): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 修改单个盒子的基础开关&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="340" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_2" value="+ set_type(type: StringName, on: bool): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 批量修改当前同类型盒子的基础开关&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_3" value="+ set_stopped(value: bool): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 暂停或恢复组件，不覆盖基础开关&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="448" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_4" value="+ apply(effect: BoxEffect): int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 登记效果并返回本实例唯一令牌&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="502" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_5" value="+ release(token: int): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 仅撤销对应效果，重复释放无副作用&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="556" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_6" value="+ enabled(id: StringName, type: StringName): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查基础开关、组件停用及所有匹配抑制&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="610" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxController1_7" value="+ factor(id: StringName, type: StringName): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 相乘所有匹配倍率，不突破范围和遮挡限制&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxController">
+          <mxGeometry x="0" y="664" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="读取预设，原子更新基础开关" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="BoxController" target="ModeProfile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="独占一个控制器" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0;entryY=0.11;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="DetectionComponent" target="BoxController">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="286.0" y="507.42" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e36" value="独占一个控制器" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=1;entryY=0.11;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="BoxController">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1662.0" y="507.42" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BoxEffect" value="&lt;b&gt;BoxEffect　运行时效果&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 多个来源可叠加，撤销后按最新状态重算&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="608" width="484" height="452" as="geometry">
+            <mxRectangle x="44" y="608" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="BoxEffect0_0" value="+ token: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 用于单独撤销本次效果的令牌&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect0_1" value="+ issuer: Node&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 效果来源，离场时自动清理&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect0_2" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 限定单盒，留空时由通道决定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect0_3" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 限定通道，两项均空时影响整个组件&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect0_4" value="+ suppress: bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 启用时强制抑制，不被增益抵消&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="284" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect0_5" value="+ multiplier: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 非负倍率，零表示无输出，1 不变，大于 1 增强&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="338" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="392" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxEffect1_0" value="+ matches(id: StringName, channel: StringName): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按 ID 和通道匹配，也覆盖新注册的同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="BoxEffect">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e46" value="持有 0..* 个效果&lt;br&gt;按令牌独立释放" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.5623268698060941;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="BoxController" target="BoxEffect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule" value="&lt;b&gt;StrengthRule　强度计算规则&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 无状态计算，适用于四种通道&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="608" width="484" height="344" as="geometry">
+            <mxRectangle x="1420" y="608" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="StrengthRule0_0" value="&lt;span style=&quot;font-size:14px&quot;&gt;//  不保存对象或场景的运行状态&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule1_0" value="+ source(base: float, factor: float): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 基础源强度乘判定侧倍率，最小为零&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule1_1" value="+ sensitivity(base: float, factor: float): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 基础灵敏度乘感知侧倍率，最小为零&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule1_2" value="+ received(s: float, l: float, a: float): float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 源强度 s × 灵敏度 l × 传播系数 a&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="StrengthRule1_3" value="+ passes(value: float, threshold: float): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 通过空间检查后，要求接收值为正且不低于阈值&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="StrengthRule">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e54" value="提供当前倍率&lt;br&gt;用于两侧强度计算" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=1;exitY=0.48753462603878117;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="BoxController" target="StrengthRule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="05 感知结果与事件传递" id="jade05">
+    <mxGraphModel grid="0" page="1" pageWidth="1948" background="#ffffff" math="0" shadow="0" pageHeight="1296">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;05 感知结果与事件传递&lt;/b&gt;　　左侧为持续线索，右侧为瞬时发声。先提交完整结果再通知外部，目标优先级、记忆和行为由外部系统决定。" style="text;align=left;fontSize=17;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="14" width="1860" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache" value="&lt;b&gt;SenseCache　持续结果表&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每位观察者独有，逐物理帧替换&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="76" width="484" height="398" as="geometry">
+            <mxRectangle x="44" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SenseCache0_0" value="- confirmed: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按目标 ID 和类型保存已提交的结果&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache0_1" value="- pending: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 本轮所有有效候选，提交前不覆盖旧结果&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache1_0" value="+ offer(result: SenseResult): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 收集候选，优先保留接收强度最高的一组&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache1_1" value="+ commit(): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 同强度先沿用原匹配，再按稳定盒子 ID 排序&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache1_2" value="+ current(target_id: int, type: StringName): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 查询当前持续线索，失效返回空，不延长追踪&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseCache1_3" value="+ targets(type: StringName): Array[int]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按通道查询当前目标，按对象去重&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseCache">
+          <mxGeometry x="0" y="340" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent" value="&lt;b&gt;PerceptionComponent　感知组件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 向外提供查询与通知，不保存历史轨迹&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="76" width="484" height="506" as="geometry">
+            <mxRectangle x="732" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionComponent0_0" value="- cache: SenseCache&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 当前对象的持续线索表&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent0_1" value="- hearing: SoundReceiver&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 当前对象的瞬时事件处理器&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_0" value="+ scan(now: float): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每个物理帧重算持续线索，静止时也检查&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_1" value="+ current(target_id: int, type: StringName): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 查询当前持续线索，失效返回空，不延长追踪&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_2" value="+ targets(type: StringName): Array[int]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按通道查询当前目标，按对象去重&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_3" value="«signal» detected(result: SenseResult)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 目标的该通道首次成立时通知，换眼不重复&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="340" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_4" value="«signal» lost(target_id: int, type: StringName)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 最后一组匹配消失后仅通知一次&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionComponent1_5" value="«signal» sensed_event(event: SenseResult)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 报告瞬时命中，不写入持续结果表&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionComponent">
+          <mxGeometry x="0" y="448" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver" value="&lt;b&gt;SoundReceiver　声音接收器&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 以一次同步发声为单位处理所有听觉盒&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="76" width="484" height="344" as="geometry">
+            <mxRectangle x="1420" y="76" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundReceiver0_0" value="- ears: Array[SoundDetector]&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 当前观察者已注册的听觉盒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver0_1" value="- in_flight: Dictionary&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 按事件 ID 记录本次分发，结束后清理&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="176" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver1_0" value="+ on_sound(event: SoundEvent): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 发声时检查全部听觉盒，不补发或延时重测&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver1_1" value="+ best(event: SoundEvent): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 同次发声只取最强命中，无命中时返回空&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundReceiver1_2" value="+ detach(): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 离场时断开监听并清理临时状态&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundReceiver">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="独立持有一份&lt;br&gt;提交后比较增减" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.45;entryX=1;entryY=0.5721105527638192;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="SenseCache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="独立持有一份&lt;br&gt;每次发声最多通知一次" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;startArrow=diamond;startFill=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5883720930232559;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="SoundReceiver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea" value="&lt;b&gt;SoundArea　声音判定盒&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 每次有效动作分配新事件 ID&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="464" width="484" height="236" as="geometry">
+            <mxRectangle x="1420" y="464" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundArea0_0" value="+ gain: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立于音量的事件强度系数&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="122" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea1_0" value="+ emit_sound(power: float): void&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 由发声动作调用，静音时直接丢弃&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="124" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundArea1_1" value="«signal» emitted(event: SoundEvent)&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 经判定组件同步分发给在场的观察者&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundArea">
+          <mxGeometry x="0" y="178" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="逐次分发，按发声时的听者条件判定" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SoundArea" target="SoundReceiver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult" value="&lt;b&gt;SenseResult　感知结果&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 持续与瞬时命中共用的只读快照&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="732" y="692" width="484" height="560" as="geometry">
+            <mxRectangle x="732" y="692" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SenseResult0_0" value="+ target_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 提供线索的对象实例 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 线索所属通道&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_2" value="+ source_box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 提供该线索的判定盒 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_3" value="+ detector_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 实际确认线索的感知盒 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_4" value="+ position: Vector3&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时的世界坐标&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="284" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_5" value="+ timestamp: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时刻，单位为秒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="338" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_6" value="+ strength: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 应用灵敏度与衰减后的接收强度&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="392" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult0_7" value="+ event_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 声音保留原始事件 ID，持续线索用零&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="446" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="500" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SenseResult1_0" value="&lt;span style=&quot;font-size:14px&quot;&gt;//  仅承载一次命中，不直接触发 AI 行为&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SenseResult">
+          <mxGeometry x="0" y="502" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" value="查询返回或通过信号传出" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionComponent" target="SenseResult">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent" value="&lt;b&gt;SoundEvent　声音事件&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 只记录发声瞬间的原始数据&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="800" width="484" height="452" as="geometry">
+            <mxRectangle x="1420" y="800" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SoundEvent0_0" value="+ event_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 跨声源唯一的正整数，连续脚步各自编号&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_1" value="+ source_id: int&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 发声对象的实例 ID&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_2" value="+ source_box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 发声盒 ID，用于区分同一对象的声源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_3" value="+ position: Vector3&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时的世界坐标&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="230" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_4" value="+ timestamp: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 采样或发声时刻，单位为秒&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="284" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent0_5" value="+ power: float&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 发声时的有效源强度，尚未进行传播衰减&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="338" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="392" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="SoundEvent1_0" value="&lt;span style=&quot;font-size:14px&quot;&gt;//  发声时冻结，听者移动后不回算&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="SoundEvent">
+          <mxGeometry x="0" y="394" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e57" value="创建一次发声快照" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SoundArea" target="SoundEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e58" value="声音命中复制原始&lt;br&gt;编号、位置与时刻" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=1;exitY=0.7;entryX=0;entryY=0.6283185840707964;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="SenseResult" target="SoundEvent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector" value="&lt;b&gt;PerceptionDetector　感知盒基类&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 持续检测由视觉、气息、光源子类执行&lt;/span&gt;" style="swimlane;startSize=64;horizontal=1;collapsible=1;align=center;fontSize=17;fillColor=#ffffff;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="44" y="692" width="484" height="344" as="geometry">
+            <mxRectangle x="44" y="692" width="484" height="64" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PerceptionDetector0_0" value="+ box_id: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 组件内唯一的盒子标识，允许多个同类盒子&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="68" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_1" value="+ type: StringName&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 固定通道，由具体子类指定&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="122" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector0_2" value="+ shape: CollisionShape3D&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 独立的碰撞形状，修改尺寸前复制共享资源&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="176" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector-line" value="" style="shape=line;strokeColor=#000000;resizable=0;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="230" width="484" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_0" value="+ evaluate(area: DetectionArea): SenseResult&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 评估同类持续线索，未达条件返回空&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="232" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="PerceptionDetector1_1" value="+ is_active(): bool&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;// 检查当前开关、抑制效果与场景有效性&lt;/span&gt;" style="text;strokeColor=none;fillColor=none;align=left;spacingLeft=12;fontSize=15;html=1;verticalAlign=middle;fontFamily=Microsoft YaHei;fontColor=#000000;" vertex="1" parent="PerceptionDetector">
+          <mxGeometry x="0" y="286" width="484" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e66" value="由组件逐帧提交有效候选" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionDetector" target="SenseCache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e67" value="每组有效匹配&lt;br&gt;生成一份候选" style="edgeStyle=none;rounded=0;html=1;fontFamily=Microsoft YaHei;fontSize=14;strokeColor=#000000;fontColor=#000000;labelBackgroundColor=#ffffff;strokeWidth=1.4;endSize=13;startSize=12;endArrow=open;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.30714285714285716;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="PerceptionDetector" target="SenseResult">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
