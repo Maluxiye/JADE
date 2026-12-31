@@ -6,10 +6,6 @@
 class_name BMovement
 extends Node
 
-## 步行速度，单位为米每秒。
-@export_range(0.1, 20.0, 0.1, "or_greater") var walk_speed := 4.0
-## 奔跑速度，单位为米每秒。
-@export_range(0.1, 20.0, 0.1, "or_greater") var run_speed := 6.0
 ## 主动移动的非负速度倍率。
 @export_range(0.0, 3.0, 0.05, "or_greater") var speed_scale := 1.0
 ## 外部系统持续施加的世界速度，单位为米每秒，结束时由来源归零。
@@ -22,15 +18,9 @@ var _reset_pending := true
 @onready var body: CharacterBody3D = get_parent()
 
 
-func step(delta: float, intent: BPlayerIntent, mode: BMovementStateMachine.Mode) -> BMotionResult:
+func step(delta: float, intent: BPlayerIntent, speed: float) -> BMotionResult:
 	# 开始移动前的地面状态。
 	var was_grounded := body.is_on_floor() and not _reset_pending
-	# 当前模式允许的水平速度，单位为米每秒。
-	var speed := walk_speed
-	if mode == BMovementStateMachine.Mode.IDLE:
-		speed = 0.0
-	elif mode == BMovementStateMachine.Mode.RUN:
-		speed = run_speed
 	# 主动速度不包含平台和外部位移。
 	var active := body.global_basis * Vector3(intent.direction.x, 0.0, intent.direction.y)
 	active *= speed * maxf(speed_scale, 0.0)

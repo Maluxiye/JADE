@@ -12,6 +12,18 @@
 
 例如，修改宝箱取物后，在左侧普通宝箱取一件物品，确认宝箱减一、背包增一。切换到高价值宝箱再返回，确认两个容器库存独立。若改动涉及跨房间保存，再开门换房并核对背包。
 
+## 玩家移动状态
+
+打开 [player.tscn](../PlayerSystem/player.tscn)，展开 `MovementStateMachine`。在 `Walk` 和 `Run` 上分别调整 `speed`（米/秒）、`bob_height`（米，零关闭）及 `bob_distance`（每周期米数）。默认走跑速度为 4、6，幅度为 0.03、0.035，周期均为 1.6 米。
+
+在白盒按 F6，从远程场景树观察。静止时只有 `Idle` 激活，按 W 进入 `Walk`，加按 Shift 进入 `Run`，松开方向键回到 `Idle`。持续顶墙时主动步距归零，镜头起伏停止。可在状态下挂粒子，或连接 `entered`、`exited` 验证切换。
+
+从仓库根目录执行以下命令，确认输出 `MOVEMENT NODES PASS`。无窗口测试直接提交移动意图，检查走跑起伏、节点启停、信号顺序和奔跑中开门换房复位。
+
+```powershell
+& 'E:\godot4.7\Godot_v4.7.2-stable_win64_console.exe' --headless --path .\jade res://Whitebox.tscn --fixed-fps 60 --quit-after 120 -- --check-movement
+```
+
 ## 启动与编辑
 
 - **运行测试**　用 Godot 4.7 打开 `jade/project.godot`，打开 [`res://Whitebox.tscn`](../Whitebox.tscn) 后按 **F6**。**F5** 仍启动正式场景 [World.tscn](../World.tscn)。

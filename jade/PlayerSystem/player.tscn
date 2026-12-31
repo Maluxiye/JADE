@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bxjruun6nqbfg" path="res://PlayerSystem/Logic/B-player-input.gd" id="Input"]
 [ext_resource type="Shader" uid="uid://bwd2j7vfuyfow" path="res://PlayerSystem/hiding_mask.gdshader" id="mask_shader"]
 [ext_resource type="Script" uid="uid://brs2whh4h23pl" path="res://PlayerSystem/Logic/B-movement.gd" id="Movement"]
+[ext_resource type="Script" path="res://PlayerSystem/Logic/B-movement-state.gd" id="MovementState"]
 [ext_resource type="Script" uid="uid://cvrop5ff8etgd" path="res://PlayerSystem/Logic/B-movement-state-machine.gd" id="MovementStateMachine"]
 [ext_resource type="Script" uid="uid://li7uxanwh0c3" path="res://PlayerSystem/Logic/B-player-hud.gd" id="PlayerHUD"]
 [ext_resource type="Script" uid="uid://x8pcmrua6ms3" path="res://PlayerSystem/Logic/B-player-reserve.gd" id="Reserve"]
@@ -83,8 +84,21 @@ script = ExtResource("Input")
 script = ExtResource("Control")
 hiding_rules = SubResource("Resource_quax1")
 
-[node name="MovementStateMachine" type="Node" parent="." unique_id=1793533079]
+[node name="MovementStateMachine" type="Node3D" parent="." unique_id=1793533079]
 script = ExtResource("MovementStateMachine")
+
+[node name="Idle" type="Node3D" parent="MovementStateMachine"]
+script = ExtResource("MovementState")
+
+[node name="Walk" type="Node3D" parent="MovementStateMachine"]
+script = ExtResource("MovementState")
+speed = 4.0
+bob_height = 0.03
+
+[node name="Run" type="Node3D" parent="MovementStateMachine"]
+script = ExtResource("MovementState")
+speed = 6.0
+bob_height = 0.035
 
 [node name="Movement" type="Node" parent="." unique_id=1589634471]
 script = ExtResource("Movement")
@@ -95,7 +109,6 @@ script = ExtResource("Footsteps")
 [node name="CameraRig" type="Node3D" parent="." unique_id=750006540]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 script = ExtResource("CameraRig")
-walk_bob_height = 0.03
 
 [node name="HidingOverlay" type="CanvasLayer" parent="CameraRig" unique_id=418451937]
 layer = 10

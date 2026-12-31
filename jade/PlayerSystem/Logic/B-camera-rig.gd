@@ -1,6 +1,6 @@
 # 脚本中文名：第一人称镜头
 # 脚本类型：Logic
-# 脚本作用：控制俯仰和镜头起伏，提供独立的稳定交互视点。
+# 脚本作用：控制俯仰、躲藏过渡并应用镜头偏移，提供独立的稳定交互视点。
 # 创建者：Maluxiye
 
 class_name BCameraRig
@@ -14,12 +14,6 @@ extends Node3D
 var _transition: Tween
 ## 最大俯仰角，单位为弧度。
 const MAX_LOOK_PITCH := deg_to_rad(89.0)
-## 走动时镜头上下起伏的最大幅度，单位为米，设为零关闭走动起伏。
-@export_range(0.0, 0.1, 0.001) var walk_bob_height := 0.02
-## 冲刺时镜头上下起伏的最大幅度，单位为米，设为零关闭冲刺起伏。
-@export_range(0.0, 0.1, 0.001) var run_bob_height := 0.035
-## 按实际行进距离推进的起伏相位，单位为弧度。
-var _phase := 0.0
 ## 落地时的镜头下沉量，单位为米。
 var _dip := 0.0
 ## 控制垂直角度的旋转轴。
@@ -75,20 +69,12 @@ func apply_pitch(angle: float) -> void:
 	pivot.rotation.x = clampf(pivot.rotation.x + angle, -MAX_LOOK_PITCH, MAX_LOOK_PITCH)
 
 
-func update_effects(result: BMotionResult, running: bool, delta: float) -> void:
-	# 仅在地面上主动前进时起伏。
-	var bob := 0.0
-	if result.ground_distance > 0.0001:
-		_phase = fmod(_phase + result.ground_distance * TAU / 1.6, TAU)
-		bob = sin(_phase) * (run_bob_height if running else walk_bob_height)
-	else:
-		_phase = 0.0
+func update_effects(result: BMotionResult, bob: float, delta: float) -> void:
 	_dip = 0.035 if result.landed else move_toward(_dip, 0.0, delta * 0.25)
 	effects.position.y = bob - _dip
 
 
 func reset_view() -> void:
 	pivot.rotation.x = 0.0
-	_phase = 0.0
 	_dip = 0.0
 	effects.position = Vector3.ZERO

@@ -4,15 +4,19 @@
 # 创建者：Maluxiye
 
 class_name BShadowStateMachine
-extends Node3D
+extends BStateMachine
 
 ## 状态编号供读数与锁定判定使用，等候仍属于对应追踪状态。
 enum State { PATROL, RETURN, BREATH, VISUAL, ATTACK }
 
 ## 当前状态编号，未绑定目标时复位到巡逻且不启用表现。
-var state := State.PATROL
+var state: State:
+	get:
+		return _states.find_key(current_state) if current_state != null else State.PATROL
 ## 实际执行行动的节点，清理目标时为空。
-var active_state: BShadowState
+var active_state: BShadowState:
+	get:
+		return current_state as BShadowState
 ## 身体视觉优先级最高，退出视觉追踪后仍可更新。
 @onready var visual: BShadowClue = $VisualTrack.clue
 ## 视觉追踪和攻击期间也持续更新的气息记录。
@@ -32,12 +36,7 @@ var active_state: BShadowState
 func tick(target: BPlayer, seen: bool, movement: BShadowMovement, dt: float, now_ms: int) -> void:
 	# 先选定状态，只有发生切换才退出旧节点、进入新节点。
 	var next := _choose(target, seen, movement.at_home(), dt, now_ms)
-	if active_state != _states[next]:
-		if active_state != null:
-			active_state.leave()
-		state = next
-		active_state = _states[next]
-		active_state.enter()
+	switch_to(_states[next])
 	active_state.move(movement, dt)
 
 
@@ -62,7 +61,4 @@ func reset() -> void:
 	attack.cancel()
 	visual.clear()
 	breath.clear()
-	if active_state != null:
-		active_state.leave()
-		active_state = null
-	state = State.PATROL
+	switch_to(null)

@@ -1,6 +1,6 @@
 # 脚本中文名：白盒测试场景
 # 脚本类型：Logic
-# 脚本作用：切换白盒固定观察者、影子怪物与双组件验收台。
+# 脚本作用：切换白盒感知测试模式并验证玩家移动状态。
 # 创建者：Maluxiye
 
 class_name BWhitebox
@@ -27,7 +27,9 @@ const CHANNELS := {&"visual": "视觉", &"light": "灯光", &"breath": "气息"}
 
 
 func _ready() -> void:
-	if "--check-boxes" in OS.get_cmdline_user_args():
+	if "--check-movement" in OS.get_cmdline_user_args():
+		_check_movement()
+	elif "--check-boxes" in OS.get_cmdline_user_args():
 		box_mode = true
 		# 驱动常驻白盒以跨房检查测试台的销毁与重建。
 		var regression: Node = load("res://DetectionSystem/Logic/B-box-regression.gd").new()
@@ -113,3 +115,47 @@ func _refresh() -> void:
 	$Readout/Status.text = "红球 · %s　线索  %s\nE 交互　B 背包　Q 屏息　Shift 奔跑　T 切换影子　Y 判定盒" % [
 		DECISIONS[decision], "无" if clues.is_empty() else "、".join(clues)
 	]
+
+
+func _check_movement() -> void:
+	# 等待玩家传送并建立地面接触。
+	for frame in 5:
+		await get_tree().physics_frame
+	# 无窗口模式没有鼠标捕获，按物理帧送入同一玩家操作入口。
+	var player: BPlayer = observer.target
+	player.set_physics_process(false)
+	# 记录切换顺序，确认持续移动不会重播表现。
+	var events: Array[String] = []
+	# 当前玩家实际挂载的状态机。
+	var machine := player.state_machine
+	for child in machine.get_children():
+		if child is BMovementState:
+			child.entered.connect(func(): events.append("+" + str(child.name)))
+			child.exited.connect(func(): events.append("-" + str(child.name)))
+	assert(machine.active_state == machine.get_node("Idle"))
+	# 六帧行走后走过四分之一周期，再切换奔跑检查连续性。
+	var intent := BPlayerIntent.new()
+	intent.direction = Vector2.UP
+	for frame in 6:
+		player.apply_intent(intent, 1.0 / 60.0)
+		await get_tree().physics_frame
+	assert(is_equal_approx(player.camera_rig.effects.position.y, 0.03))
+	intent.run_held = true
+	player.apply_intent(intent, 1.0 / 60.0)
+	assert(is_equal_approx(player.camera_rig.effects.position.y, sin(0.5 * TAU / 1.6) * 0.035))
+	for child in machine.get_children():
+		if child is BMovementState:
+			# 仅奔跑节点可见、激活并允许处理。
+			var enabled := child.name == &"Run"
+			assert(child.visible == enabled and child.active == enabled and child.can_process() == enabled)
+	# 奔跑中用真实钥匙和出口换房。
+	var room: BRoom = $RoomSystem.get_current_room()
+	room.key.interact(player)
+	room.exit_door.interact(player)
+	await get_tree().physics_frame
+	assert(room != $RoomSystem.get_current_room())
+	assert(machine.active_state == machine.get_node("Idle"))
+	assert(is_zero_approx(player.camera_rig.effects.position.y))
+	assert(events == ["-Idle", "+Walk", "-Walk", "+Run", "-Run", "+Idle"])
+	print("MOVEMENT NODES PASS")
+	get_tree().quit()

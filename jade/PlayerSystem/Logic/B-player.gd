@@ -133,13 +133,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# 只处理本帧允许的主动操作，退出隐藏点独立于普通交互。
-	var intent := control.filter_intent(input_source.sample())
+	apply_intent(input_source.sample(), delta)
+
+
+## 消费单帧输入，统一经过权限、体力和物理移动。
+func apply_intent(intent: BPlayerIntent, delta: float) -> void:
+	intent = control.filter_intent(intent)
 	if hiding_spot != null and intent.exit_hiding:
 		exit_hiding()
 		intent.interact_pressed = false
-	# 本帧的移动模式同时决定速度、视觉姿态与镜头表现。
-	var mode := update_abilities(intent, delta)
+	# 在移动前确定本帧状态。
+	update_abilities(intent, delta)
 	if hiding_spot != null:
 		# 固定藏身位置，仍按玩家规则更新屏息、体力和观察。
 		if not camera_rig.transitioning():
@@ -151,18 +155,19 @@ func _physics_process(delta: float) -> void:
 	rotate_y(intent.look_delta.x)
 	camera_rig.apply_pitch(intent.look_delta.y)
 	# 即使禁止主动移动，仍处理重力和外力。
-	var result := movement.step(delta, intent, mode)
+	var result := movement.step(delta, intent, state_machine.active_state.speed)
 	footsteps.update(result)
-	camera_rig.update_effects(result, mode == BMovementStateMachine.Mode.RUN, delta)
+	camera_rig.update_effects(result, state_machine.advance_bob(result.ground_distance), delta)
 	_update_interaction(intent.interact_pressed)
 
 
 func update_abilities(intent: BPlayerIntent, delta: float) -> BMovementStateMachine.Mode:
 	# 仅有方向且允许奔跑时消耗体力。按键是否松开独立于操作权限。
-	var mode := state_machine.decide(intent, can_perform(&"run"))
-	stamina.update(delta, mode == BMovementStateMachine.Mode.RUN, Input.is_action_pressed("run"))
-	if stamina.exhausted and mode == BMovementStateMachine.Mode.RUN:
-		mode = state_machine.decide(intent, false)
+	# 先结算体力，避免耗尽当帧短暂进入奔跑状态。
+	var can_run := can_perform(&"run")
+	stamina.update(delta, state_machine.wants_run(intent, can_run), Input.is_action_pressed("run"))
+	# 本帧实际采用的移动模式。
+	var mode := state_machine.decide(intent, can_run and not stamina.exhausted)
 	# 屏息耗尽时通过原有信号立即解除气息抑制。
 	var holding := intent.breath_held and can_perform(&"hold_breath")
 	lung_capacity.update(delta, holding, Input.is_action_pressed("hold_breath"))
@@ -207,7 +212,7 @@ func teleport_to(destination: Transform3D) -> void:
 	global_transform = destination
 	input_source.clear_transient()
 	movement.reset_motion()
-	state_machine.mode = BMovementStateMachine.Mode.IDLE
+	state_machine.reset()
 	footsteps.reset()
 	camera_rig.reset_view()
 	reset_physics_interpolation()
@@ -279,7 +284,7 @@ func begin_hiding(spot: BHidingSpot, anchor: Marker3D) -> void:
 	_hiding_yaw = rotation.y
 	_hiding_angles = Vector2.ZERO
 	velocity = Vector3.ZERO
-	state_machine.mode = BMovementStateMachine.Mode.IDLE
+	state_machine.reset()
 	camera_rig.reset_view()
 	camera_rig.transition_view(previous, true)
 	reset_physics_interpolation()

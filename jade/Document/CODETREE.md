@@ -22,11 +22,14 @@ Codex 默认从 [`res://Whitebox.tscn`](../Whitebox.tscn) 验证新系统和玩�
 | 隐藏点 | BHidingSpot | 处理进入、强制退出与卸载，独立回收躲藏的操作和感知凭证。 | `res://PlayerSystem/Logic/B-hiding-spot.gd` |
 | 玩家输入 | BPlayerInput | 采集持续按键并缓存未消费的单次操作。 | `res://PlayerSystem/Logic/B-player-input.gd` |
 | 玩家操作控制 | BPlayerControl | 合并各来源的操作限制并管理鼠标模式。 | `res://PlayerSystem/Logic/B-player-control.gd` |
-| 移动状态机 | BMovementStateMachine | 按方向和奔跑资格决定待机、行走或奔跑。 | `res://PlayerSystem/Logic/B-movement-state-machine.gd` |
+| 通用节点状态机 | BStateMachine | 按节点引用切换直属状态，统一处理重复进入和停用。 | `res://StateSystem/Logic/B-state-machine.gd` |
+| 通用状态节点 | BState | 控制当前状态的显示、处理和特效启停并通知进入与退出。 | `res://StateSystem/Logic/B-state.gd` |
+| 玩家移动状态 | BMovementState | 配置当前状态的主动速度并按实际步距计算镜头起伏。 | `res://PlayerSystem/Logic/B-movement-state.gd` |
+| 移动状态机 | BMovementStateMachine | 切换移动状态节点并在走跑之间保留连续步距。 | `res://PlayerSystem/Logic/B-movement-state-machine.gd` |
 | 玩家移动 | BMovement | 统一执行主动移动、推力和重力并测量有效步距。 | `res://PlayerSystem/Logic/B-movement.gd` |
 | 玩家脚步 | BFootsteps | 根据有效步距和着地变化报告脚步与落地。 | `res://PlayerSystem/Logic/B-footsteps.gd` |
 | 躲藏视野遮罩 | 未声明 | 在屏幕中心保留透明椭圆，向四边渐变至纯黑。 | `res://PlayerSystem/hiding_mask.gdshader` |
-| 第一人称镜头 | BCameraRig | 控制俯仰和镜头起伏，提供独立的稳定交互视点。 | `res://PlayerSystem/Logic/B-camera-rig.gd` |
+| 第一人称镜头 | BCameraRig | 控制俯仰、躲藏过渡并应用镜头偏移，提供独立的稳定交互视点。 | `res://PlayerSystem/Logic/B-camera-rig.gd` |
 | 玩家屏息 | BBreathHold | 独立记录屏息状态并通知监听者。 | `res://PlayerSystem/Logic/B-breath-hold.gd` |
 | 玩家体力与肺活量 | BPlayerReserve | 分别管理体力或肺活量的消耗、恢复和耗尽限制。 | `res://PlayerSystem/Logic/B-player-reserve.gd` |
 | 威胁追踪 | BThreatTracker | 按怪物实例追踪锁定并在来源离场时自动清理。 | `res://PlayerSystem/Logic/B-threat-tracker.gd` |
@@ -38,7 +41,7 @@ Codex 默认从 [`res://Whitebox.tscn`](../Whitebox.tscn) 验证新系统和玩�
 | 游戏交互点 | BGameInteractable | 定义交互提示、距离、优先级和可用条件，向所属对象发出交互请求。 | `res://InteractionSystem/Logic/B-game-interactable.gd` |
 | 交互管理器 | BInteractionManager | 从玩家视点筛选交互目标并提交交互请求。 | `res://InteractionSystem/Manager/B-interaction-manager.gd` |
 | 房间实例 | BRoom | 校验手动摆放的房间组件并管理本次访问中的钥匙、出口锁与交互提示。 | `res://RoomSystem/Logic/B-room.gd` |
-| 白盒测试场景 | BWhitebox | 切换白盒固定观察者、影子怪物与双组件验收台。 | `res://RoomSystem/Logic/B-whitebox.gd` |
+| 白盒测试场景 | BWhitebox | 切换白盒感知测试模式并验证玩家移动状态。 | `res://RoomSystem/Logic/B-whitebox.gd` |
 | 白盒地面网格 | 未声明 | 在白盒地面绘制间隔一米的网格，方便估测移动和交互距离。 | `res://RoomSystem/Room/whitebox_grid.gdshader` |
 | 物品定义 | BItemData | 保存物品表中一行的共享属性。 | `res://ItemSystem/Data/B-item-data.gd` |
 | 物品数据库 | BItemDatabase | 校验并加载物品表，提供定义和图标查询。 | `res://ItemSystem/Data/B-item-database.gd` |
@@ -86,7 +89,7 @@ Codex 默认从 [`res://Whitebox.tscn`](../Whitebox.tscn) 验证新系统和玩�
 | 玩家躲藏规则 | BHidingRules | 统一限制躲藏时的移动、外部交互、观察角度和可用物品。 | `res://PlayerSystem/Logic/B-hiding-rules.gd` |
 | 随身背包面板 | BBackpackPanel | 独立展示和排序随身物品，向玩家提交使用请求并管理界面凭证。 | `res://PlayerSystem/Manager/B-backpack-panel.gd` |
 | 影子怪物线索 | BShadowClue | 独立保存一个感知通道最后确认的坐标和到期时刻。 | `res://ShadowMonsterSystem/Data/B-shadow-clue.gd` |
-| 影子怪物状态节点 | BShadowState | 控制当前状态的显示、处理和特效启停并通知进入与退出。 | `res://ShadowMonsterSystem/Logic/B-shadow-state.gd` |
+| 影子怪物状态节点 | BShadowState | 为影子怪物各状态提供默认停止移动的行为。 | `res://ShadowMonsterSystem/Logic/B-shadow-state.gd` |
 | 影子怪物巡逻状态 | BShadowPatrol | 沿刷新朝向往返选择巡逻路点。 | `res://ShadowMonsterSystem/Logic/B-shadow-patrol.gd` |
 | 影子怪物返回状态 | BShadowReturn | 保持返回速度向刷新点移动。 | `res://ShadowMonsterSystem/Logic/B-shadow-return.gd` |
 | 影子怪物追踪状态 | BShadowTrack | 持有单个通道的记忆并追向最后确认的位置。 | `res://ShadowMonsterSystem/Logic/B-shadow-track.gd` |

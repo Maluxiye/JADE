@@ -36,6 +36,15 @@
 | `BItemChest` | 当前房间的刷新点下 | 保存该容器的物资、耗时和完成状态，使用通用交互信号。 |
 | `BItemPanel` | `SearchSystem/ItemPanel` | 展示等待动画和库存，提交关闭及转移请求。 |
 
+### 2.2 节点式状态机
+
+新状态机按场景树搭建。参考 `PlayerSystem/player.tscn` 的 `MovementStateMachine` 和 `ShadowMonsterSystem/shadow_monster.tscn` 的 `StateMachine`。
+
+- 3D 状态机继承 `BStateMachine`，各状态作为直属 `Node3D` 子节点继承 `BState`。相同行为可以复用脚本并分别配置导出参数。由具体状态机按节点引用选择目标，调用 `switch_to(目标节点)`，停用时传入 `null`。不要依赖子节点顺序。
+- 状态机决定切换，状态节点负责独有行为和参数。枚举可用于决策和对外读数，当前状态以 `current_state` 为准。单帧先完成资格和资源结算，再切换一次。
+- 在状态下挂载特效。基类控制可见性、继承处理模式和初始开启的直属粒子。自定义动画和声音连接 `entered`、`exited`。覆盖基类的 `_ready()`、`enter()` 或 `leave()` 时保留父类调用。
+- 验证初始状态、重复选择、退出和再次进入、重置与换房。持续处于同一状态时不要重复发信号或重播特效。
+
 ## 3. 文件头注释
 
 每个脚本必须以四行中文注释开头，依次填写脚本中文名、脚本类型、脚本作用和创建者。脚本作用用一句话说明职责，创建者统一填写 `Maluxiye`。
